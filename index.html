@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>BooksForOrbit</title>
+<style>
+:root{--bg:#eef0f6;--c:#fff;--t:#171c2e;--m:#5d667c;--a:#3a3fd8;--w:#f2a516;--b:#d9dded;--r:#c0392b}
+@media(prefers-color-scheme:dark){:root{--bg:#10121c;--c:#191c2a;--t:#eceef7;--m:#98a0b8;--a:#8e92ff;--w:#f2b53a;--b:#2b3046;--r:#ff7b6b}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--t)}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;background:var(--c);border-bottom:2px solid var(--w)}
+header b{font-size:18px}
+main{max-width:780px;margin:0 auto;padding:16px}
+.crumb{font-size:13px;color:var(--m);margin-bottom:14px}
+.crumb a{color:var(--a);cursor:pointer;text-decoration:underline}
+h2{margin:18px 0 8px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:10px;padding:14px;cursor:pointer;text-align:left;color:var(--t);font:inherit}
+.card:hover,.card:focus-visible{border-color:var(--a);outline:2px solid var(--a)}
+.card.add{border-style:dashed;color:var(--a)}
+button.p{background:var(--a);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer}
+button.g{background:none;border:1px solid var(--b);color:var(--t);border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer}
+input[type=text],input[type=password]{width:100%;padding:9px;border:1px solid var(--b);border-radius:8px;background:var(--c);color:var(--t);font:inherit;margin:4px 0 10px}
+label{font-size:13px;color:var(--m)}
+.box{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:16px;margin-bottom:14px}
+.empty{color:var(--m);padding:18px;border:1px dashed var(--b);border-radius:10px;text-align:center}
+.ph{position:relative;background:var(--c);border:1px solid var(--b);border-radius:8px;overflow:hidden}
+.ph img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:var(--b)}
+.ph span{display:block;font-size:12px;padding:4px 8px;color:var(--m)}
+.ph button{position:absolute;top:4px;right:4px;background:var(--r);color:#fff;border:0;border-radius:6px;padding:2px 8px;cursor:pointer}
+#st{position:sticky;bottom:0;background:var(--t);color:var(--bg);padding:10px 16px;display:none}
+</style></head><body>
+<header><b>BooksForOrbit</b><button class="g" id="gear">Settings</button></header>
+<main><div id="v"></div></main>
+<div id="st" role="status"></div>
+<script>
+const G={"Boards":["SEBA","CBSE"],"Schools":["Nashib Ali Academy","Popular Academy","Halimon Nessa Academy"]};
+const MED=["English Medium","Assamese Medium"];
+const CLASSES=Array.from({length:12},(_,i)=>"Class "+(i+1));
+let S={};try{S=JSON.parse(localStorage.getItem("bfo")||"{}")}catch(e){}
+let P=[],cfgOpen=false;
+const $=id=>document.getElementById(id);
+const slug=s=>s.trim().replace(/[\/\\?#%]+/g,"").replace(/\s+/g,"-");
+const base=()=>"books/"+P.map(slug).join("/");
+const say=m=>{const e=$("st");e.textContent=m;e.style.display=m?"block":"none"};
+const api=p=>`https://api.github.com/repos/${S.owner}/${S.repo}/contents/${p.split("/").map(encodeURIComponent).join("/")}`;
+function gh(p,o={},raw){
+  const get=!o.method||o.method==="GET";
+  return fetch(api(p)+(get?"?ref="+encodeURIComponent(S.branch||"main"):""),{...o,headers:{
+    Authorization:"Bearer "+S.token,
+    Accept:raw?"application/vnd.github.raw+json":"application/vnd.github+json",
+    ...(o.body?{"Content-Type":"application/json"}:{})}});
+}
+async function ls(p){
+  const r=await gh(p);
+  if(r.status===404)return[];
+  if(!r.ok)throw new Error("GitHub error "+r.status+" - check Settings");
+  const d=await r.json();return Array.isArray(d)?d:[];
+}
+async function put(p,b64,msg){
+  const r=await gh(p,{method:"PUT",body:JSON.stringify({message:msg,content:b64,branch:S.branch||"main"})});
+  if(!r.ok)throw new Error((await r.json()).message||r.status);
+}
+async function del(p,sha){
+  const r=await gh(p,{method:"DELETE",body:JSON.stringify({message:"Delete "+p,sha,branch:S.branch||"main"})});
+  if(!r.ok)throw new Error((await r.json()).message||r.status);
+}
+async function shrink(f){
+  const b=await createImageBitmap(f);
+  const k=Math.min(1,1800/Math.max(b.width,b.height));
+  const c=document.createElement("canvas");c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);
+  c.getContext("2d").drawImage(b,0,0,c.width,c.height);
+  const bl=await new Promise(r=>c.toBlob(r,"image/jpeg",.82));
+  return new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(",")[1]);fr.readAsDataURL(bl)});
+}
+function el(t,cls,txt,fn){const e=document.createElement(t);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(fn)e.onclick=fn;return e}
+function go(n){P=P.slice(0,n);render()}
+function crumb(v){
+  const c=el("div","crumb");
+  const h=el("a",null,"Home",()=>go(0));c.append(h);
+  P.forEach((x,i)=>{c.append(" / ");if(i<P.length-1)c.append(el("a",null,x,()=>go(i+1)));else c.append(x)});
+  v.append(c);
+}
+function cards(v,items,fn){
+  const g=el("div","grid");
+  items.forEach(x=>g.append(el("button","card",x,()=>fn(x))));
+  v.append(g);return g;
+}
+async function addFolder(kind){
+  const n=prompt("New "+kind+" name");
+  if(!n||!slug(n))return;
+  try{say("Creating...");await put(base()+"/"+slug(n)+"/.gitkeep","","Add "+kind+" "+n);say("");P.push(n.trim());render()}
+  catch(e){say(e.message)}
+}
+function settings(v){
+  const b=el("div","box");
+  b.innerHTML=`<h2 style="margin-top:0">Connect your private GitHub repo</h2>
+  <label>GitHub username</label><input type="text" id="o" value="${S.owner||""}">
+  <label>Repo name (private)</label><input type="text" id="r" value="${S.repo||"booksfororbit"}">
+  <label>Branch</label><input type="text" id="br" value="${S.branch||"main"}">
+  <label>Fine-grained token (this repo only, Contents: read and write)</label><input type="password" id="tk" value="${S.token||""}">
+  <p class="crumb">The token stays only in this browser. Revoke it on GitHub if you lose the device.</p>`;
+  const s=el("button","p","Save and connect",async()=>{
+    S={owner:$("o").value.trim(),repo:$("r").value.trim(),branch:$("br").value.trim()||"main",token:$("tk").value.trim()};
+    try{localStorage.setItem("bfo",JSON.stringify(S))}catch(e){}
+    const r=await fetch(`https://api.github.com/repos/${S.owner}/${S.repo}`,{headers:{Authorization:"Bearer "+S.token}});
+    if(!r.ok){say("Could not open the repo ("+r.status+"). Check username, repo name and token.");return}
+    say("");cfgOpen=false;render();
+  });
+  b.append(s);v.append(b);
+}
+async function photos(v){
+  const dir=base();
+  const bx=el("div","box");
+  bx.innerHTML=`<label>Add page photos (select many; they are numbered in file-name order)</label><br>`;
+  const fi=el("input");fi.type="file";fi.multiple=true;fi.accept="image/*";
+  const up=el("button","p","Upload",async()=>{
+    const fs=[...fi.files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+    if(!fs.length){say("Choose photos first.");return}
+    try{
+      const ex=await ls(dir);
+      let n=Math.max(0,...ex.map(x=>+((x.name.match(/^page-(\d+)/)||[])[1]||0)))+1;
+      for(let i=0;i<fs.length;i++){
+        say(`Uploading ${i+1} of ${fs.length}...`);
+        await put(`${dir}/page-${String(n).padStart(3,"0")}.jpg`,await shrink(fs[i]),"Add page "+n+" to "+dir);n++;
+      }
+      say("Done. "+fs.length+" photos saved.");render();
+    }catch(e){say(e.message)}
+  });
+  up.style.marginLeft="8px";
+  bx.append(fi,up);v.append(bx);
+  let items=[];
+  try{items=(await ls(dir)).filter(x=>/\.(jpe?g|png|webp)$/i.test(x.name))}catch(e){say(e.message);return}
+  if(!items.length){v.append(el("div","empty","No photos yet. Upload the pages of this chapter above."));return}
+  const g=el("div","grid");v.append(g);
+  for(const it of items){
+    const d=el("div","ph"),im=el("img"),cap=el("span",null,it.name);
+    im.alt=it.name;
+    const x=el("button",null,"x",async()=>{
+      if(!confirm("Delete "+it.name+"?"))return;
+      try{await del(it.path,it.sha);render()}catch(e){say(e.message)}
+    });
+    d.append(im,x,cap);g.append(d);
+  }
+  const imgs=[...g.querySelectorAll("img")];
+  for(let i=0;i<items.length;i++){
+    try{const r=await gh(items[i].path,{},true);if(r.ok)imgs[i].src=URL.createObjectURL(await r.blob())}catch(e){}
+  }
+}
+async function render(){
+  const v=$("v");v.innerHTML="";
+  if(!S.token||!S.owner||cfgOpen){settings(v);return}
+  crumb(v);
+  const L=P.length;
+  if(L===0){
+    for(const g in G){v.append(el("h2",null,g));cards(v,G[g],o=>{P=[g,o];render()})}
+  }else if(L===2){v.append(el("h2",null,"Class"));cards(v,CLASSES,c=>{P.push(c);render()})}
+  else if(L===3){v.append(el("h2",null,"Medium"));cards(v,MED,m=>{P.push(m);render()})}
+  else if(L===4||L===5){
+    const kind=L===4?"Subject":"Chapter";
+    v.append(el("h2",null,kind+"s"));
+    let d=[];try{d=(await ls(base())).filter(x=>x.type==="dir")}catch(e){say(e.message)}
+    const g=cards(v,d.map(x=>x.name.replace(/-/g," ")),n=>{P.push(n);render()});
+    g.append(el("button","card add","+ Add "+kind.toLowerCase(),()=>addFolder(kind.toLowerCase())));
+    if(!d.length)v.append(el("div","empty","Empty. Add the first "+kind.toLowerCase()+"."));
+  }else if(L===6){v.append(el("h2",null,P[5]));await photos(v)}
+}
+$("gear").onclick=()=>{cfgOpen=!cfgOpen;render()};
+render();
+</script></body></html>
