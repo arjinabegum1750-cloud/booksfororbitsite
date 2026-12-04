@@ -632,7 +632,7 @@ async function dashPage(v){
 const RFK="bfo-refs";
 let RF=[];try{RF=JSON.parse(localStorage.getItem(RFK)||"[]")}catch(e){RF=[]}
 if(!Array.isArray(RF))RF=[];
-const saveRF=()=>{try{localStorage.setItem(RFK,JSON.stringify(RF.filter(r=>!r.mem)));return true}catch(e){return false}};
+const saveRF=()=>{try{localStorage.setItem(RFK,JSON.stringify(RF.filter(r=>!r.mem).map(r=>({id:r.id,name:r.name,text:r.text,use:r.use,force:r.force||""}))));return true}catch(e){return false}};
 const readText=f=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result));fr.onerror=()=>rej(new Error("Could not read "+f.name));fr.readAsText(f)});
 const fmt=n=>n>1e6?(n/1e6).toFixed(1)+" MB":Math.max(1,Math.round(n/1e3))+" KB";
 const BLOB_RE=/data:[a-z0-9.+\-\/]+;base64,[A-Za-z0-9+\/=]{400,}/gi;
@@ -686,113 +686,137 @@ async function completeFile(inc,refs,extra,mode,onMsg){
   const full=mode==="end"?src+trimOverlap(src,acc):acc;
   return{done:false,added:acc,full:full,partial:finish==="MAX_TOKENS"};
 }
-let refInc=null,refOut=null,refBusy=false,refDraw=null;
+/* ---------- one upload: the AI sorts reference vs incomplete ---------- */
+const MARK_RE=/\bTODO\b|\bFIXME\b|\/\/\s*\.\.\.|<!--\s*\.\.\.|rest of (the )?(code|file)|remaining (code|steps|sections)|to be (added|continued)/i;
+/* returns "complete" | "cut_off" | "gaps" when it is certain from the file alone, else null */
+function localStatus(name,text){
+  const d=looksDone(name,text);
+  if(d===false)return"cut_off";
+  if(d===true&&!MARK_RE.test(text))return"complete";
+  return null;
+}
+async function classifyFiles(list){
+  const ex=r=>{const t=r.text;return t.length<=3200?t:t.slice(0,1600)+"\n[... middle of file hidden ...]\n"+t.slice(-1600)};
+  const parts=[{text:"Decide for each file below whether it is finished. Files come from another AI that may have run out of space. Answer with JSON only: an array of {\"name\":string,\"status\":string}. status must be one of: \"complete\" (finished, ends properly), \"cut_off\" (stops abruptly: unclosed tag, string, bracket or function, or a half-written last line), \"gaps\" (ends properly but has TODO notes, placeholders or missing sections). Only the start and end of long files are shown. Placeholders like __REF_1__ are embedded media and are normal."}];
+  list.forEach(r=>parts.push({text:"--- FILE: "+r.name+" ---\n"+ex(r)+"\n--- END OF FILE ---"}));
+  const res=await gemRun(parts,{temperature:0,responseMimeType:"application/json"});
+  let arr;try{arr=JSON.parse(res.text.replace(/^\s*```[a-z]*\s*|\s*```\s*$/gi,""))}catch(e){throw new Error("The AI answer could not be read. Try again, or choose \"Treat as reference / incomplete\" on the file.")}
+  if(!Array.isArray(arr))arr=[];
+  const out={};
+  list.forEach(r=>{const m=arr.find(x=>x&&x.name===r.name);const st=m&&String(m.status);out[r.id]=st==="cut_off"||st==="gaps"?st:"complete"});
+  return out;
+}
+let refOuts=[],refBusy=false,refDraw=null,refDet={};
 function refPage(v){
-  const incBox=h("div"),refBox=h("div"),outBox=h("div");
-  const fin=h("input",{type:"file",hidden:true});
+  const filesBox=h("div"),outBox=h("div");
   const frf=h("input",{type:"file",multiple:true,hidden:true});
-  const instr=h("textarea",{class:"in",rows:3,placeholder:"Optional. For example: finish the remaining steps and keep the subtitle style of the reference."});
-  const mode=h("select",{class:"in","aria-label":"What should the AI do"},h("option",{value:"end"},"The file was cut off: finish the end"),h("option",{value:"fill"},"Fill gaps and return the whole file"));
-  const run=h("button",{class:"p",type:"button"},ic("spark"),"Complete with AI");
+  const instr=h("textarea",{class:"in",rows:3,placeholder:"Optional. For example: finish the remaining steps and keep the subtitle style of the finished files."});
+  const run=h("button",{class:"p",type:"button"},ic("spark"),"Check and complete with AI");
+  const DL={complete:["Finished: used as reference","ok"],cut_off:["Unfinished: will be completed","warn"],gaps:["Has gaps: will be completed","warn"]};
 
-  function drawInc(){
-    incBox.replaceChildren();
-    if(!refInc){incBox.append(h("div",{class:"empty"},"No file chosen yet."));return}
-    const p=refInc.pack,d=looksDone(refInc.name,refInc.text);
-    incBox.append(h("div",{class:"fchip"},
-      h("div",{class:"tx"},h("b",null,refInc.name),h("small",null,fmt(refInc.text.length)+(p.blobs.length?", "+p.blobs.length+(p.blobs.length===1?" embedded audio or image":" embedded audios or images")+" kept aside":""))),
-      d===true?h("span",{class:"st ok"},"Looks complete"):d===false?h("span",{class:"st warn"},"Looks unfinished"):null,
-      h("button",{class:"g",type:"button",onclick:()=>{refInc=null;refOut=null;redraw()}},"Remove")));
-    if(p.cut)incBox.append(h("p",{class:"note"},"The last embedded audio or image in this file was cut off. The AI cannot recreate it, so that item stays broken until you add it again."));
-  }
-  function drawRefs(){
-    refBox.replaceChildren();
-    if(!RF.length){refBox.append(h("div",{class:"empty"},"No reference files yet."));return}
+  function drawFiles(){
+    filesBox.replaceChildren();
+    if(!RF.length){filesBox.append(h("div",{class:"empty"},"No files yet. Add every file together: finished ones and unfinished ones."));return}
     const rs=h("div",{class:"rows"});
     RF.forEach((r,i)=>{
       const cb=h("input",{type:"checkbox","aria-label":"Use "+r.name});cb.checked=!!r.use;
       cb.onchange=()=>{r.use=cb.checked;saveRF()};
-      rs.append(h("div",{class:"row"},h("label",{class:"sw",title:"Use this reference"},cb,h("span")),
-        h("div",{class:"tx"},h("b",null,r.name),h("small",null,fmt(r.text.length)+(r.mem?", this session only":""))),
-        h("button",{class:"dg",type:"button","aria-label":"Remove "+r.name,onclick:()=>{if(!confirm("Remove "+r.name+"?"))return;RF.splice(i,1);saveRF();drawRefs()}},ic("trash"))));
+      const sel=h("select",{class:"in",style:"width:auto;max-width:170px","aria-label":"How to treat "+r.name},
+        h("option",{value:""},"Auto detect"),h("option",{value:"ref"},"Treat as reference"),h("option",{value:"inc"},"Treat as incomplete"));
+      sel.value=r.force||"";sel.onchange=()=>{r.force=sel.value;delete refDet[r.id];saveRF();drawFiles()};
+      const d=refDet[r.id],dl=d&&DL[d];
+      rs.append(h("div",{class:"row",style:"flex-wrap:wrap"},h("label",{class:"sw",title:"Use this file"},cb,h("span")),
+        h("div",{class:"tx"},h("b",null,r.name),h("small",null,fmt(r.text.length)+(r.mem?", this session only":"")+(r.raw?"":", reference only after reload"))),
+        dl?h("span",{class:"st "+dl[1]},dl[0]):null,sel,
+        h("button",{class:"dg",type:"button","aria-label":"Remove "+r.name,onclick:()=>{if(!confirm("Remove "+r.name+"?"))return;RF.splice(i,1);delete refDet[r.id];saveRF();drawFiles()}},ic("trash"))));
     });
-    refBox.append(rs);
+    filesBox.append(rs);
   }
   function drawOut(){
     outBox.replaceChildren();
-    if(!refOut)return;
-    const o=refOut;
-    if(o.done){outBox.append(h("section",{class:"pn"},h("h2",null,"Nothing to add"),h("p",{class:"sub",style:"margin:0"},"The AI thinks this file is already complete. If something is still missing, choose \"Fill gaps\" and describe it in the instructions.")));return}
-    const final=unpackBlobs(o.full,o.blobs);
-    const ok=looksDone(o.name,final);
-    const kept=new Set((o.full.match(/__BLOB_\d+__/g)||[])).size;
-    const b=h("section",{class:"pn"},h("h2",null,"Completed file"),
-      h("div",{class:"bt",style:"margin-bottom:10px"},
-        ok===true?h("span",{class:"st ok"},"Looks complete"):ok===false?h("span",{class:"st warn"},"May still be unfinished"):h("span",{class:"st"},"Check the file"),
-        h("span",{class:"mut"},fmt(final.length))));
-    if(o.partial)b.append(h("p",{class:"note"},"The AI stopped before the end because it ran out of space. Press \"Run again on this result\" to continue."));
-    if(o.blobs.length&&kept<o.blobs.length)b.append(h("p",{class:"note"},(o.blobs.length-kept)+" embedded audio or image item(s) were dropped by the AI. Use \"The file was cut off\" mode to keep all of them."));
-    b.append(h("span",{class:"f"},o.mode==="end"?"What the AI added":"Completed text (embedded audio and images are hidden here but kept in the download)"));
-    const ta=h("textarea",{class:"ed",readOnly:true,spellcheck:"false"});ta.value=o.added;b.append(ta);
-    const pv=h("iframe",{class:"pv",sandbox:"allow-scripts",title:"Preview"});
-    const outName=o.name.replace(/(\.[^.]+)?$/,m=>"-completed"+(m||""));
-    const bar=h("div",{class:"bt"},
-      h("button",{class:"p",type:"button",onclick:()=>dl(outName,final,mimeOf(o.name))},ic("down"),"Download"),
-      h("button",{class:"g",type:"button",onclick:async()=>{try{await navigator.clipboard.writeText(final);say("Copied.",2000)}catch(e){say("Could not copy. Use Download instead.",3000)}}},"Copy"),
-      /\.html?$/i.test(o.name)?h("button",{class:"g",type:"button",onclick:()=>{if(pv.parentNode){pv.remove();return}pv.srcdoc=final;b.append(pv)}},"Preview"):null,
-      h("button",{class:"g",type:"button",onclick:()=>{refInc={name:o.name,text:final,pack:packBlobs(final,"BLOB")};refOut=null;redraw();window.scrollTo(0,0)}},"Run again on this result"));
-    b.append(bar);outBox.append(b);
+    refOuts.forEach(o=>{
+      if(o.done){outBox.append(h("section",{class:"pn"},h("h2",null,o.name+": nothing to add"),h("p",{class:"sub",style:"margin:0"},"The AI thinks this file is already complete. If something is still missing, choose \"Treat as incomplete\" and describe it in the instructions.")));return}
+      const final=unpackBlobs(o.full,o.blobs);
+      const ok=looksDone(o.name,final);
+      const kept=new Set((o.full.match(/__BLOB_\d+__/g)||[])).size;
+      const b=h("section",{class:"pn"},h("h2",null,"Completed: "+o.name),
+        h("div",{class:"bt",style:"margin-bottom:10px"},
+          ok===true?h("span",{class:"st ok"},"Looks complete"):ok===false?h("span",{class:"st warn"},"May still be unfinished"):h("span",{class:"st"},"Check the file"),
+          h("span",{class:"mut"},(o.mode==="end"?"Cut-off file, end added":"Gaps filled, whole file returned")+" | "+fmt(final.length))));
+      if(o.partial)b.append(h("p",{class:"note"},"The AI stopped before the end because it ran out of space. Press \"Run again on this result\" to continue."));
+      if(o.blobs.length&&kept<o.blobs.length)b.append(h("p",{class:"note"},(o.blobs.length-kept)+" embedded audio or image item(s) were dropped by the AI. Use the cut-off route (remove gaps wording from the instructions) to keep all of them."));
+      b.append(h("span",{class:"f"},o.mode==="end"?"What the AI added":"Completed text (embedded audio and images are hidden here but kept in the download)"));
+      const ta=h("textarea",{class:"ed",readOnly:true,spellcheck:"false"});ta.value=o.added;b.append(ta);
+      const pv=h("iframe",{class:"pv",sandbox:"allow-scripts",title:"Preview"});
+      const outName=o.name.replace(/(\.[^.]+)?$/,m=>"-completed"+(m||""));
+      b.append(h("div",{class:"bt"},
+        h("button",{class:"p",type:"button",onclick:()=>dl(outName,final,mimeOf(o.name))},ic("down"),"Download"),
+        h("button",{class:"g",type:"button",onclick:async()=>{try{await navigator.clipboard.writeText(final);say("Copied.",2000)}catch(e){say("Could not copy. Use Download instead.",3000)}}},"Copy"),
+        /\.html?$/i.test(o.name)?h("button",{class:"g",type:"button",onclick:()=>{if(pv.parentNode){pv.remove();return}pv.srcdoc=final;b.append(pv)}},"Preview"):null,
+        h("button",{class:"g",type:"button",onclick:()=>{
+          const r=RF.find(x=>x.id===o.id);
+          if(r){r.raw=final;r.text=packBlobs(final,"REF").text;r.force="inc";delete refDet[r.id];saveRF()}
+          refOuts=refOuts.filter(x=>x!==o);redraw();window.scrollTo(0,0)}},"Run again on this result")));
+      outBox.append(b);
+    });
   }
-  function redraw(){drawInc();drawRefs();drawOut();run.disabled=refBusy}
+  function redraw(){drawFiles();drawOut();run.disabled=refBusy}
   refDraw=redraw;
 
-  fin.onchange=async()=>{
-    const f=fin.files[0];fin.value="";if(!f)return;
-    try{
-      say("Reading "+f.name+"...");
-      const txt=await readText(f);say("");
-      if(txt.indexOf("\u0000")>=0)throw new Error(f.name+" is not a text file. Upload an HTML, JS, JSON or other text file.");
-      refInc={name:f.name,text:txt,pack:packBlobs(txt,"BLOB")};refOut=null;redraw();
-    }catch(e){say(e.message,5000)}
-  };
   frf.onchange=async()=>{
     const fs=[...frf.files];frf.value="";
     for(const f of fs){
       try{
         const txt=await readText(f);
-        if(txt.indexOf("\u0000")>=0)throw new Error(f.name+" is not a text file.");
-        const r={id:"r"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:f.name,text:packBlobs(txt,"REF").text,use:true};
+        if(txt.indexOf("\u0000")>=0)throw new Error(f.name+" is not a text file. Add HTML, JS, JSON or other text files.");
+        const r={id:"r"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:f.name,raw:txt,text:packBlobs(txt,"REF").text,use:true,force:""};
         RF.push(r);
         if(!saveRF()){r.mem=true;say(f.name+" is too big to keep on this device. It is used until you close this page.",5000)}
       }catch(e){say(e.message,4000)}
     }
-    drawRefs();
+    refOuts=[];redraw();
   };
+
   run.onclick=async()=>{
     if(refBusy)return;
-    if(!refInc){say("Choose the incomplete file first.",3000);return}
-    const inc=refInc,m=mode.value;
-    refBusy=true;run.disabled=true;
+    const used=RF.filter(r=>r.use);
+    if(!used.length){say("Add files first.",3000);return}
+    refBusy=true;run.disabled=true;refOuts=[];refDet={};
     try{
-      const o=await completeFile(inc,RF.filter(r=>r.use),instr.value.trim(),m,say);
-      refOut={...o,name:inc.name,mode:m,blobs:inc.pack.blobs};
-      say("Done.",2500);
+      /* 1. sort the files: certain cases locally, the rest by one AI call */
+      const need=[];
+      used.forEach(r=>{
+        const ls0=localStatus(r.name,r.raw||r.text);
+        if(r.force==="ref")refDet[r.id]="complete";
+        else if(r.force==="inc")refDet[r.id]=ls0&&ls0!=="complete"?ls0:(looksDone(r.name,r.raw||r.text)===false?"cut_off":"gaps");
+        else if(ls0)refDet[r.id]=ls0;
+        else need.push(r);
+      });
+      if(need.length){say("Gemini is checking which files are unfinished...");Object.assign(refDet,await classifyFiles(need))}
+      redraw();
+      const incs=used.filter(r=>refDet[r.id]!=="complete"),refs=used.filter(r=>refDet[r.id]==="complete");
+      if(!incs.length){say("All files look finished, so there is nothing to complete. Use \"Treat as incomplete\" on a file to force it.",8000);refBusy=false;redraw();return}
+      /* 2. finish every unfinished file, with the finished ones as reference */
+      const skipped=[];
+      for(const r of incs){
+        if(!r.raw){skipped.push(r.name);continue}
+        const mode=refDet[r.id]==="cut_off"?"end":"fill";
+        const pack=packBlobs(r.raw,"BLOB");
+        const o=await completeFile({name:r.name,text:r.raw,pack:pack},refs,instr.value.trim(),mode,say);
+        refOuts.push({...o,id:r.id,name:r.name,mode:mode,blobs:pack.blobs});drawOut();
+      }
+      say(skipped.length?"Done. Add "+skipped.join(", ")+" again to complete it (it was saved before reload as reference only).":"Done.",skipped.length?8000:2500);
     }catch(e){say(e.message,9000)}
     refBusy=false;
     if(refDraw)refDraw();
   };
 
   v.append(
-    h("section",{class:"pn"},h("h2",null,"1. Incomplete file"),
-      h("p",{class:"sub"},"Upload a file that Claude left unfinished (HTML, JS, JSON, text). Large embedded audio and images are kept aside and put back afterwards."),
-      incBox,h("div",{class:"bt"},h("button",{class:"p",type:"button",onclick:()=>fin.click()},ic("up"),"Choose file"),fin)),
-    h("section",{class:"pn"},h("h2",null,"2. Reference files (optional)"),
-      h("p",{class:"sub"},"Finished files whose style the AI should follow, for example a finished lesson video. They are saved on this device. Switch on the ones to use."),
-      refBox,h("div",{class:"bt",style:"margin-top:12px"},h("button",{class:"g",type:"button",onclick:()=>frf.click()},ic("plus"),"Add reference file"),frf)),
-    h("section",{class:"pn"},h("h2",null,"3. Complete it"),
-      h("div",{class:"fg"},
-        h("label",{class:"fl full"},h("span",{class:"f"},"What should the AI do?"),mode),
-        h("label",{class:"fl full"},h("span",{class:"f"},"Extra instructions (optional)"),instr)),
+    h("section",{class:"pn"},h("h2",null,"1. Add files"),
+      h("p",{class:"sub"},"Add all files in one go: finished files, patches Claude made, and any file that may be unfinished. You do not need to sort them. The AI finds which ones are incomplete and uses the finished ones as reference. Files stay on this device. Large embedded audio and images are kept aside and put back afterwards."),
+      filesBox,h("div",{class:"bt",style:"margin-top:12px"},h("button",{class:"p",type:"button",onclick:()=>frf.click()},ic("up"),"Add files"),frf)),
+    h("section",{class:"pn"},h("h2",null,"2. Complete"),
+      h("label",{class:"fl"},h("span",{class:"f"},"Extra instructions (optional)"),instr),
       h("div",{class:"bt",style:"margin-top:14px"},run,h("button",{class:"g",type:"button",onclick:()=>nav("keys")},ic("key"),"API keys"))),
     outBox);
   redraw();
