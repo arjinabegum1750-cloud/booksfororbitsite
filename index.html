@@ -128,6 +128,14 @@ textarea.ed{width:100%;min-height:260px;padding:9px;border:1px solid var(--b);bo
 details.dt{margin-bottom:12px}
 details.dt summary{cursor:pointer;color:var(--a);font-size:14px}
 #st{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);max-width:min(92vw,560px);background:var(--t);color:var(--bg);padding:10px 16px;border-radius:10px;display:none;z-index:50;font-size:14px}
+.pw .in{min-width:0}
+.pw .g{white-space:nowrap}
+.qb{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:9px 24px;background:var(--c2);border-bottom:1px solid var(--b);font-size:13px;color:var(--wt)}
+.qb[hidden]{display:none}
+.qb span{flex:1;min-width:200px}
+.th.wait img{opacity:.6}
+.th .tg{position:absolute;left:0;right:0;bottom:0;font-size:11px;text-align:center;background:rgba(0,0,0,.62);color:#fff;padding:1px 0}
+@media(max-width:860px){.qb{padding:9px 14px}}
 </style></head><body>
 <div class="app" id="app">
  <aside class="side" id="side">
@@ -138,6 +146,7 @@ details.dt summary{cursor:pointer;color:var(--a);font-size:14px}
  <div class="scrim" id="scrim"></div>
  <div class="mainw">
   <header class="top"><button class="ico menu" id="burger" aria-label="Open menu"></button><h1 id="ptitle"></h1></header>
+  <div class="qb" id="qb" role="status" hidden></div>
   <main id="v"></main>
  </div>
 </div>
@@ -171,12 +180,14 @@ const IC={
  plus:'<path d="M12 5v14M5 12h14"/>',
  trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
  spark:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+ pin:'<path d="M9 4h6l-1 6 3 3H7l3-3z"/><path d="M12 13v7"/>',
  caretu:'<path d="M6 15l6-6 6 6"/>',
  caretd:'<path d="M6 9l6 6 6-6"/>'
 };
 const ic=(n,s=18)=>h("span",{class:"i",html:`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`});
 
 function defaultModel(){
+  if(S.pins&&S.pins.length)return S.pins[0];
   const l=(S.models&&S.models.list)||[];
   const f=l.find(m=>m.id==="gemini-flash-latest")||l.find(m=>/-flash$/.test(m.id));
   return f?f.id:"gemini-2.5-flash";
@@ -207,11 +218,19 @@ function gh(p,o={},raw){
     Accept:raw?"application/vnd.github.raw+json":"application/vnd.github+json",
     ...(o.body?{"Content-Type":"application/json"}:{})}});
 }
-async function ls(p){
-  const r=await gh(p);
-  if(r.status===404)return[];
+function cacheLs(p,a){
+  S.lsc=S.lsc||{};
+  S.lsc[p]=a.map(x=>({name:x.name,path:x.path,sha:x.sha,type:x.type}));
+  save();
+}
+/* strict=true: never fall back to the saved copy (used when uploading) */
+async function ls(p,strict){
+  let r;
+  try{r=await gh(p)}
+  catch(e){const c=!strict&&S.lsc&&S.lsc[p];if(c)return c;throw e}
+  if(r.status===404){cacheLs(p,[]);return[]}
   if(!r.ok)throw new Error("GitHub error "+r.status+" - check Settings");
-  const d=await r.json();return Array.isArray(d)?d:[];
+  const d=await r.json(),a=Array.isArray(d)?d:[];cacheLs(p,a);return a;
 }
 async function put(p,b64,msg,sha){
   const r=await gh(p,{method:"PUT",body:JSON.stringify({message:msg,content:b64,branch:S.branch||"main",...(sha?{sha}:{})})});
@@ -306,10 +325,19 @@ function fillMode(sel){
 }
 function modelList(){return(S.models&&S.models.list)||[{id:"gemini-2.5-flash",name:"Gemini 2.5 Flash"},{id:"gemini-2.5-pro",name:"Gemini 2.5 Pro"},{id:"gemini-2.5-flash-lite",name:"Gemini 2.5 Flash-Lite"}]}
 function fillModels(sel,k){
-  const l=modelList();
-  const opts=l.map(m=>h("option",{value:m.id},m.name&&m.name!==m.id?m.name+" ("+m.id+")":m.id));
-  if(!l.some(m=>m.id===k.model))opts.unshift(h("option",{value:k.model},k.model+(S.models?" (no longer listed)":"")));
-  sel.replaceChildren(...opts);sel.value=k.model;
+  const l=modelList(),pins=S.pins||[];
+  const byId={};l.forEach(m=>{byId[m.id]=m});
+  const nm=m=>m.name&&m.name!==m.id?m.name+" ("+m.id+")":m.id;
+  const mk=m=>h("option",{value:m.id},nm(m)+(m.gone?" (no longer listed)":""));
+  const pinned=pins.map(id=>byId[id]||{id:id,name:id,gone:!!S.models});
+  const shown=new Set(),kids=[];
+  if(pinned.length){kids.push(h("optgroup",{label:"Pinned"},...pinned.map(mk)));pinned.forEach(m=>shown.add(m.id))}
+  if(!S.onlyPinned||!pinned.length){
+    const rest=l.filter(m=>!pins.includes(m.id));
+    kids.push(h("optgroup",{label:pinned.length?"All other models":"All models"},...rest.map(mk)));rest.forEach(m=>shown.add(m.id));
+  }
+  if(!shown.has(k.model))kids.unshift(h("option",{value:k.model},k.model+(byId[k.model]?"":(S.models?" (no longer listed)":""))));
+  sel.replaceChildren(...kids);sel.value=k.model;
 }
 async function loadModels(k,force){
   if(!force&&S.models&&S.models.list.length&&Date.now()-S.models.at<864e5)return S.models.list;
@@ -404,14 +432,94 @@ async function makeOrbit(items,all,dir,no,pre,extra){
   }
   return res.key;
 }
-async function shrink(f){
+async function shrinkBlob(f){
   let b;try{b=await createImageBitmap(f,{imageOrientation:"from-image"})}catch(e){b=await createImageBitmap(f)}
   const k=Math.min(1,1800/Math.max(b.width,b.height));
   const c=document.createElement("canvas");c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);
   c.getContext("2d").drawImage(b,0,0,c.width,c.height);
-  const bl=await new Promise(r=>c.toBlob(r,"image/jpeg",.82));
-  return new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(",")[1]);fr.readAsDataURL(bl)});
+  return new Promise(r=>c.toBlob(r,"image/jpeg",.82));
 }
+const shrink=async f=>blobB64(await shrinkBlob(f));
+
+/* ---------- offline photo queue ----------
+   Photos are kept in IndexedDB on this device. Once they are marked "queued"
+   they upload by themselves whenever internet is available. */
+let Q=[],qdb=null,syncing=false,qErr="",qHook=null,qseq=0,memId=0;
+function qOpen(){return qdb||(qdb=new Promise((res,rej)=>{
+  if(!window.indexedDB){rej(new Error("IndexedDB not available"));return}
+  const r=indexedDB.open("bfo-queue",1);
+  r.onupgradeneeded=()=>r.result.createObjectStore("q",{keyPath:"id",autoIncrement:true});
+  r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);
+}))}
+async function qTx(mode,fn){
+  const d=await qOpen();
+  return new Promise((res,rej)=>{const t=d.transaction("q",mode);const rq=fn(t.objectStore("q"));t.oncomplete=()=>res(rq&&rq.result);t.onerror=t.onabort=()=>rej(t.error)});
+}
+const qAll=()=>qTx("readonly",s=>s.getAll());
+const qAdd=r=>qTx("readwrite",s=>s.add(r));
+const qSet=r=>{const c={...r};delete c.url;return qTx("readwrite",s=>s.put(c))};
+const qDel=id=>qTx("readwrite",s=>s.delete(id));
+const qReady=qAll().then(l=>{Q=l;qseq=Math.max(0,...Q.map(r=>r.seq||0));Q.forEach(r=>{if(!r.seq)r.seq=++qseq})}).catch(()=>{});
+async function qNew(dir,blob){
+  const r={dir:dir,blob:blob,state:"draft",seq:++qseq,t:Date.now()};
+  try{r.id=await qAdd(r)}catch(e){r.id=--memId}
+  Q.push(r);return r;
+}
+async function dropRec(r){
+  if(r.url)URL.revokeObjectURL(r.url);
+  const i=Q.indexOf(r);if(i>=0)Q.splice(i,1);
+  if(r.id>0)try{await qDel(r.id)}catch(e){}
+}
+const nQueued=()=>Q.filter(r=>r.state==="queued").length;
+function qBar(){
+  const b=$("qb");if(!b)return;
+  const n=nQueued(),off=!navigator.onLine;
+  if(!off&&!n&&!syncing){b.hidden=true;return}
+  b.hidden=false;b.replaceChildren();
+  const cnt=n+(n===1?" saved photo":" saved photos");
+  let t;
+  if(syncing)t="Uploading saved photos...";
+  else if(off)t="No internet. "+(n?cnt+" will upload automatically when internet is back.":"Photos you add are saved on this device and upload automatically when internet is back.");
+  else if(qErr)t="Upload paused: "+qErr;
+  else t=cnt+" waiting to upload.";
+  b.append(h("span",null,t));
+  if(!off&&!syncing&&n)b.append(h("button",{class:"g",onclick:()=>sync(true)},qErr?"Retry":"Upload now"));
+}
+async function sync(manual){
+  if(syncing||!ready()||!navigator.onLine)return;
+  await qReady;
+  if(manual)qErr="";
+  const list=Q.filter(r=>r.state==="queued").sort((a,b)=>a.seq-b.seq);
+  if(!list.length)return;
+  syncing=true;qErr="";qBar();
+  let done=0;const total=list.length,dirs=new Set();
+  try{
+    const byDir={};list.forEach(r=>(byDir[r.dir]=byDir[r.dir]||[]).push(r));
+    for(const dir in byDir){
+      const ex=await ls(dir,true);
+      let n=Math.max(0,...ex.map(x=>+((x.name.match(/^page-(\d+)/)||[])[1]||0)))+1;
+      for(const r of byDir[dir]){
+        if(!Q.includes(r))continue;
+        say(`Uploading saved photo ${done+1} of ${total}...`);
+        await put(`${dir}/page-${String(n).padStart(3,"0")}.jpg`,await blobB64(r.blob),"Add page "+n+" to "+dir);
+        n++;done++;dirs.add(dir);await dropRec(r);if(qHook)qHook();qBar();
+      }
+    }
+    say("Done. "+done+(done===1?" saved photo":" saved photos")+" uploaded.",4000);
+  }catch(e){
+    if(e instanceof TypeError||!navigator.onLine)say("Internet went away. The remaining photos stay saved and will upload automatically.",5000);
+    else{qErr=e.message;say("Upload paused: "+e.message,6000)}
+  }
+  syncing=false;qBar();if(qHook)qHook();
+  const tag=((document.activeElement||{}).tagName)||"";
+  if(done&&view==="lib"&&P.length===6&&dirs.has(base())&&!/^(INPUT|TEXTAREA|SELECT)$/.test(tag))render();
+}
+addEventListener("online",()=>{qBar();if(qHook)qHook();sync()});
+addEventListener("offline",()=>{qBar();if(qHook)qHook()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)sync()});
+setInterval(()=>{if(!qErr&&nQueued())sync()},30000);
+qReady.then(()=>{qBar();sync()});
+try{if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
 
 /* ---------- orbit repo link ---------- */
 function orbitLink(){
@@ -443,6 +551,7 @@ function chrome(){
   $("gear").className="ico gear"+(view==="set"?" on":"");
   $("conn").textContent=ready()?S.owner+"/"+S.repo:"GitHub not connected";
   $("ptitle").textContent=TITLES[view];
+  qBar();
 }
 function nav(v){view=v;document.body.classList.remove("nav-open");window.scrollTo(0,0);render()}
 $("gear").append(ic("gear"));$("burger").append(ic("menu",22));
@@ -479,7 +588,7 @@ async function dashPage(v){
   box.append(h("p",{class:"mut"},"Loading overview..."));
   let t,cm;
   try{[t,cm]=await Promise.all([tree(),commits().catch(()=>[])])}
-  catch(e){box.replaceChildren(h("div",{class:"empty"},e.message));return}
+  catch(e){box.replaceChildren(h("div",{class:"empty"},navigator.onLine?e.message:"No internet. The overview needs internet. You can still add photos from Library; they upload automatically later."));return}
   const dirs={};
   const get=d=>dirs[d]||(dirs[d]={path:d,pages:0,orbit:false,ver:0});
   (t.tree||[]).forEach(n=>{
@@ -530,11 +639,14 @@ async function dashPage(v){
 function keysPage(v){
   const again=()=>{v.replaceChildren();keysPage(v)};
   const modSels=[];
+  const onlyCb=h("input",{type:"checkbox","aria-label":"Show only pinned models"});onlyCb.checked=!!S.onlyPinned;
+  onlyCb.onchange=()=>{S.onlyPinned=onlyCb.checked;save();modSels.forEach(x=>{fillModels(x.sel,x.k);x.setPb()})};
   const modeSel=h("select",{class:"in"});fillMode(modeSel);
   modeSel.onchange=()=>{setMode(modeSel.value);say("Saved.",1500)};
   v.append(h("section",{class:"pn"},h("h2",null,"Gemini API keys"),
     h("p",{class:"sub",html:'Add as many keys as you need. Each key has its own model and limits. Keys are used from top to bottom, and when one reaches its limit the next one takes over. Create keys in <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--a)">Google AI Studio</a>.'}),
     h("label",{class:"fl"},h("span",{class:"f"},"Which keys to use"),modeSel),
+    h("div",{class:"chk",style:"margin-top:14px"},h("label",{class:"sw",title:"Show only pinned models"},onlyCb,h("span")),h("span",null,"Show only pinned models in the model lists")),
     h("div",{class:"bt",style:"margin-top:14px"},h("button",{class:"p",onclick:()=>{S.keys.push(newKey("Gemini key "+(S.keys.length+1)));save();again()}},ic("plus"),"Add API key"))));
   if(!S.keys.length)v.append(h("div",{class:"empty"},"No API keys yet. Add one to start making Orbit content."));
   S.keys.forEach((k,i)=>{
@@ -549,12 +661,21 @@ function keysPage(v){
     const kin=h("input",{class:"in",type:"password",value:k.key,autocomplete:"off",spellcheck:"false","aria-label":"API key"});
     kin.onchange=()=>{k.key=kin.value.trim();k.st.bad=false;k.st.err="";setPill();saved()};
     const sh=h("button",{class:"g",type:"button",onclick:()=>{kin.type=kin.type==="password"?"text":"password";sh.textContent=kin.type==="password"?"Show":"Hide"}},"Show");
-    const mod=h("select",{class:"in","aria-label":"Model"});fillModels(mod,k);modSels.push({sel:mod,k:k});
-    mod.onchange=()=>{k.model=mod.value;k.st.modelBad="";saved();fillMode(modeSel);setPill()};
+    const mod=h("select",{class:"in","aria-label":"Model"});fillModels(mod,k);
+    const pb=h("button",{class:"g",type:"button"});
+    const setPb=()=>{const on=(S.pins||[]).includes(k.model);pb.replaceChildren(ic("pin"),on?"Unpin":"Pin");pb.title=on?"Remove this model from the pinned list":"Pin this model to the top of the list";pb.setAttribute("aria-pressed",on?"true":"false")};
+    setPb();modSels.push({sel:mod,k:k,setPb:setPb});
+    pb.onclick=()=>{
+      S.pins=S.pins||[];const j=S.pins.indexOf(k.model);
+      if(j>=0)S.pins.splice(j,1);else S.pins.push(k.model);
+      save();modSels.forEach(x=>{fillModels(x.sel,x.k);x.setPb()});
+      say(j>=0?"Unpinned.":"Pinned. It now shows at the top of every model list.",2500);
+    };
+    mod.onchange=()=>{k.model=mod.value;k.st.modelBad="";saved();fillMode(modeSel);setPill();setPb()};
     const rf=h("button",{class:"g",type:"button",onclick:async()=>{
       const src=S.keys.find(okKey)||(k.key?k:null);if(!src){say("Add a working API key first.",3000);return}
       rf.disabled=true;say("Loading models...");
-      try{await loadModels(src,true);modSels.forEach(x=>fillModels(x.sel,x.k));say("Model list updated.",2500)}catch(e){say(e.message,6000)}
+      try{await loadModels(src,true);modSels.forEach(x=>{fillModels(x.sel,x.k);x.setPb()});say("Model list updated.",2500)}catch(e){say(e.message,6000)}
       rf.disabled=false;
     }},"Refresh list");
     const tmp=h("input",{class:"in",type:"number",min:0,max:2,step:0.1,value:k.temp});
@@ -563,7 +684,7 @@ function keysPage(v){
     mt.onchange=()=>{k.maxTokens=Math.min(65536,Math.max(256,Math.round(+mt.value||32000)));mt.value=k.maxTokens;saved()};
     c.append(h("div",{class:"fg"},
       h("div",{class:"full"},h("span",{class:"f"},"API key"),h("div",{class:"pw"},kin,sh)),
-      h("div",null,h("span",{class:"f"},"Model (models Google has retired are not listed)"),h("div",{class:"pw"},mod,rf)),
+      h("div",null,h("span",{class:"f"},"Model (pin your favourites to keep them on top)"),h("div",{class:"pw"},mod,pb,rf)),
       h("label",{class:"fl"},h("span",{class:"f"},"Temperature (0 is the most exact)"),tmp),
       h("label",{class:"fl"},h("span",{class:"f"},"Max output tokens"),mt)));
     const info=h("div",{class:"info"},(k.st.modelBad&&k.st.modelBad===k.model?"This model is no longer available. Pick another model. ":"")+usedToday(k)+" requests today. "+(k.st.err?"Last error: "+k.st.err+".":k.st.last?"Last success at "+k.st.last+".":"Not used yet."));
@@ -584,7 +705,7 @@ function keysPage(v){
     v.append(c);
   });
   const first=S.keys.find(okKey);
-  if(first&&(!S.models||Date.now()-S.models.at>864e5))loadModels(first).then(()=>modSels.forEach(x=>fillModels(x.sel,x.k))).catch(()=>{});
+  if(first&&(!S.models||Date.now()-S.models.at>864e5))loadModels(first).then(()=>modSels.forEach(x=>{fillModels(x.sel,x.k);x.setPb()})).catch(()=>{});
 }
 
 /* ---------- chatbot ---------- */
@@ -712,7 +833,14 @@ async function addFolder(kind){
   const n=prompt("New "+kind+" name");
   if(!n||!slug(n))return;
   try{say("Creating...");await put(base()+"/"+slug(n)+"/.gitkeep","","Add "+kind+" "+n);say("");P.push(n.trim());render()}
-  catch(e){say(e.message)}
+  catch(e){
+    if(e instanceof TypeError||!navigator.onLine){
+      /* offline: the folder is created on GitHub together with the first photo */
+      const cur=(S.lsc&&S.lsc[base()])||[];
+      if(!cur.some(x=>x.name===slug(n)))cacheLs(base(),[...cur,{name:slug(n),path:base()+"/"+slug(n),sha:"",type:"dir"}]);
+      say("No internet. The "+kind+" is saved here and will be created when the first photo uploads.",5000);P.push(n.trim());render();
+    }else say(e.message);
+  }
 }
 async function libPage(v){
   crumb(v);
@@ -724,62 +852,65 @@ async function libPage(v){
   else if(L===4||L===5){
     const kind=L===4?"subject":"chapter";
     v.append(h("h3",{class:"sec"},kind==="subject"?"Subjects":"Chapters"));
-    let d=[];try{d=(await ls(base())).filter(x=>x.type==="dir")}catch(e){say(e.message)}
+    let d=[];try{d=(await ls(base())).filter(x=>x.type==="dir")}catch(e){if(navigator.onLine)say(e.message)}
     const g=cards(v,d.map(x=>x.name.replace(/-/g," ")),n=>{P.push(n);render()});
     g.append(h("button",{class:"card add",onclick:()=>addFolder(kind)},"+ Add "+kind));
     if(!d.length)v.append(h("div",{class:"empty",style:"margin-top:12px"},"Empty. Add the first "+kind+"."));
   }else if(L===6)await photos(v);
 }
 
-let pending=[],pendFor="";
-function clearPending(){pending.forEach(p=>URL.revokeObjectURL(p.url));pending=[]}
 async function photos(v){
   const dir=base();
-  if(pendFor!==dir){clearPending();pendFor=dir}
+  await qReady;
   let all=[],items=[];
-  try{all=await ls(dir)}catch(e){say(e.message);return}
+  try{all=await ls(dir)}catch(e){if(!(e instanceof TypeError)&&navigator.onLine){say(e.message);return}}
   items=all.filter(x=>/\.(jpe?g|png|webp)$/i.test(x.name));
   const hasOrbit=all.some(x=>x.name==="orbit-chapter.js");
   v.append(h("section",{class:"pn"},h("div",{class:"row",style:"border:0;padding:0"},
     h("div",{class:"tx"},h("b",{style:"font-size:17px;white-space:normal"},P[5]),h("small",null,items.length+(items.length===1?" page photo":" page photos"))),
     h("span",{class:"st "+(hasOrbit?"ok":"")},hasOrbit?"Orbit file ready":"No Orbit file yet"))));
 
-  /* add pages: camera + gallery */
-  const addp=h("section",{class:"pn"},h("h2",null,"Add pages"),h("p",{class:"sub"},"Take photos with the camera or pick them from the gallery. On a phone, Take photo opens the camera; tap it again for each next page. Pages are numbered in the order you add them."));
+  /* add pages: camera + gallery. Every photo is saved on this device at once. */
+  const addp=h("section",{class:"pn"},h("h2",null,"Add pages"),h("p",{class:"sub"},"Take photos with the camera or pick them from the gallery. On a phone, Take photo opens the camera; tap it again for each next page. Pages are numbered in the order you add them. With no internet, photos stay saved on this device and upload by themselves when internet is back."));
   const cam=h("input",{type:"file",accept:"image/*",capture:"environment",hidden:true});
   const gal=h("input",{type:"file",accept:"image/*",multiple:true,hidden:true});
   const pg=h("div",{class:"pg"}),actions=h("div",{class:"bt",style:"margin-top:12px"});
+  const urlOf=r=>r.url||(r.url=URL.createObjectURL(r.blob));
   async function doUp(btn){
     btn.disabled=true;
-    try{
-      const ex=await ls(dir);
-      let n=Math.max(0,...ex.map(x=>+((x.name.match(/^page-(\d+)/)||[])[1]||0)))+1;
-      const total=pending.length;let i=0;
-      while(pending.length){
-        say(`Uploading ${++i} of ${total}...`);
-        await put(`${dir}/page-${String(n).padStart(3,"0")}.jpg`,await shrink(pending[0].f),"Add page "+n+" to "+dir);
-        n++;URL.revokeObjectURL(pending[0].url);pending.shift();draw();
-      }
-      say("Done. "+total+(total===1?" photo":" photos")+" saved.",3500);render();
-    }catch(e){say(e.message);btn.disabled=false}
+    for(const r of Q.filter(x=>x.dir===dir&&x.state==="draft")){r.state="queued";if(r.id>0)try{await qSet(r)}catch(e){}}
+    qBar();draw();
+    if(navigator.onLine){await sync(true);if(view==="lib"&&P.length===6&&base()===dir&&!Q.some(r=>r.dir===dir&&r.state==="queued"))render()}
+    else say("Saved on this device. It will upload automatically when internet is back.",5000);
   }
   function draw(){
-    pg.replaceChildren(...pending.map((p,i)=>h("div",{class:"th"},h("img",{src:p.url,alt:"New page "+(i+1)}),h("button",{type:"button","aria-label":"Remove photo "+(i+1),onclick:()=>{URL.revokeObjectURL(p.url);pending.splice(i,1);draw()}},"x"))));
+    const mine=Q.filter(r=>r.dir===dir).sort((a,b)=>a.seq-b.seq);
+    const ds=mine.filter(r=>r.state==="draft"),qd=mine.length-ds.length;
+    pg.replaceChildren(...mine.map((r,i)=>h("div",{class:"th"+(r.state==="queued"?" wait":"")},
+      h("img",{src:urlOf(r),alt:"New page "+(i+1)}),
+      h("button",{type:"button","aria-label":"Remove photo "+(i+1),onclick:async()=>{await dropRec(r);draw();qBar()}},"x"),
+      r.state==="queued"?h("span",{class:"tg"},"Waiting"):null)));
     actions.replaceChildren();
-    if(!pending.length)return;
-    actions.append(h("button",{class:"p",onclick:e=>doUp(e.currentTarget)},ic("up"),"Upload "+pending.length+(pending.length===1?" photo":" photos")),h("button",{class:"g",onclick:()=>{clearPending();draw()}},"Clear"));
+    if(ds.length){
+      const w=ds.length+(ds.length===1?" photo":" photos");
+      actions.append(h("button",{class:"p",onclick:e=>doUp(e.currentTarget)},ic("up"),navigator.onLine?"Upload "+w:"Save "+w+" for later"),
+        h("button",{class:"g",onclick:async()=>{for(const r of ds)await dropRec(r);draw()}},"Clear"));
+    }
+    if(qd)actions.append(h("small",{class:"mut"},qd+(qd===1?" photo is":" photos are")+" saved on this device and will upload automatically when internet is available."));
   }
-  const take=(inp,sort)=>{
+  qHook=draw;
+  const take=async(inp,sort)=>{
     const fs=[...inp.files];inp.value="";if(!fs.length)return;
     if(sort)fs.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
-    fs.forEach(f=>pending.push({f:f,url:URL.createObjectURL(f)}));draw();
+    for(const f of fs){let bl;try{bl=await shrinkBlob(f)}catch(e){bl=f}await qNew(dir,bl)}
+    draw();
   };
   cam.onchange=()=>take(cam,false);gal.onchange=()=>take(gal,true);
   addp.append(h("div",{class:"bt"},
     h("button",{class:"p",type:"button",onclick:()=>cam.click()},ic("cam"),"Take photo"),
     h("button",{class:"g",type:"button",onclick:()=>gal.click()},ic("img"),"Choose from gallery"),cam,gal),pg,actions);
   v.append(addp);draw();
-  if(!items.length){v.append(h("div",{class:"empty"},"No photos yet. Add the pages of this chapter above."));return}
+  if(!items.length){v.append(h("div",{class:"empty"},navigator.onLine?"No photos yet. Add the pages of this chapter above.":"No internet, so saved pages cannot be shown. New photos are kept on this device and upload when internet is back."));return}
 
   /* make Orbit content */
   const ed=h("div");
