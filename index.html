@@ -134,6 +134,11 @@ details.dt summary{cursor:pointer;color:var(--a);font-size:14px}
 .qb[hidden]{display:none}
 .qb span{flex:1;min-width:200px}
 .th.wait img{opacity:.6}
+.ph.sel{outline:3px solid var(--a)}
+.ph.selm{cursor:pointer}
+.ph .ck{position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.45);color:#fff;display:grid;place-items:center;font-size:14px;line-height:1}
+.ph.sel .ck{background:var(--a);color:var(--on)}
+.sg{border:1px solid var(--b);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--c2)}
 .th .tg{position:absolute;left:0;right:0;bottom:0;font-size:11px;text-align:center;background:rgba(0,0,0,.62);color:#fff;padding:1px 0}
 @media(max-width:860px){.qb{padding:9px 14px}}
 .pv{display:block;width:100%;height:420px;border:1px solid var(--b);border-radius:9px;background:#fff;margin-top:12px}
@@ -219,7 +224,7 @@ const base=()=>"books/"+P.map(slug).join("/");
 const api=p=>`https://api.github.com/repos/${S.owner}/${S.repo}/contents/${p.split("/").map(encodeURIComponent).join("/")}`;
 function gh(p,o={},raw){
   const get=!o.method||o.method==="GET";
-  return fetch(api(p)+(get?"?ref="+encodeURIComponent(S.branch||"main"):""),{...o,headers:{
+  return fetch(api(p)+(get?"?ref="+encodeURIComponent(S.branch||"main"):""),{...o,...(get?{cache:"no-store"}:{}),headers:{
     Authorization:"Bearer "+S.token,
     Accept:raw?"application/vnd.github.raw+json":"application/vnd.github+json",
     ...(o.body?{"Content-Type":"application/json"}:{})}});
@@ -238,13 +243,40 @@ async function ls(p,strict){
   if(!r.ok)throw new Error("GitHub error "+r.status+" - check Settings");
   const d=await r.json(),a=Array.isArray(d)?d:[];cacheLs(p,a);return a;
 }
+/* write with automatic wait-and-retry when GitHub says "slow down" */
+async function ghw(p,o){
+  for(let a=0;;a++){
+    const r=await gh(p,o);
+    if(r.ok)return r;
+    let m="";try{m=(await r.clone().json()).message||""}catch(e){}
+    const rate=(r.status===403||r.status===429)&&/rate limit|abuse|secondary|too many/i.test(m);
+    if((rate||r.status>=500||r.status===409)&&a<6){
+      let w=+r.headers.get("retry-after")||0;if(!w)w=rate?60:3*(a+1);
+      for(let t=Math.min(w,120);t>0;t--){say((rate?"GitHub asked to slow down. ":"GitHub is busy. ")+"Continuing in "+t+" s...");await sleep(1000)}
+      continue;
+    }
+    throw new Error(m||String(r.status));
+  }
+}
 async function put(p,b64,msg,sha){
-  const r=await gh(p,{method:"PUT",body:JSON.stringify({message:msg,content:b64,branch:S.branch||"main",...(sha?{sha}:{})})});
-  if(!r.ok)throw new Error((await r.json()).message||r.status);
+  await ghw(p,{method:"PUT",body:JSON.stringify({message:msg,content:b64,branch:S.branch||"main",...(sha?{sha}:{})})});
 }
 async function del(p,sha){
-  const r=await gh(p,{method:"DELETE",body:JSON.stringify({message:"Delete "+p,sha,branch:S.branch||"main"})});
-  if(!r.ok)throw new Error((await r.json()).message||r.status);
+  await ghw(p,{method:"DELETE",body:JSON.stringify({message:"Delete "+p,sha,branch:S.branch||"main"})});
+}
+/* many changes in ONE commit: changes = [{path, sha}] where sha=null deletes the file.
+   An existing file's sha at a new path moves it without uploading again. */
+async function commitTree(changes,msg){
+  const br=S.branch||"main",bp=br.split("/").map(encodeURIComponent).join("/");
+  const H={Authorization:"Bearer "+S.token,Accept:"application/vnd.github+json","Content-Type":"application/json"};
+  const R=p=>`https://api.github.com/repos/${S.owner}/${S.repo}/git/${p}`;
+  const j=async r=>{const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||("GitHub error "+r.status));return d};
+  const ref=await j(await fetch(R("ref/heads/"+bp),{headers:H,cache:"no-store"}));
+  const head=ref.object.sha;
+  const cm=await j(await fetch(R("commits/"+head),{headers:H,cache:"no-store"}));
+  const tr=await j(await fetch(R("trees"),{method:"POST",headers:H,body:JSON.stringify({base_tree:cm.tree.sha,tree:changes.map(c=>({path:c.path,mode:"100644",type:"blob",sha:c.sha||null}))})}));
+  const nc=await j(await fetch(R("commits"),{method:"POST",headers:H,body:JSON.stringify({message:msg,tree:tr.sha,parents:[head]})}));
+  await j(await fetch(R("refs/heads/"+bp),{method:"PATCH",headers:H,body:JSON.stringify({sha:nc.sha})}));
 }
 async function tree(){
   const r=await fetch(`https://api.github.com/repos/${S.owner}/${S.repo}/git/trees/${encodeURIComponent(S.branch||"main")}?recursive=1`,{headers:{Authorization:"Bearer "+S.token,Accept:"application/vnd.github+json"}});
@@ -444,8 +476,20 @@ async function shrinkBlob(f){
   const k=Math.min(1,1800/Math.max(b.width,b.height));
   const c=document.createElement("canvas");c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);
   c.getContext("2d").drawImage(b,0,0,c.width,c.height);
+  if(b.close)b.close();
   return new Promise(r=>c.toBlob(r,"image/jpeg",.82));
 }
+async function shrinkTo(bl,max,q){
+  const b=await createImageBitmap(bl);
+  const k=Math.min(1,max/Math.max(b.width,b.height));
+  const c=document.createElement("canvas");c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);
+  c.getContext("2d").drawImage(b,0,0,c.width,c.height);
+  if(b.close)b.close();
+  return new Promise(r=>c.toBlob(r,"image/jpeg",q));
+}
+const isPhotoView=()=>P.length===6||(P.length===5&&P[4]==="All");
+const dlBlob=(name,bl)=>{const a=h("a",{href:URL.createObjectURL(bl),download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),8000)};
+async function dlFile(it){try{say("Preparing download...");const r=await gh(it.path,{},true);if(!r.ok)throw new Error("Could not load "+it.name);dlBlob(it.name,await r.blob());say("Downloaded "+it.name,3000)}catch(e){say(e.message)}}
 const shrink=async f=>blobB64(await shrinkBlob(f));
 
 /* ---------- offline photo queue ----------
@@ -508,18 +552,25 @@ async function sync(manual){
       for(const r of byDir[dir]){
         if(!Q.includes(r))continue;
         say(`Uploading saved photo ${done+1} of ${total}...`);
-        await put(`${dir}/page-${String(n).padStart(3,"0")}.jpg`,await blobB64(r.blob),"Add page "+n+" to "+dir);
+        const b64=await blobB64(r.blob);
+        for(let tr=0;;tr++){
+          try{await put(`${dir}/page-${String(n).padStart(3,"0")}.jpg`,b64,"Add page "+n+" to "+dir);break}
+          catch(e){if(tr<8&&/sha|already exists/i.test(e.message)){n++;continue}throw e}
+        }
         n++;done++;dirs.add(dir);await dropRec(r);if(qHook)qHook();qBar();
+        if(done<total)await sleep(700);
       }
     }
     say("Done. "+done+(done===1?" saved photo":" saved photos")+" uploaded.",4000);
+    if(done<total)say(done+" of "+total+" uploaded.");
   }catch(e){
-    if(e instanceof TypeError||!navigator.onLine)say("Internet went away. The remaining photos stay saved. Press Upload now when internet is back.",5000);
-    else{qErr=e.message;say("Upload paused: "+e.message,6000)}
+    const left=Q.filter(r=>r.state==="queued").length;
+    if(e instanceof TypeError||!navigator.onLine)say("Internet went away. "+done+" uploaded, "+left+" still saved on this device. Press Upload now when internet is back.",8000);
+    else{qErr=e.message+" ("+done+" uploaded, "+left+" still saved on this device)";say("Upload paused: "+qErr,10000)}
   }
   syncing=false;qBar();if(qHook)qHook();
   const tag=((document.activeElement||{}).tagName)||"";
-  if(done&&view==="lib"&&P.length===6&&dirs.has(base())&&!/^(INPUT|TEXTAREA|SELECT)$/.test(tag))render();
+  if(done&&view==="lib"&&isPhotoView()&&dirs.has(base())&&!/^(INPUT|TEXTAREA|SELECT)$/.test(tag))render();
 }
 addEventListener("online",()=>{qBar();if(qHook)qHook()});
 addEventListener("offline",()=>{qBar();if(qHook)qHook()});
@@ -600,7 +651,7 @@ async function dashPage(v){
   (t.tree||[]).forEach(n=>{
     if(n.type!=="blob"||n.path.indexOf("books/")!==0)return;
     const p=n.path.split("/"),name=p[p.length-1];
-    if(p.length===8){
+    if(p.length===8&&p[6]!=="_documents"){
       const o=get(p.slice(0,7).join("/"));
       if(/\.(jpe?g|png|webp)$/i.test(name))o.pages++;else if(name==="orbit-chapter.js")o.orbit=true;
     }
@@ -1130,28 +1181,105 @@ async function libPage(v){
     listWithAdd(v,mergeNames(MED,await listDirs(base())),"medium",base(),m=>{P.push(m);render()},false);
   }
   else if(L===4||L===5){
+    if(L===5&&P[4]==="All"){await photos(v);return}
     const kind=L===4?"subject":"chapter";
     v.append(h("h3",{class:"sec"},kind==="subject"?"Subjects":"Chapters"));
-    let d=[];try{d=(await ls(base())).filter(x=>x.type==="dir")}catch(e){if(navigator.onLine)say(e.message)}
-    const g=cards(v,d.map(x=>x.name),n=>{P.push(n);render()});
-    g.append(h("button",{class:"card add",onclick:()=>addFolder(kind)},"+ Add "+kind));
+    if(L===4)v.append(h("p",{class:"sub"},"All: put photos of any subjects here. The AI finds the subject and chapter of each page and sorts them for you."));
+    let d=[];try{d=(await ls(base())).filter(x=>x.type==="dir"&&x.name[0]!=="_").map(x=>x.name)}catch(e){if(navigator.onLine)say(e.message)}
+    d=d.filter(x=>x!=="All");
+    const g=cards(v,L===4?["All",...d]:d,n=>{P.push(n);render()});
+    g.append(h("button",{class:"card add",onclick:()=>addFolder(kind,null,true,L===4?["All",...d]:d)},"+ Add "+kind));
     if(!d.length)v.append(h("div",{class:"empty",style:"margin-top:12px"},"Empty. Add the first "+kind+"."));
+    if(L===5)v.append(filesPanel(base()));
   }else if(L===6)await photos(v);
 }
 
+/* ---------- files kept per subject (patch, PDF, documents) ---------- */
+function filesPanel(dir){
+  const docs=dir+"/_documents";
+  const pn=h("section",{class:"pn"},h("h2",null,"Files (patch, PDF, documents)"),
+    h("p",{class:"sub"},"Keep patches, PDFs and any other documents for this folder here. They are saved in its _documents folder."));
+  const list=h("div",{class:"rows"}),inp=h("input",{type:"file",multiple:true,hidden:true});
+  async function load(){
+    list.replaceChildren(h("small",{class:"mut"},"Loading..."));
+    let a=[];
+    try{a=(await ls(docs)).filter(x=>x.type==="file"&&x.name!==".gitkeep")}
+    catch(e){list.replaceChildren(h("div",{class:"empty"},navigator.onLine?e.message:"No internet, so files cannot be shown."));return}
+    list.replaceChildren();
+    if(!a.length){list.append(h("div",{class:"empty"},"No files yet."));return}
+    a.forEach(it=>list.append(h("div",{class:"row"},
+      h("div",{class:"tx"},h("b",null,it.name),h("small",null,it.size?fmt(it.size):"")),
+      h("button",{class:"g",type:"button",onclick:()=>dlFile(it)},ic("down"),"Download"),
+      h("button",{class:"dg",type:"button","aria-label":"Delete "+it.name,onclick:async()=>{
+        if(!confirm("Delete "+it.name+"?"))return;
+        try{say("Deleting...");await del(it.path,it.sha);say("Deleted.",2000);load()}catch(e){say(e.message)}
+      }},ic("trash")))));
+  }
+  inp.onchange=async()=>{
+    const fs=[...inp.files];inp.value="";if(!fs.length)return;
+    if(!navigator.onLine){say("No internet. Files can be added only when you are online.",4000);return}
+    let ok=0;
+    for(const f of fs){
+      if(f.size>50e6){say(f.name+" is bigger than 50 MB, so it was skipped.",5000);continue}
+      try{
+        const name=f.name.replace(/[\/\\?#%]+/g,"").trim()||"file";
+        say("Uploading "+name+"...");
+        const cur=(await ls(docs,true)).find(x=>x.name===name);
+        if(cur&&!confirm(name+" already exists. Replace it?"))continue;
+        await put(docs+"/"+name,await blobB64(f),"Add file "+name,cur&&cur.sha);ok++;
+      }catch(e){say(e.message,6000)}
+    }
+    if(ok)say(ok+(ok===1?" file":" files")+" saved.",3000);
+    load();
+  };
+  pn.append(list,h("div",{class:"bt",style:"margin-top:12px"},h("button",{class:"p",type:"button",onclick:()=>inp.click()},ic("up"),"Add files"),inp));
+  load();
+  return pn;
+}
+
+/* ---------- AI sort: find subject and chapter of mixed photos ---------- */
+const SORT_SCHEMA={type:"ARRAY",items:{type:"OBJECT",properties:{photo:{type:"INTEGER"},subject:{type:"STRING"},chapter_no:{type:"INTEGER"},chapter_title:{type:"STRING"},confident:{type:"BOOLEAN"}},required:["photo","subject","chapter_no","chapter_title","confident"]}};
+const cleanName=t=>String(t||"").replace(/[\/\\?#%:*"<>|]+/g," ").replace(/\s+/g," ").trim().replace(/\.+$/,"");
+const chapName=(no,title)=>no>0?("Chapter "+no+(title?" "+title.slice(0,40).trim():"")):(title.slice(0,50).trim()||"Unknown chapter");
+async function detectPlan(items,known){
+  const res=[];let last=null;known=[...known];
+  for(let i=0;i<items.length;i+=20){
+    const chunk=items.slice(i,i+20);
+    const parts=[{text:"Each photo below is one page of a school textbook or workbook (Assam, India; the text may be Assamese, Bengali, English or Hindi). For every photo give: subject = the subject of the book in English (for example Mathematics, General Science, Social Science, English, Assamese, Hindi). "+(known.length?"Reuse one of these existing subject names exactly when it fits: "+known.join(", ")+". ":"")+"chapter_no = the chapter number as printed on the page or its running header (0 if not visible); chapter_title = the chapter title as printed, in the book's own language (empty if not visible). A page with no heading that clearly continues the previous photo belongs to the same chapter, so repeat its subject and chapter. "+(last?"The photo just before this batch was subject \""+last.subject+"\", chapter "+last.no+" \""+last.title+"\". ":"")+"Set confident to false for covers, blurry, unreadable or unrelated pages. Return one entry per photo, with photo = its number."}];
+    for(let k=0;k<chunk.length;k++){
+      say("Loading photo "+(i+k+1)+" of "+items.length+"...");
+      const r=await gh(chunk[k].path,{},true);if(!r.ok)throw new Error("Could not load "+chunk[k].name);
+      let b64;try{b64=await blobB64(await shrinkTo(await r.blob(),1100,.6))}catch(e){b64=await blobB64(await (await gh(chunk[k].path,{},true)).blob())}
+      parts.push({text:"--- Photo "+(k+1)+" ---"});parts.push({inline_data:{mime_type:"image/jpeg",data:b64}});
+    }
+    const out=await gemRun(parts,{responseMimeType:"application/json",responseSchema:SORT_SCHEMA});
+    let arr;try{arr=JSON.parse(out.text)}catch(e){throw new Error("Gemini's answer could not be read. Try again.")}
+    if(!Array.isArray(arr))arr=[];
+    chunk.forEach((it,k)=>{
+      const m=arr.find(x=>x&&+x.photo===k+1)||{};
+      const subject=cleanName(m.subject),no=+m.chapter_no||0,title=cleanName(m.chapter_title);
+      const r={it:it,subject:subject,no:no,title:title,ok:!!subject&&m.confident!==false};
+      res.push(r);
+      if(r.ok){last=r;if(!known.some(x=>x.toLowerCase()===subject.toLowerCase()))known.push(subject)}
+    });
+  }
+  return res;
+}
+
 async function photos(v){
+  const mixed=P.length===5;
   const dir=base();
   await qReady;
   let all=[],items=[];
   try{all=await ls(dir)}catch(e){if(!(e instanceof TypeError)&&navigator.onLine){say(e.message);return}}
-  items=all.filter(x=>/\.(jpe?g|png|webp)$/i.test(x.name));
+  items=all.filter(x=>/\.(jpe?g|png|webp)$/i.test(x.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
   const hasOrbit=all.some(x=>x.name==="orbit-chapter.js");
   v.append(h("section",{class:"pn"},h("div",{class:"row",style:"border:0;padding:0"},
-    h("div",{class:"tx"},h("b",{style:"font-size:17px;white-space:normal"},nm(P[5])),h("small",null,items.length+(items.length===1?" page photo":" page photos"))),
-    h("span",{class:"st "+(hasOrbit?"ok":"")},hasOrbit?"Orbit file ready":"No Orbit file yet"))));
+    h("div",{class:"tx"},h("b",{style:"font-size:17px;white-space:normal"},mixed?"All subjects (mixed photos)":nm(P[5])),h("small",null,items.length+(items.length===1?" page photo":" page photos"))),
+    mixed?null:h("span",{class:"st "+(hasOrbit?"ok":"")},hasOrbit?"Orbit file ready":"No Orbit file yet"))));
 
   /* add pages: camera + gallery. Every photo is saved on this device at once. */
-  const addp=h("section",{class:"pn"},h("h2",null,"Add pages"),h("p",{class:"sub"},"Take photos or pick them from the gallery. Pages are numbered in the order you add them. Photos upload only when you press Upload. Without internet they stay on this device."));
+  const addp=h("section",{class:"pn"},h("h2",null,"Add pages"),h("p",{class:"sub"},(mixed?"Add pages of any subject, in any order. ":"")+"Take photos or pick them from the gallery. Pages are numbered in the order you add them. Photos upload only when you press Upload. Without internet they stay on this device."));
   const cam=h("input",{type:"file",accept:"image/*",capture:"environment",hidden:true});
   const gal=h("input",{type:"file",accept:"image/*",multiple:true,hidden:true});
   const pg=h("div",{class:"pg"}),actions=h("div",{class:"bt",style:"margin-top:12px"});
@@ -1160,7 +1288,7 @@ async function photos(v){
     btn.disabled=true;
     for(const r of Q.filter(x=>x.dir===dir&&x.state==="draft")){r.state="queued";if(r.id>0)try{await qSet(r)}catch(e){}}
     qBar();draw();
-    if(navigator.onLine){await sync(true);if(view==="lib"&&P.length===6&&base()===dir&&!Q.some(r=>r.dir===dir&&r.state==="queued"))render()}
+    if(navigator.onLine){await sync(true);if(view==="lib"&&isPhotoView()&&base()===dir&&!Q.some(r=>r.dir===dir&&r.state==="queued"))render()}
     else say("Saved on this device. Press Upload now when internet is back.",5000);
   }
   function draw(){
@@ -1174,7 +1302,7 @@ async function photos(v){
     if(ds.length){
       const w=ds.length+(ds.length===1?" photo":" photos");
       actions.append(h("button",{class:"p",onclick:e=>doUp(e.currentTarget)},ic("up"),navigator.onLine?"Upload "+w:"Save "+w+" for later"),
-        h("button",{class:"g",onclick:async()=>{for(const r of ds)await dropRec(r);draw()}},"Clear"));
+        h("button",{class:"g",onclick:async()=>{if(ds.length>1&&!confirm("Remove all "+ds.length+" photos that are not uploaded yet?"))return;for(const r of ds)await dropRec(r);draw()}},"Clear"));
     }
     if(qd)actions.append(h("small",{class:"mut"},qd+(qd===1?" photo is":" photos are")+" saved on this device. Use the Upload now button when internet is available."));
   }
@@ -1182,16 +1310,94 @@ async function photos(v){
   const take=async(inp,sort)=>{
     const fs=[...inp.files];inp.value="";if(!fs.length)return;
     if(sort)fs.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
-    for(const f of fs){let bl;try{bl=await shrinkBlob(f)}catch(e){bl=f}await qNew(dir,bl)}
-    draw();
+    let n=0;
+    for(const f of fs){
+      say("Preparing photo "+(n+1)+" of "+fs.length+"...");
+      let bl;try{bl=await shrinkBlob(f)}catch(e){bl=f}
+      await qNew(dir,bl);n++;
+      if(n%10===0)draw();
+    }
+    draw();say(n+(n===1?" photo":" photos")+" added. Check the count below, then press Upload.",5000);
   };
   cam.onchange=()=>take(cam,false);gal.onchange=()=>take(gal,true);
   addp.append(h("div",{class:"bt"},
     h("button",{class:"p",type:"button",onclick:()=>cam.click()},ic("cam"),"Take photo"),
     h("button",{class:"g",type:"button",onclick:()=>gal.click()},ic("img"),"Choose from gallery"),cam,gal),pg,actions);
   v.append(addp);draw();
-  if(!items.length){v.append(h("div",{class:"empty"},navigator.onLine?"No photos yet. Add the pages of this chapter above.":"No internet, so saved pages cannot be shown. New photos are kept on this device until you upload them."));return}
 
+  v.append(filesPanel(dir));
+
+  if(!items.length){v.append(h("div",{class:"empty"},navigator.onLine?"No photos yet. Add the pages above.":"No internet, so saved pages cannot be shown. New photos are kept on this device until you upload them."));return}
+
+  if(mixed){
+    /* sort with AI */
+    const sp=h("section",{class:"pn"},h("h2",null,"Sort with AI"),
+      h("p",{class:"sub"},"Gemini reads the pages in this folder, finds the subject and chapter of each one and shows you a plan. Nothing moves until you press Move into folders."));
+    const plan=h("div"),go=h("button",{class:"p",type:"button"},ic("spark"),"Detect subjects and chapters");
+    const parent="books/"+P.slice(0,4).map(slug).join("/");
+    go.onclick=async()=>{
+      const calls=Math.ceil(items.length/20);
+      if(!confirm("Gemini will read "+items.length+" photos in "+calls+(calls===1?" request":" requests")+". Continue?"))return;
+      go.disabled=true;plan.replaceChildren();
+      try{
+        const known=(await listDirs(parent)).filter(x=>x!=="All"&&x[0]!=="_");
+        const res=await detectPlan(items,known);say("");
+        const groups=new Map(),unsure=[];
+        res.forEach(r=>{
+          if(!r.ok){unsure.push(r);return}
+          const key=r.subject.toLowerCase()+"|"+(r.no>0?r.no:"t:"+r.title.toLowerCase());
+          if(!groups.has(key))groups.set(key,{subject:r.subject,no:r.no,title:r.title,list:[]});
+          const g=groups.get(key);if(!g.title&&r.title)g.title=r.title;g.list.push(r.it);
+        });
+        const rows=[...groups.values()].map(g=>({g:g,use:true,sub:g.subject,ch:chapName(g.no,g.title),def:chapName(g.no,g.title)}));
+        plan.append(h("h3",{class:"sec"},"Plan"));
+        if(!rows.length)plan.append(h("div",{class:"empty"},"The AI could not tell the subject of any page. Try clearer photos."));
+        rows.forEach(r=>{
+          const cb=h("input",{type:"checkbox","aria-label":"Move this group"});cb.checked=true;cb.onchange=()=>{r.use=cb.checked};
+          const si=h("input",{class:"in",value:r.sub});si.oninput=()=>{r.sub=si.value};
+          const ci=h("input",{class:"in",value:r.ch});ci.oninput=()=>{r.ch=ci.value};
+          plan.append(h("div",{class:"sg"},h("div",{class:"fg"},
+            h("label",{class:"fl"},h("span",{class:"f"},"Subject"),si),
+            h("label",{class:"fl"},h("span",{class:"f"},"Chapter folder"),ci)),
+            h("div",{class:"chk",style:"margin-top:10px"},h("label",{class:"sw"},cb,h("span")),h("span",{class:"mut"},"Move "+r.g.list.length+(r.g.list.length===1?" page":" pages")))));
+        });
+        if(unsure.length)plan.append(h("p",{class:"note"},unsure.length+(unsure.length===1?" page is":" pages are")+" not clear enough ("+unsure.slice(0,6).map(x=>x.it.name).join(", ")+(unsure.length>6?", ...":"")+"). They stay in All."));
+        const mv=h("button",{class:"p",type:"button"},"Move into folders");
+        mv.onclick=async()=>{
+          const use=rows.filter(r=>r.use&&cleanName(r.sub)&&cleanName(r.ch));
+          if(!use.length){say("Nothing to move.",3000);return}
+          const n=use.reduce((a,r)=>a+r.g.list.length,0);
+          if(!confirm("Move "+n+" photos into "+use.length+(use.length===1?" chapter folder?":" chapter folders?")))return;
+          mv.disabled=true;
+          try{
+            const changes=[],cnt={};
+            for(const r of use){
+              const sp0=parent+"/"+slug(cleanName(r.sub));
+              let name=cleanName(r.ch);
+              if(r.ch===r.def&&r.g.no>0){
+                const ex=(await listDirs(sp0)).find(d=>((d.match(/\d+/)||[])[0])===String(r.g.no)&&d[0]!=="_");
+                if(ex)name=ex;
+              }
+              const dest=sp0+"/"+slug(name);
+              if(cnt[dest]===undefined){const ex=await ls(dest,true);cnt[dest]=Math.max(0,...ex.map(x=>+((x.name.match(/^page-(\d+)/)||[])[1]||0)))}
+              for(const it of r.g.list){
+                const ext=(it.name.match(/\.(jpe?g|png|webp)$/i)||[".jpg"])[0].toLowerCase();
+                cnt[dest]++;
+                changes.push({path:dest+"/page-"+String(cnt[dest]).padStart(3,"0")+ext,sha:it.sha},{path:it.path,sha:null});
+              }
+            }
+            say("Moving "+n+" photos...");
+            await commitTree(changes,"Sort "+n+" photos from All into subject folders");
+            say("Done. "+n+" photos moved.",4000);render();
+          }catch(e){say(e.message,8000);mv.disabled=false}
+        };
+        plan.append(h("div",{class:"bt",style:"margin-top:12px"},mv,h("button",{class:"g",type:"button",onclick:()=>plan.replaceChildren()},"Cancel")));
+      }catch(e){say(e.message,9000)}
+      go.disabled=false;
+    };
+    sp.append(h("div",{class:"bt"},go,h("button",{class:"g",type:"button",onclick:()=>nav("keys")},ic("key"),"Manage keys")),plan);
+    v.append(sp);
+  }else{
   /* make Orbit content */
   const ed=h("div");
   const dlName=n=>slug(P[5])+"-"+n;
@@ -1268,20 +1474,50 @@ async function photos(v){
     });
   })();
 
-  /* page photos */
-  const g=h("div",{class:"grid"});
-  v.append(h("section",{class:"pn"},h("h2",null,"Pages ("+items.length+")"),g));
-  for(const it of items){
-    const im=h("img",{alt:it.name});
-    g.append(h("div",{class:"ph"},im,h("button",{"aria-label":"Delete "+it.name,onclick:async()=>{
-      if(!confirm("Delete "+it.name+"?"))return;
-      try{await del(it.path,it.sha);render()}catch(e){say(e.message)}
-    }},"x"),h("span",null,it.name)));
+
   }
-  const imgs=[...g.querySelectorAll("img")];
-  for(let i=0;i<items.length;i++){
-    try{const r=await gh(items[i].path,{},true);if(r.ok)imgs[i].src=URL.createObjectURL(await r.blob())}catch(e){}
+
+  /* page photos: select and delete */
+  const sel=new Set(),urlCache={},imgEls={};let selecting=false;
+  const pagesPn=h("section",{class:"pn"});v.append(pagesPn);
+  function drawPages(){
+    pagesPn.replaceChildren(h("h2",null,"Pages ("+items.length+")"));
+    const tb=h("div",{class:"bt",style:"margin-bottom:12px"});
+    if(!selecting)tb.append(h("button",{class:"g",type:"button",onclick:()=>{selecting=true;drawPages()}},"Select"));
+    else{
+      const allOn=sel.size===items.length;
+      tb.append(
+        h("button",{class:"g",type:"button",onclick:()=>{if(allOn)sel.clear();else items.forEach(it=>sel.add(it.path));drawPages()}},allOn?"Unselect all":"Select all"),
+        h("button",{class:"dg",type:"button",disabled:!sel.size,onclick:async()=>{
+          if(!sel.size)return;
+          if(!confirm("Delete "+sel.size+(sel.size===1?" photo":" photos")+" from GitHub? This cannot be undone."))return;
+          try{say("Deleting "+sel.size+" photos...");await commitTree([...sel].map(p=>({path:p,sha:null})),"Delete "+sel.size+" page photos from "+dir);say("Deleted.",3000);render()}
+          catch(e){say(e.message,8000)}
+        }},ic("trash"),"Delete selected ("+sel.size+")"),
+        h("button",{class:"g",type:"button",onclick:()=>{selecting=false;sel.clear();drawPages()}},"Done"));
+    }
+    pagesPn.append(tb);
+    const g=h("div",{class:"grid"});pagesPn.append(g);
+    for(const it of items){
+      const im=h("img",{alt:it.name});imgEls[it.path]=im;if(urlCache[it.path])im.src=urlCache[it.path];
+      const on=sel.has(it.path);
+      g.append(h("div",{class:"ph"+(selecting?" selm":"")+(on?" sel":""),onclick:selecting?()=>{if(sel.has(it.path))sel.delete(it.path);else sel.add(it.path);drawPages()}:null},im,
+        selecting?h("span",{class:"ck","aria-hidden":"true"},on?"\u2713":""):h("button",{"aria-label":"Delete "+it.name,onclick:async()=>{
+          if(!confirm("Delete "+it.name+"?"))return;
+          try{await del(it.path,it.sha);render()}catch(e){say(e.message)}
+        }},"x"),h("span",null,it.name)));
+    }
   }
+  drawPages();
+  let qi=0;
+  const worker=async()=>{
+    while(qi<items.length){
+      const it=items[qi++];
+      try{const r=await gh(it.path,{},true);if(r.ok)urlCache[it.path]=URL.createObjectURL(await r.blob())}catch(e){}
+      const im=imgEls[it.path];if(im&&urlCache[it.path])im.src=urlCache[it.path];
+    }
+  };
+  await Promise.all([worker(),worker(),worker(),worker()]);
 }
 render();
 </script></body></html>
