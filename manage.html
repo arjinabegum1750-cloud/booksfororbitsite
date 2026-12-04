@@ -1,0 +1,170 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Manage books</title>
+<style>
+:root{--bg:#eef0f6;--c:#fff;--c2:#f6f7fb;--t:#171c2e;--m:#5d667c;--a:#3a3fd8;--on:#fff;--b:#d9dded;--r:#c0392b}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1019;--c:#171a28;--c2:#1d2133;--t:#eceef7;--m:#98a0b8;--a:#8e92ff;--on:#0e1019;--b:#2b3046;--r:#ff7b6b}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI","Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--t)}
+header{display:flex;gap:10px;align-items:center;padding:12px 16px;background:var(--c);border-bottom:1px solid var(--b);position:sticky;top:0;z-index:5}
+header h1{font-size:17px;margin:0;flex:1}
+main{max-width:860px;margin:0 auto;padding:16px 14px 90px}
+button,select,input{font:inherit;color:inherit}
+.b{border:1px solid var(--b);background:var(--c);border-radius:9px;padding:8px 13px;cursor:pointer;text-decoration:none;display:inline-block}
+.b.p{background:var(--a);color:var(--on);border-color:var(--a)}
+.b.d{color:var(--r)}
+.b:disabled{opacity:.5;cursor:default}
+.in{padding:8px 10px;border:1px solid var(--b);border-radius:9px;background:var(--c);max-width:100%}
+.pn{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.bt{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.crumb{margin:0 0 12px;color:var(--m);font-size:14px}
+.crumb a{color:var(--a)}
+.row{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--b);flex-wrap:wrap}
+.row:first-child{border-top:0}
+.row input[type=checkbox]{width:20px;height:20px;flex:none}
+.nm{flex:1;min-width:150px;overflow-wrap:anywhere}
+.nm small{display:block;color:var(--m)}
+.empty{padding:18px;text-align:center;color:var(--m)}
+.sel{position:sticky;bottom:10px;background:var(--c2);border:1px solid var(--a);border-radius:12px;padding:10px 12px;margin-top:12px}
+#st{position:fixed;left:50%;top:70px;transform:translateX(-50%);max-width:92vw;background:var(--t);color:var(--bg);padding:10px 16px;border-radius:10px;display:none;z-index:50}
+</style></head><body>
+<header><h1>Manage books</h1><a class="b" href="index.html">Back to BooksForOrbit</a></header>
+<main id="v"></main><div id="st" role="status"></div>
+<script>
+const $=id=>document.getElementById(id);
+let S={};try{S=JSON.parse(localStorage.getItem("bfo")||"{}")}catch(e){}
+const BR=S.branch||"main";
+const H={Authorization:"Bearer "+S.token,Accept:"application/vnd.github+json","Content-Type":"application/json"};
+const R=p=>`https://api.github.com/repos/${S.owner}/${S.repo}/${p}`;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const slug=s=>s.trim().replace(/[\/\\?#%]+/g,"").replace(/\s+/g,"-");
+const nm=s=>String(s).replace(/-/g," ");
+const fmt=n=>n>1e6?(n/1e6).toFixed(1)+" MB":Math.max(1,Math.round((n||0)/1e3))+" KB";
+const num=(a,b)=>a.localeCompare(b,undefined,{numeric:true});
+let files=[],cur="books",sel=new Set(),busy=false,trunc=false,tm;
+function say(m,ms){const e=$("st");clearTimeout(tm);e.textContent=m;e.style.display=m?"block":"none";if(m&&ms)tm=setTimeout(()=>{e.style.display="none"},ms)}
+function h(t,a,...k){const e=document.createElement(t);for(const n in a||{}){const v=a[n];if(v==null||v===false)continue;if(n==="class")e.className=v;else if(n.slice(0,2)==="on")e[n]=v;else e.setAttribute(n,v===true?"":v)}for(const c of k.flat())if(c!=null&&c!==false)e.append(c.nodeType?c:document.createTextNode(c));return e}
+const btn=(t,c,f)=>h("button",{class:"b "+(c||""),type:"button",onclick:f},t);
+async function j(r){const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||("GitHub error "+r.status));return d}
+async function load(){
+  const d=await j(await fetch(R("git/trees/"+encodeURIComponent(BR)+"?recursive=1"),{headers:H,cache:"no-store"}));
+  trunc=!!d.truncated;files=d.tree.filter(n=>n.type==="blob"&&n.path.startsWith("books/"));
+}
+async function commit(ch,msg){
+  const bp=BR.split("/").map(encodeURIComponent).join("/");
+  const ref=await j(await fetch(R("git/ref/heads/"+bp),{headers:H,cache:"no-store"}));
+  const head=ref.object.sha;
+  const cm=await j(await fetch(R("git/commits/"+head),{headers:H,cache:"no-store"}));
+  const tr=await j(await fetch(R("git/trees"),{method:"POST",headers:H,body:JSON.stringify({base_tree:cm.tree.sha,tree:ch.map(c=>({path:c.path,mode:"100644",type:"blob",sha:c.sha||null}))})}));
+  const nc=await j(await fetch(R("git/commits"),{method:"POST",headers:H,body:JSON.stringify({message:msg,tree:tr.sha,parents:[head]})}));
+  await j(await fetch(R("git/refs/heads/"+bp),{method:"PATCH",headers:H,body:JSON.stringify({sha:nc.sha})}));
+}
+const b64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(",")[1]);r.onerror=()=>rej(new Error("Could not read "+f.name));r.readAsDataURL(f)});
+async function run(fn,ok){
+  if(busy)return;busy=true;
+  try{await fn();say(ok||"Done.",3500)}catch(e){say(e.message,10000)}
+  try{await load()}catch(e){}
+  busy=false;sel.clear();draw();
+}
+const under=p=>files.filter(f=>f.path.startsWith(p+"/"));
+const real=l=>l.filter(f=>!/(^|\/)\.gitkeep$/.test(f.path));
+const exists=(p,dir)=>files.some(f=>dir?f.path.startsWith(p+"/"):f.path===p);
+function dirs(){const s=new Set(["books"]);files.forEach(f=>{const p=f.path.split("/");for(let i=1;i<p.length;i++)s.add(p.slice(0,i).join("/"))});return[...s].sort(num)}
+/* move or rename: the same files get a new path, nothing is uploaded again */
+function plan(src,dir,dst){
+  if(dst===src||dst.startsWith(src+"/"))throw new Error("A folder cannot be moved into itself.");
+  if(exists(dst,dir)||exists(dst,!dir))throw new Error(nm(dst.split("/").pop())+" already exists there.");
+  const l=dir?under(src):files.filter(f=>f.path===src);
+  return l.flatMap(f=>[{path:dst+f.path.slice(src.length),sha:f.sha},{path:f.path,sha:null}]);
+}
+async function upload(list,fromFolder){
+  const ch=[],clash=[];
+  for(const f of list){
+    if(f.size>60e6)throw new Error(f.name+" is bigger than 60 MB. Upload it directly on GitHub.");
+    const rel=fromFolder&&f.webkitRelativePath?f.webkitRelativePath.split("/").map((s,i,a)=>i<a.length-1?slug(s):s.replace(/[\\?#%]+/g,"")).join("/"):f.name.replace(/[\/\\?#%]+/g,"");
+    if(!rel||/(^|\/)\.[^/]*$/.test(rel))continue;
+    const path=cur+"/"+rel;if(exists(path,false))clash.push(rel);ch.push({f:f,path:path,rel:rel});
+  }
+  if(!ch.length)throw new Error("No files to upload.");
+  let skip=false;
+  if(clash.length){skip=!confirm(clash.length+" file(s) already exist here (for example "+clash[0]+").\n\nOK = replace them\nCancel = skip them")}
+  const use=ch.filter(c=>!(skip&&clash.includes(c.rel)));
+  if(!use.length)throw new Error("Nothing new to upload.");
+  const out=[];
+  for(let i=0;i<use.length;i++){
+    say("Uploading "+(i+1)+" of "+use.length+"...");
+    const body=JSON.stringify({content:await b64(use[i].f),encoding:"base64"});
+    for(let t=0;;t++){
+      try{const b=await j(await fetch(R("git/blobs"),{method:"POST",headers:H,body}));out.push({path:use[i].path,sha:b.sha});break}
+      catch(e){if(t>=3)throw e;await sleep(2000*(t+1))}
+    }
+  }
+  say("Saving...");
+  await commit(out,"Upload "+out.length+" file(s) to "+cur);
+}
+async function newFolder(){
+  const n=prompt("New folder name");if(!n||!slug(n))return;
+  const p=cur+"/"+slug(n);if(exists(p,true)){say("This folder already exists.",3000);return}
+  run(async()=>{const r=await fetch(R("contents/"+p.split("/").map(encodeURIComponent).join("/")+"/.gitkeep"),{method:"PUT",headers:H,body:JSON.stringify({message:"Add folder "+p,content:"",branch:BR})});await j(r)},"Folder created.");
+}
+function delFolder(p){
+  const n=real(under(p)).length;
+  if(!confirm("Delete the folder \""+nm(p.split("/").pop())+"\" and everything inside it ("+n+(n===1?" file":" files")+")?\n\nGitHub keeps the history, so it can be recovered later if needed."))return;
+  run(()=>commit(under(p).map(f=>({path:f.path,sha:null})),"Delete folder "+p),"Folder deleted.");
+}
+function renFolder(p){
+  const old=p.split("/").pop(),n=prompt("New name for this folder",nm(old));
+  if(!n||!slug(n)||slug(n)===old)return;
+  run(async()=>commit(plan(p,true,p.slice(0,p.lastIndexOf("/"))+"/"+slug(n)),"Rename "+p),"Renamed.");
+}
+function delFile(f){
+  if(!confirm("Delete "+f.path.split("/").pop()+"?"))return;
+  run(()=>commit([{path:f.path,sha:null}],"Delete "+f.path),"Deleted.");
+}
+function selItems(){return[...sel].map(k=>({dir:k[0]==="d",path:k.slice(2)}))}
+function delSel(){
+  const it=selItems();let n=0;const ch=[];
+  it.forEach(x=>{if(x.dir){const l=under(x.path);n+=real(l).length;l.forEach(f=>ch.push({path:f.path,sha:null}))}else{n++;ch.push({path:x.path,sha:null})}});
+  if(!ch.length)return;
+  if(!confirm("Delete "+it.length+" selected item(s) ("+n+" files in total)?\n\nGitHub keeps the history, so it can be recovered later if needed."))return;
+  run(()=>commit(ch,"Delete "+it.length+" items from "+cur),"Deleted.");
+}
+function moveSel(d){
+  const it=selItems();
+  if(!confirm("Move "+it.length+" selected item(s) to "+(d==="books"?"the top level":nm(d.slice(6)))+"?"))return;
+  run(async()=>{const ch=it.flatMap(x=>plan(x.path,x.dir,d+"/"+x.path.split("/").pop()));await commit(ch,"Move "+it.length+" items to "+d)},"Moved.");
+}
+function go(p){cur=p;sel.clear();draw()}
+function draw(){
+  const v=$("v");v.replaceChildren();
+  if(!S.token||!S.owner||!S.repo){v.append(h("div",{class:"pn"},h("h2",null,"Connect first"),h("p",null,"Open BooksForOrbit, go to Settings and connect your GitHub repository. Then open this page again on the same web address."),h("a",{class:"b p",href:"index.html"},"Open BooksForOrbit")));return}
+  const parts=cur.split("/"),c=h("div",{class:"crumb"});
+  parts.forEach((x,i)=>{if(i)c.append(" / ");const p=parts.slice(0,i+1).join("/"),t=i?nm(x):"Books";c.append(i<parts.length-1?h("a",{href:"#",onclick:e=>{e.preventDefault();go(p)}},t):h("b",null,t))});
+  v.append(c);
+  const fi=h("input",{type:"file",multiple:true,hidden:true}),di=h("input",{type:"file",multiple:true,hidden:true,webkitdirectory:true});
+  fi.onchange=()=>{const l=[...fi.files];fi.value="";if(l.length)run(()=>upload(l,false),l.length+" file(s) uploaded.")};
+  di.onchange=()=>{const l=[...di.files];di.value="";if(l.length)run(()=>upload(l,true),l.length+" file(s) uploaded.")};
+  v.append(h("div",{class:"pn"},h("div",{class:"bt"},btn("Upload files","p",()=>fi.click()),btn("Upload a whole folder","",()=>di.click()),btn("New folder","",newFolder),btn("Refresh","",()=>run(async()=>{},"Refreshed.")),fi,di),
+    h("p",{class:"crumb",style:"margin:10px 0 0"},"Files you upload go into the folder you are looking at now.")));
+  if(trunc)v.append(h("p",{class:"crumb"},"The repository is very large, so this list may be incomplete."));
+  const pre=cur+"/",fo={},fl=[];
+  files.forEach(f=>{if(!f.path.startsWith(pre))return;const r=f.path.slice(pre.length),i=r.indexOf("/");
+    if(i<0){if(r!==".gitkeep")fl.push(f)}else{const n=r.slice(0,i);fo[n]=(fo[n]||0)+(/(^|\/)\.gitkeep$/.test(r)?0:1)}});
+  const names=Object.keys(fo).sort(num);fl.sort((a,b)=>num(a.path,b.path));
+  const pn=h("div",{class:"pn"});
+  if(!names.length&&!fl.length)pn.append(h("div",{class:"empty"},"This folder is empty. Upload files or create a folder."));
+  const ck=k=>{const x=h("input",{type:"checkbox","aria-label":"Select"});x.checked=sel.has(k);x.onchange=()=>{if(x.checked)sel.add(k);else sel.delete(k);draw()};return x};
+  names.forEach(n=>{const p=pre+n;
+    pn.append(h("div",{class:"row"},ck("d:"+p),h("div",{class:"nm"},h("b",null,"\ud83d\udcc1 "+nm(n)),h("small",null,fo[n]+(fo[n]===1?" file":" files"))),btn("Open","",()=>go(p)),btn("Rename","",()=>renFolder(p)),btn("Delete","d",()=>delFolder(p))))});
+  fl.forEach(f=>{
+    pn.append(h("div",{class:"row"},ck("f:"+f.path),h("div",{class:"nm"},f.path.split("/").pop(),h("small",null,fmt(f.size))),btn("Delete","d",()=>delFile(f))))});
+  v.append(pn);
+  if(sel.size){
+    const d=h("select",{class:"in"},h("option",{value:""},"Move selected to..."));
+    const bad=selItems().filter(x=>x.dir).map(x=>x.path);
+    dirs().filter(x=>!bad.some(b=>x===b||x.startsWith(b+"/"))).forEach(x=>d.append(h("option",{value:x},x==="books"?"Books (top level)":nm(x.slice(6)))));
+    d.onchange=()=>{if(d.value)moveSel(d.value)};
+    v.append(h("div",{class:"sel"},h("div",{class:"bt"},h("b",null,sel.size+" selected"),btn("Delete selected","d",delSel),d,btn("Clear","",()=>{sel.clear();draw()}))));
+  }
+}
+draw();
+if(S.token&&S.owner&&S.repo){say("Loading...");load().then(()=>{say("");draw()}).catch(e=>say(e.message,10000))}
+</script></body></html>
