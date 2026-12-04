@@ -28,6 +28,9 @@ label{font-size:13px;color:var(--m)}
 .ph img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:var(--b)}
 .ph span{display:block;font-size:12px;padding:4px 8px;color:var(--m)}
 .ph button{position:absolute;top:4px;right:4px;background:var(--r);color:#fff;border:0;border-radius:6px;padding:2px 8px;cursor:pointer}
+.ph button.rd{top:auto;bottom:26px;right:4px;background:var(--a)}
+.ph button.tx{top:4px;left:4px;right:auto;background:var(--w);color:#171c2e}
+textarea.ed{width:100%;min-height:260px;padding:9px;border:1px solid var(--b);border-radius:8px;background:var(--c);color:var(--t);font:14px/1.5 system-ui,"Noto Sans Bengali",sans-serif;margin:8px 0}
 #st{position:sticky;bottom:0;background:var(--t);color:var(--bg);padding:10px 16px;display:none}
 </style></head><body>
 <header><b>BooksForOrbit</b><button class="g" id="gear">Settings</button></header>
@@ -57,9 +60,101 @@ async function ls(p){
   if(!r.ok)throw new Error("GitHub error "+r.status+" - check Settings");
   const d=await r.json();return Array.isArray(d)?d:[];
 }
-async function put(p,b64,msg){
-  const r=await gh(p,{method:"PUT",body:JSON.stringify({message:msg,content:b64,branch:S.branch||"main"})});
+async function put(p,b64,msg,sha){
+  const r=await gh(p,{method:"PUT",body:JSON.stringify({message:msg,content:b64,branch:S.branch||"main",...(sha?{sha}:{})})});
   if(!r.ok)throw new Error((await r.json()).message||r.status);
+}
+const u8b64=t=>{const by=new TextEncoder().encode(t);let s="";for(let i=0;i<by.length;i+=8192)s+=String.fromCharCode.apply(null,by.subarray(i,i+8192));return btoa(s)};
+const blobB64=bl=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(",")[1]);fr.readAsDataURL(bl)});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const GPROMPT="Transcribe all the text on this textbook page exactly as printed, in its original language and script (Assamese, Bengali, English, Hindi or others). Keep headings, numbering, bullet points and the reading order. Write tables as simple rows with | between columns. Write maths in plain text. For a picture, diagram or map write a short note in [square brackets] saying what it shows. Do not translate, summarise or add any comments. Output only the page text.";
+async function gem(parts,cfg){
+  if(!S.gem)throw new Error("Add your Gemini API key in Settings first.");
+  const body=JSON.stringify({contents:[{parts}],generationConfig:{temperature:0,...cfg}});
+  const url="https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(S.model||"gemini-2.5-flash")+":generateContent";
+  let d;
+  for(let t=0;t<3;t++){
+    const g=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":S.gem},body});
+    d=await g.json();
+    if(g.status===429&&t<2){say("Gemini is busy (rate limit). Waiting 30 seconds...");await sleep(30000);continue}
+    if(!g.ok)throw new Error("Gemini: "+((d.error&&d.error.message)||g.status));
+    break;
+  }
+  return ((d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts)||[]).map(x=>x.text||"").join("").trim();
+}
+async function readPage(item,sha){
+  const r=await gh(item.path,{},true);
+  if(!r.ok)throw new Error("Could not load "+item.name);
+  const bl=await r.blob();
+  const txt=await gem([{text:GPROMPT},{inline_data:{mime_type:/png/i.test(item.name)?"image/png":/webp/i.test(item.name)?"image/webp":"image/jpeg",data:await blobB64(bl)}}]);
+  if(!txt)throw new Error("Gemini returned no text for "+item.name+" (it may have blocked the page).");
+  const tp=item.path.replace(/\.[^.\/]+$/,".txt");
+  await put(tp,u8b64(txt+"\n"),"Add text of "+item.name,sha);
+  return txt;
+}
+const GORBIT=`You are preparing one chapter of a school textbook for the Orbit study app. Below is the text of every page of the chapter, page by page. It was read from photos, so it may have small reading mistakes. Make the chapter content in Orbit's format and return only JSON.
+Rules:
+- title: the chapter title exactly as printed, in the book's language.
+- kind: the type of chapter, or the exercise heading, in the book's own words. Examples: "ইতিহাস (History)", "Exercise (প্ৰশ্নাৱলী)".
+- words: 20 to 50 important terms from the chapter. term = the word in the book's language, meaning = a short English meaning.
+- context: hidden study notes for an AI tutor, written in English in your own words (do not copy long sentences from the book). Cover key definitions, names, dates, places, formulas, causes and results in the order of the chapter, and the facts needed to answer the exercise questions. Keep important names and terms in the book's script. 300 to 1200 words.
+- sections: copy the exercises of the chapter exactly as printed, in the book's language. One section per exercise heading (for example "অনুশীলনী" or "Exercise 1.1"). For each question: no = the number printed in the book, label = how it is printed (for example "1." or "Q1." or "A1."), text = the question text including the marks in brackets as printed. If a question has sub-questions (ক, খ, গ or i, ii, iii or a, b, c), put each one as a separate string in parts, keeping its letter. For choose-the-answer questions keep the options on the same line as the item. Do not answer the questions. Do not translate. If the chapter has no exercises, return sections as an empty list.
+- Do not invent facts that are not in the pages.
+Example of the style (Class 7 Social Science, Assamese medium):
+words: [{"term":"অৱদান","meaning":"contribution"},{"term":"বুৰঞ্জী","meaning":"Buranji (chronicle)"}]
+context: "Chapter 1: Ahom rule in Assam from the 13th to the 16th century. Arrival: early 13th century, over the Pangsau pass. Sukapha (চুকাফা, 1228-1268), founder: started from Maolung with 8 nobles and about 9000 people; set up the capital at Charaideo in 1253; created the offices Borgohain and Burhagohain. ..."
+sections: [{"title":"অনুশীলনী","questions":[{"no":1,"label":"1.","text":"সম্পূৰ্ণ বাক্যত উত্তৰ দিয়া : (১×১০=১০)","parts":["ক) আহোমসকলে কোন পথেদি অসমত প্ৰবেশ কৰিছিল?","খ) ..."]},{"no":2,"label":"2.","text":"ৰাজ্য শাসনৰ সুবিধাৰ বাবে চুহুংমুঙে কি কি স্থানীয় শাসনকৰ্তাৰ পদবী সৃষ্টি কৰিছিল? (৩)"}]}]
+
+PAGES:
+`;
+const ORBIT_SCHEMA={type:"OBJECT",properties:{title:{type:"STRING"},kind:{type:"STRING"},
+  words:{type:"ARRAY",items:{type:"OBJECT",properties:{term:{type:"STRING"},meaning:{type:"STRING"}},required:["term","meaning"]}},
+  context:{type:"STRING"},
+  sections:{type:"ARRAY",items:{type:"OBJECT",properties:{title:{type:"STRING"},questions:{type:"ARRAY",items:{type:"OBJECT",properties:{no:{type:"INTEGER"},label:{type:"STRING"},text:{type:"STRING"},parts:{type:"ARRAY",items:{type:"STRING"}}},required:["no","text"]}}},required:["title","questions"]}}},
+  required:["title","kind","words","context","sections"]};
+const js=x=>JSON.stringify(x);
+const tpl=t=>"`"+t.replace(/\\/g,"\\\\").replace(/`/g,"\\`").replace(/\$\{/g,"\\${")+"`";
+function orbitJs(o,no,pre){
+  const L=[];
+  L.push(`// Chapter ${no} for Orbit, made by BooksForOrbit with Gemini from this folder's page photos.`);
+  L.push(`// Check the questions against the book, then paste this object into the chapters array of the course file in orbit-firebase.`);
+  L.push(`{`);
+  L.push(`  no: ${no}, title: ${js(o.title)}, kind: ${js(o.kind)},`);
+  L.push(`  words: [`);
+  (o.words||[]).forEach((w,i,a)=>L.push(`    [${js(w.term)}, ${js(w.meaning)}]${i<a.length-1?",":""}`));
+  L.push(`  ],`);
+  L.push(`  context: ${tpl(o.context||"")},`);
+  L.push(`  sections: [`);
+  (o.sections||[]).forEach((sc,si,sa)=>{
+    L.push(`    { title: ${js(sc.title)}, questions: [`);
+    (sc.questions||[]).forEach((q,qi,qa)=>{
+      const id=pre+(si?"s"+(si+1)+"-":"")+q.no;
+      const f=[`id: ${js(id)}`,`no: ${q.no}`,`label: ${js(q.label||q.no+".")}`,`text: ${js(q.text)}`];
+      if(q.parts&&q.parts.length)f.push(`parts: [${q.parts.map(js).join(", ")}]`);
+      L.push(`      { ${f.join(", ")} }${qi<qa.length-1?",":""}`);
+    });
+    L.push(`    ] }${si<sa.length-1?",":""}`);
+  });
+  L.push(`  ]`);
+  L.push(`},`);
+  return L.join("\n")+"\n";
+}
+async function makeOrbit(items,tmap,all,dir,no,pre){
+  const stem=n=>n.replace(/\.[^.]+$/,"");
+  const miss=items.filter(x=>!tmap[stem(x.name)]);
+  if(miss.length)throw new Error(miss.length+" pages have no text yet. Press \"Read all pages without text\" first.");
+  let pages="";
+  for(let i=0;i<items.length;i++){
+    say(`Loading page text ${i+1} of ${items.length}...`);
+    const r=await gh(tmap[stem(items[i].name)].path,{},true);
+    pages+=`\n--- Page ${i+1} (${items[i].name}) ---\n`+(await r.text()).trim()+"\n";
+  }
+  say("Gemini is making the Orbit chapter. This can take a minute...");
+  const out=await gem([{text:GORBIT+pages}],{responseMimeType:"application/json",responseSchema:ORBIT_SCHEMA,maxOutputTokens:32000});
+  let o;try{o=JSON.parse(out)}catch(e){throw new Error("Gemini's answer was cut off or not valid. Try again, or use fewer pages.")}
+  if(!o.title)throw new Error("Gemini returned no chapter. Try again.");
+  const old=all.find(x=>x.name==="orbit-chapter.js");
+  await put(dir+"/orbit-chapter.js",u8b64(orbitJs(o,no,pre)),"Add Orbit chapter file for "+dir,old&&old.sha);
 }
 async function del(p,sha){
   const r=await gh(p,{method:"DELETE",body:JSON.stringify({message:"Delete "+p,sha,branch:S.branch||"main"})});
@@ -99,9 +194,12 @@ function settings(v){
   <label>Repo name (private)</label><input type="text" id="r" value="${S.repo||"booksfororbit"}">
   <label>Branch</label><input type="text" id="br" value="${S.branch||"main"}">
   <label>Fine-grained token (this repo only, Contents: read and write)</label><input type="password" id="tk" value="${S.token||""}">
-  <p class="crumb">The token stays only in this browser. Revoke it on GitHub if you lose the device.</p>`;
+  <h2>Gemini (reads book photos into text)</h2>
+  <label>Gemini API key (from Google AI Studio)</label><input type="password" id="gk" value="${S.gem||""}">
+  <label>Gemini model</label><input type="text" id="gm" value="${S.model||"gemini-2.5-flash"}">
+  <p class="crumb">The token and the Gemini key stay only in this browser. Photos you read are sent to Google Gemini. If you lose the device, revoke the token on GitHub and the key in Google AI Studio.</p>`;
   const s=el("button","p","Save and connect",async()=>{
-    S={owner:$("o").value.trim(),repo:$("r").value.trim(),branch:$("br").value.trim()||"main",token:$("tk").value.trim()};
+    S={owner:$("o").value.trim(),repo:$("r").value.trim(),branch:$("br").value.trim()||"main",token:$("tk").value.trim(),gem:$("gk").value.trim(),model:$("gm").value.trim()||"gemini-2.5-flash"};
     try{localStorage.setItem("bfo",JSON.stringify(S))}catch(e){}
     const r=await fetch(`https://api.github.com/repos/${S.owner}/${S.repo}`,{headers:{Authorization:"Bearer "+S.token}});
     if(!r.ok){say("Could not open the repo ("+r.status+"). Check username, repo name and token.");return}
@@ -129,18 +227,75 @@ async function photos(v){
   });
   up.style.marginLeft="8px";
   bx.append(fi,up);v.append(bx);
-  let items=[];
-  try{items=(await ls(dir)).filter(x=>/\.(jpe?g|png|webp)$/i.test(x.name))}catch(e){say(e.message);return}
+  let all=[],items=[];
+  try{all=await ls(dir);items=all.filter(x=>/\.(jpe?g|png|webp)$/i.test(x.name))}catch(e){say(e.message);return}
   if(!items.length){v.append(el("div","empty","No photos yet. Upload the pages of this chapter above."));return}
+  const tmap={};all.forEach(x=>{if(/\.txt$/i.test(x.name))tmap[x.name.replace(/\.txt$/i,"")]=x});
+  const stem=n=>n.replace(/\.[^.]+$/,"");
+  const ed=el("div");
+  const openFile=async(title,t)=>{
+    try{
+      say("Loading...");
+      const r=await gh(t.path,{},true);const txt=await r.text();say("");
+      ed.innerHTML="";const b=el("div","box");
+      b.append(el("h2",null,title));
+      const ta=el("textarea","ed");ta.value=txt;b.append(ta);
+      b.append(el("button","p","Save changes",async()=>{
+        try{say("Saving...");const cur=await ls(dir);const c=cur.find(x=>x.path===t.path);
+          await put(t.path,u8b64(ta.value),"Edit "+t.name,c&&c.sha);say("Saved.");render()}catch(e){say(e.message)}
+      }));
+      const cp=el("button","g","Copy",async()=>{try{await navigator.clipboard.writeText(ta.value);say("Copied.")}catch(e){ta.select();say("Select and copy manually.")}});
+      cp.style.margin="0 8px";b.append(cp,el("button","g","Close",()=>{ed.innerHTML=""}));
+      ed.append(b);b.scrollIntoView({behavior:"smooth"});
+    }catch(e){say(e.message)}
+  };
+  const showText=it=>{const t=tmap[stem(it.name)];if(t)openFile("Text of "+it.name,t)};
+  const todo=items.filter(x=>!tmap[stem(x.name)]);
+  const ra=el("button","p","Read all pages without text ("+todo.length+")",async()=>{
+    if(!todo.length){say("All pages already have text.");return}
+    let n=0;
+    try{
+      for(const it of todo){say(`Reading ${n+1} of ${todo.length} (${it.name})...`);await readPage(it);n++;await sleep(1500)}
+      say("Done. Text saved for "+n+" pages.");render();
+    }catch(e){say((n?n+" pages done. ":"")+e.message);if(n)render()}
+  });
+  ra.style.margin="0 0 12px";v.append(ra);
+  const ob=el("div","box");
+  ob.append(el("h2",null,"Make Orbit content (Gemini)"));
+  ob.append(el("label",null,"Uses the text of all pages in this chapter and writes orbit-chapter.js in the same pattern as the Class 7 courses (words, notes for the AI, exercises)."));
+  const cls=(P[2].match(/\d+/)||[""])[0];
+  const ini=P[4].split(/\s+/).map(w=>w[0]).join("").toLowerCase().replace(/[^a-z]/g,"")||"q";
+  const dn=+((P[5].match(/\d+/)||[1])[0]);
+  const lb1=el("label",null,"Chapter number in the course");lb1.style.display="block";lb1.style.marginTop="10px";
+  const ino=el("input");ino.type="text";ino.value=dn;
+  const lb2=el("label",null,"Question id prefix (must not clash with other courses)");lb2.style.display="block";
+  const ipre=el("input");ipre.type="text";ipre.value=ini+cls+"c"+dn+"-";
+  ino.oninput=()=>{const n=+ino.value||1;ipre.value=ini+cls+"c"+n+"-"};
+  const mk=el("button","p",all.some(x=>x.name==="orbit-chapter.js")?"Make again":"Make Orbit chapter",async()=>{
+    const n=+ino.value;if(!n){say("Type the chapter number.");return}
+    if(all.some(x=>x.name==="orbit-chapter.js")&&!confirm("Replace the existing orbit-chapter.js?"))return;
+    try{await makeOrbit(items,tmap,all,dir,n,ipre.value.trim());say("orbit-chapter.js saved. Press Open Orbit file to check it.");render()}
+    catch(e){say(e.message)}
+  });
+  ob.append(lb1,ino,lb2,ipre,mk);
+  const of=all.find(x=>x.name==="orbit-chapter.js");
+  if(of){const op=el("button","g","Open Orbit file",()=>openFile("orbit-chapter.js",of));op.style.marginLeft="8px";ob.append(op)}
+  v.append(ob,ed);
   const g=el("div","grid");v.append(g);
   for(const it of items){
-    const d=el("div","ph"),im=el("img"),cap=el("span",null,it.name);
+    const d=el("div","ph"),im=el("img"),cap=el("span",null,it.name+(tmap[stem(it.name)]?" - text saved":""));
     im.alt=it.name;
     const x=el("button",null,"x",async()=>{
-      if(!confirm("Delete "+it.name+"?"))return;
-      try{await del(it.path,it.sha);render()}catch(e){say(e.message)}
+      if(!confirm("Delete "+it.name+(tmap[stem(it.name)]?" and its text":"")+"?"))return;
+      try{await del(it.path,it.sha);const t=tmap[stem(it.name)];if(t)await del(t.path,t.sha);render()}catch(e){say(e.message)}
     });
-    d.append(im,x,cap);g.append(d);
+    const rd=el("button","rd",tmap[stem(it.name)]?"Re-read":"Read",async()=>{
+      try{say("Reading "+it.name+"...");const t=tmap[stem(it.name)];await readPage(it,t&&t.sha);await render();say("Text saved for "+it.name+". Tap Text to view or edit it.")}
+      catch(e){say(e.message)}
+    });
+    d.append(im,x,rd,cap);
+    if(tmap[stem(it.name)])d.append(el("button","tx","Text",()=>showText(it)));
+    g.append(d);
   }
   const imgs=[...g.querySelectorAll("img")];
   for(let i=0;i<items.length;i++){
