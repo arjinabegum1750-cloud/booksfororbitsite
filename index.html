@@ -4,48 +4,197 @@
 <meta name="robots" content="noindex,nofollow">
 <title>BooksForOrbit</title>
 <style>
-:root{--bg:#eef0f6;--c:#fff;--t:#171c2e;--m:#5d667c;--a:#3a3fd8;--w:#f2a516;--b:#d9dded;--r:#c0392b}
-@media(prefers-color-scheme:dark){:root{--bg:#10121c;--c:#191c2a;--t:#eceef7;--m:#98a0b8;--a:#8e92ff;--w:#f2b53a;--b:#2b3046;--r:#ff7b6b}}
+:root{--bg:#eef0f6;--c:#fff;--c2:#f6f7fb;--t:#171c2e;--m:#5d667c;--a:#3a3fd8;--on:#fff;--w:#f2a516;--wt:#946000;--b:#d9dded;--r:#c0392b;--ok:#1b7f55;--side:#151934;--side-t:#c4c9ea;--side-h:#242952}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1019;--c:#171a28;--c2:#1d2133;--t:#eceef7;--m:#98a0b8;--a:#8e92ff;--on:#0e1019;--w:#f2b53a;--wt:#f2b53a;--b:#2b3046;--r:#ff7b6b;--ok:#4cc38a;--side:#0a0c15;--side-t:#aab0d0;--side-h:#1a1e33}}
 *{box-sizing:border-box}
-body{margin:0;font:15px/1.5 system-ui,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--t)}
-header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;background:var(--c);border-bottom:2px solid var(--w)}
-header b{font-size:18px}
-main{max-width:780px;margin:0 auto;padding:16px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Noto Sans",sans-serif;background:var(--bg);color:var(--t)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.side :focus-visible{outline-color:var(--w)}
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;background:var(--side);color:var(--side-t);display:flex;flex-direction:column;padding:16px 12px 12px;gap:4px;z-index:30}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 10px 20px;color:#fff;font-size:17px}
+.mark{width:26px;height:26px;border-radius:50%;border:4px solid var(--w);position:relative;flex:none}
+.mark::after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#fff;top:-6px;right:-1px}
+.ni{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;color:var(--side-t);cursor:pointer;text-align:left;position:relative}
+.ni:hover,.ni.on{background:var(--side-h);color:#fff}
+.ni.on::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:4px;border-radius:0 4px 4px 0;background:var(--w)}
+.ni>span:not(.i){flex:1}
+.cnt{font-style:normal;font-size:12px;background:rgba(255,255,255,.12);padding:1px 8px;border-radius:99px}
+.sfoot{margin-top:auto;display:flex;align-items:center;gap:8px;padding:12px 4px 0;border-top:1px solid rgba(255,255,255,.09)}
+.conn{flex:1;min-width:0;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ico{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;border:0;background:none;cursor:pointer;flex:none}
+.gear{color:var(--side-t)}
+.gear:hover,.gear.on{background:var(--side-h);color:#fff}
+.i{display:inline-grid;place-items:center;flex:none}
+.mainw{min-width:0}
+.top{display:flex;align-items:center;gap:10px;padding:14px 24px;background:var(--c);border-bottom:1px solid var(--b);position:sticky;top:0;z-index:20}
+.top h1{margin:0;font-size:18px}
+.menu{display:none;color:var(--t)}
+main{max-width:1040px;margin:0 auto;padding:22px 24px 90px}
+.scrim{display:none}
+@media(max-width:860px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .side{position:fixed;left:0;top:0;bottom:0;width:250px;transform:translateX(-100%);transition:transform .2s}
+ .nav-open .side{transform:none}
+ .menu{display:inline-grid}
+ .top{padding:10px 14px}
+ main{padding:16px 14px 90px}
+ .nav-open .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:25}
+}
+@media(prefers-reduced-motion:reduce){.side{transition:none}}
+.pn{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:18px;margin-bottom:16px}
+.pn h2{margin:0 0 4px;font-size:16px}
+.sub{margin:0 0 14px;color:var(--m);font-size:13px}
+.mut{color:var(--m)}
+.sec{margin:20px 0 8px;font-size:15px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.tile{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:14px 16px}
+.tile b{display:block;font-size:26px;line-height:1.15}
+.tile span{color:var(--m);font-size:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.bar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--b);margin-top:4px}
+.bar i{display:block;background:var(--ok)}
+.rows>.row:first-child{border-top:0}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--b)}
+.tx{flex:1;min-width:0}
+.tx b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tx small{display:block;color:var(--m);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;background:var(--c2);color:var(--m);border:1px solid var(--b);white-space:nowrap}
+.st.ok{color:var(--ok);border-color:currentColor}
+.st.warn{color:var(--wt);border-color:currentColor}
+.st.bad{color:var(--r);border-color:currentColor}
+.p,.g,.dg{border-radius:9px;padding:8px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;border:1px solid transparent}
+button.p{background:var(--a);color:var(--on)}
+button.g{background:none;border-color:var(--b);color:var(--t)}
+button.g:hover{background:var(--c2)}
+button.dg{background:none;border-color:var(--b);color:var(--r)}
+a.g{text-decoration:none;color:var(--t);border:1px solid var(--b)}
+a.g:hover{background:var(--c2)}
+button:disabled{opacity:.55;cursor:default}
+.bt{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.in{width:100%;padding:9px 10px;border:1px solid var(--b);border-radius:9px;background:var(--c);color:var(--t)}
+textarea.in{resize:vertical}
+.f{display:block;font-size:13px;color:var(--m);margin:0 0 4px}
+.fl{display:block}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.fg .full{grid-column:1/-1}
 .crumb{font-size:13px;color:var(--m);margin-bottom:14px}
-.crumb a{color:var(--a);cursor:pointer;text-decoration:underline}
-h2{margin:18px 0 8px;font-size:16px}
+.crumb a{color:var(--a);text-decoration:underline}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
-.card{background:var(--c);border:1px solid var(--b);border-radius:10px;padding:14px;cursor:pointer;text-align:left;color:var(--t);font:inherit}
-.card:hover,.card:focus-visible{border-color:var(--a);outline:2px solid var(--a)}
+.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:14px;cursor:pointer;text-align:left;color:var(--t)}
+.card:hover{border-color:var(--a)}
 .card.add{border-style:dashed;color:var(--a)}
-button.p{background:var(--a);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer}
-button.g{background:none;border:1px solid var(--b);color:var(--t);border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer}
-input[type=text],input[type=password]{width:100%;padding:9px;border:1px solid var(--b);border-radius:8px;background:var(--c);color:var(--t);font:inherit;margin:4px 0 10px}
-label{font-size:13px;color:var(--m)}
-.box{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:16px;margin-bottom:14px}
-.empty{color:var(--m);padding:18px;border:1px dashed var(--b);border-radius:10px;text-align:center}
+.empty{color:var(--m);padding:18px;border:1px dashed var(--b);border-radius:12px;text-align:center}
 .ph{position:relative;background:var(--c);border:1px solid var(--b);border-radius:8px;overflow:hidden}
 .ph img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:var(--b)}
 .ph span{display:block;font-size:12px;padding:4px 8px;color:var(--m)}
 .ph button{position:absolute;top:4px;right:4px;background:var(--r);color:#fff;border:0;border-radius:6px;padding:2px 8px;cursor:pointer}
-.ph button.rd{top:auto;bottom:26px;right:4px;background:var(--a)}
-.ph button.tx{top:4px;left:4px;right:auto;background:var(--w);color:#171c2e}
-textarea.ed{width:100%;min-height:260px;padding:9px;border:1px solid var(--b);border-radius:8px;background:var(--c);color:var(--t);font:14px/1.5 system-ui,"Noto Sans Bengali",sans-serif;margin:8px 0}
-#st{position:sticky;bottom:0;background:var(--t);color:var(--bg);padding:10px 16px;display:none}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:12px}
+.pg:empty{display:none}
+.th{position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--b)}
+.th img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.th button{position:absolute;top:3px;right:3px;width:22px;height:22px;border:0;border-radius:50%;background:rgba(0,0,0,.68);color:#fff;cursor:pointer;line-height:1}
+textarea.ed{width:100%;min-height:260px;padding:9px;border:1px solid var(--b);border-radius:9px;background:var(--c);color:var(--t);font:14px/1.5 system-ui,"Noto Sans Bengali",sans-serif;margin:8px 0}
+.kc{border:1px solid var(--b);border-radius:14px;background:var(--c);padding:16px;margin-bottom:14px}
+.kc.off{opacity:.72}
+.kh{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.kh .in{font-weight:600;flex:1;min-width:0}
+.kf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.kf .info{flex:1;min-width:180px;font-size:13px;color:var(--m)}
+.pw{display:flex;gap:6px}
+.sw{position:relative;display:inline-block;width:42px;height:24px;flex:none}
+.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1;width:100%;height:100%}
+.sw span{position:absolute;inset:0;background:var(--b);border-radius:99px;transition:background .15s}
+.sw span::after{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw input:checked+span{background:var(--ok)}
+.sw input:checked+span::after{transform:translateX(18px)}
+.sw input:focus-visible+span{outline:2px solid var(--a);outline-offset:2px}
+.chk{display:flex;align-items:center;gap:12px}
+.msgs{display:flex;flex-direction:column;gap:10px;padding:4px 0 14px;min-height:260px}
+.bub{max-width:min(88%,660px);padding:10px 13px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bub.u{align-self:flex-end;background:var(--a);color:var(--on);border-bottom-right-radius:4px}
+.bub.m{align-self:flex-start;background:var(--c2);border:1px solid var(--b);border-bottom-left-radius:4px}
+.bub.e{align-self:flex-start;border:1px solid var(--r);color:var(--r)}
+.bf{display:flex;align-items:center;gap:10px;margin-top:8px;white-space:normal}
+.bf small{color:var(--m);flex:1}
+.bf button{border:0;background:none;color:var(--a);cursor:pointer;padding:2px 4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.comp{position:sticky;bottom:0;background:var(--c);border-top:1px solid var(--b);padding-top:12px}
+.crow{display:flex;gap:8px;align-items:flex-end}
+.crow textarea{flex:1;min-width:0;min-height:42px;max-height:160px;resize:none}
+details.dt{margin-bottom:12px}
+details.dt summary{cursor:pointer;color:var(--a);font-size:14px}
+#st{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);max-width:min(92vw,560px);background:var(--t);color:var(--bg);padding:10px 16px;border-radius:10px;display:none;z-index:50;font-size:14px}
 </style></head><body>
-<header><b>BooksForOrbit</b><button class="g" id="gear">Settings</button></header>
-<main><div id="v"></div></main>
+<div class="app" id="app">
+ <aside class="side" id="side">
+  <div class="brand"><span class="mark"></span><b>BooksForOrbit</b></div>
+  <nav id="nav" aria-label="Main"></nav>
+  <div class="sfoot"><div class="conn" id="conn"></div><button class="ico gear" id="gear" aria-label="Settings" title="Settings"></button></div>
+ </aside>
+ <div class="scrim" id="scrim"></div>
+ <div class="mainw">
+  <header class="top"><button class="ico menu" id="burger" aria-label="Open menu"></button><h1 id="ptitle"></h1></header>
+  <main id="v"></main>
+ </div>
+</div>
 <div id="st" role="status"></div>
+<datalist id="models"><option value="gemini-2.5-flash"><option value="gemini-2.5-pro"><option value="gemini-2.5-flash-lite"></datalist>
 <script>
 const G={"Boards":["SEBA","CBSE"],"Schools":["Nashib Ali Academy","Popular Academy","Halimon Nessa Academy"]};
 const MED=["English Medium","Assamese Medium"];
 const CLASSES=Array.from({length:12},(_,i)=>"Class "+(i+1));
-let S={};try{S=JSON.parse(localStorage.getItem("bfo")||"{}")}catch(e){}
-let P=[],cfgOpen=false;
 const $=id=>document.getElementById(id);
+function h(t,a,...k){
+  const e=document.createElement(t);
+  if(a)for(const n in a){const v=a[n];if(v==null||v===false)continue;
+    if(n==="class")e.className=v;else if(n==="html")e.innerHTML=v;
+    else if(n.slice(0,2)==="on")e[n]=v;else if(n==="value")e.value=v;
+    else e.setAttribute(n,v===true?"":v)}
+  for(const c of k.flat(2))if(c!=null&&c!==false)e.append(c.nodeType?c:document.createTextNode(c));
+  return e;
+}
+const IC={
+ dash:'<path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"/>',
+ lib:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/>',
+ key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+ menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+ cam:'<path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/>',
+ img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
+ up:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+ send:'<path d="M4 12l16-8-6 16-3-7z"/>',
+ down:'<path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+ spark:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+ caretu:'<path d="M6 15l6-6 6 6"/>',
+ caretd:'<path d="M6 9l6 6 6-6"/>'
+};
+const ic=(n,s=18)=>h("span",{class:"i",html:`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`});
+
+function newKey(label,key,model){
+  return{id:"k"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),label:label,key:key||"",model:model||"gemini-2.5-flash",temp:0,maxTokens:32000,enabled:true,st:{used:0,day:"",last:"",err:"",cool:0,bad:false}};
+}
+let S={};try{S=JSON.parse(localStorage.getItem("bfo")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("bfo",JSON.stringify(S))}catch(e){}}
+if(!Array.isArray(S.keys)){S.keys=[];if(S.gem)S.keys.push(newKey("Gemini key 1",S.gem,S.model))}
+delete S.gem;delete S.model;
+S.keys.forEach(k=>{k.st=k.st||{used:0,day:"",last:"",err:"",cool:0,bad:false}});
+S.rotate=S.rotate||"auto";if(S.history===undefined)S.history=true;
+if(S.orbitRepo===undefined)S.orbitRepo="https://github.com/aminulislamsikandar-lang/orbit-firebase";save();
+
+const ready=()=>!!(S.token&&S.owner&&S.repo);
+let view=ready()?"dash":"set",P=[],rid=0;
+const TITLES={dash:"Dashboard",lib:"Library",chat:"Chatbot",keys:"API keys",set:"Settings"};
+let stT;
+const say=(m,ms)=>{const e=$("st");clearTimeout(stT);e.textContent=m;e.style.display=m?"block":"none";if(m&&ms)stT=setTimeout(()=>{e.style.display="none"},ms)};
 const slug=s=>s.trim().replace(/[\/\\?#%]+/g,"").replace(/\s+/g,"-");
 const base=()=>"books/"+P.map(slug).join("/");
-const say=m=>{const e=$("st");e.textContent=m;e.style.display=m?"block":"none"};
 const api=p=>`https://api.github.com/repos/${S.owner}/${S.repo}/contents/${p.split("/").map(encodeURIComponent).join("/")}`;
 function gh(p,o={},raw){
   const get=!o.method||o.method==="GET";
@@ -64,23 +213,26 @@ async function put(p,b64,msg,sha){
   const r=await gh(p,{method:"PUT",body:JSON.stringify({message:msg,content:b64,branch:S.branch||"main",...(sha?{sha}:{})})});
   if(!r.ok)throw new Error((await r.json()).message||r.status);
 }
+async function del(p,sha){
+  const r=await gh(p,{method:"DELETE",body:JSON.stringify({message:"Delete "+p,sha,branch:S.branch||"main"})});
+  if(!r.ok)throw new Error((await r.json()).message||r.status);
+}
+async function tree(){
+  const r=await fetch(`https://api.github.com/repos/${S.owner}/${S.repo}/git/trees/${encodeURIComponent(S.branch||"main")}?recursive=1`,{headers:{Authorization:"Bearer "+S.token,Accept:"application/vnd.github+json"}});
+  if(!r.ok)throw new Error("GitHub error "+r.status+" - check Settings");
+  return r.json();
+}
+async function commits(){
+  const r=await fetch(`https://api.github.com/repos/${S.owner}/${S.repo}/commits?per_page=8&sha=${encodeURIComponent(S.branch||"main")}`,{headers:{Authorization:"Bearer "+S.token,Accept:"application/vnd.github+json"}});
+  if(!r.ok)return[];
+  return r.json();
+}
 const u8b64=t=>{const by=new TextEncoder().encode(t);let s="";for(let i=0;i<by.length;i+=8192)s+=String.fromCharCode.apply(null,by.subarray(i,i+8192));return btoa(s)};
 const blobB64=bl=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(",")[1]);fr.readAsDataURL(bl)});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-async function gem(parts,cfg){
-  if(!S.gem)throw new Error("Add your Gemini API key in Settings first.");
-  const body=JSON.stringify({contents:[{parts}],generationConfig:{temperature:0,...cfg}});
-  const url="https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(S.model||"gemini-2.5-flash")+":generateContent";
-  let d;
-  for(let t=0;t<3;t++){
-    const g=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":S.gem},body});
-    d=await g.json();
-    if(g.status===429&&t<2){say("Gemini is busy (rate limit). Waiting 30 seconds...");await sleep(30000);continue}
-    if(!g.ok)throw new Error("Gemini: "+((d.error&&d.error.message)||g.status));
-    break;
-  }
-  return ((d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts)||[]).map(x=>x.text||"").join("").trim();
-}
+const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"-"+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())};
+const today=()=>new Date().toDateString();
+
 const GORBIT=`You are preparing one chapter of a school textbook for the Orbit study app. The photos below are every page of the chapter, in order. First read the printed text on each page (it may be Assamese, Bengali, English or Hindi), then make the chapter content in Orbit's format and return only JSON.
 Rules:
 - title: the chapter title exactly as printed, in the book's language.
@@ -107,7 +259,7 @@ const tpl=t=>"`"+t.replace(/\\/g,"\\\\").replace(/`/g,"\\`").replace(/\$\{/g,"\\
 function orbitJs(o,no,pre){
   const L=[];
   L.push(`// Chapter ${no} for Orbit, made by BooksForOrbit with Gemini from this folder's page photos.`);
-  L.push(`// Check the questions against the book, then paste this object into the chapters array of the course file in orbit-firebase.`);
+  L.push(`// Check the questions against the book, then paste this object into the chapters array of the course file in orbit-firebase${S.orbitRepo?" ("+S.orbitRepo+")":""}.`);
   L.push(`{`);
   L.push(`  no: ${no}, title: ${js(o.title)}, kind: ${js(o.kind)},`);
   L.push(`  words: [`);
@@ -129,8 +281,69 @@ function orbitJs(o,no,pre){
   L.push(`},`);
   return L.join("\n")+"\n";
 }
-async function makeOrbit(items,all,dir,no,pre){
+
+
+/* ---------- API keys: state, rotation, calls ---------- */
+function keyState(k){if(!k.enabled)return"off";if(!k.key)return"empty";if(k.st.bad)return"bad";if(k.st.cool>Date.now())return"cool";return"ok"}
+const STL={ok:["Ready","ok"],off:["Off",""],empty:["No key",""],bad:["Rejected","bad"],cool:["At limit","warn"]};
+function pill(k){const s=STL[keyState(k)];return h("span",{class:"st "+s[1]},s[0])}
+const usedToday=k=>k.st.day===today()?k.st.used:0;
+function usable(){
+  const now=Date.now();
+  const l=S.keys.filter(k=>k.enabled&&k.key&&!k.st.bad);
+  if(S.rotate==="one"){const k=l.find(x=>x.id===S.pick)||l[0];return k?[k]:[]}
+  return l.filter(k=>!(k.st.cool>now));
+}
+function setMode(val){if(val==="auto"){S.rotate="auto"}else{S.rotate="one";S.pick=val}save();chrome()}
+function fillMode(sel){
+  sel.replaceChildren(h("option",{value:"auto"},"Automatic - switch keys when one reaches its limit"),...S.keys.map(k=>h("option",{value:k.id},"Only "+k.label+" ("+k.model+")")));
+  sel.value=S.rotate==="one"&&S.keys.some(k=>k.id===S.pick)?S.pick:"auto";
+}
+async function callKey(k,parts,cfg){
+  const url="https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(k.model||"gemini-2.5-flash")+":generateContent";
+  const payload={contents:Array.isArray(parts)?[{parts}]:parts.contents,generationConfig:{temperature:+k.temp||0,maxOutputTokens:+k.maxTokens||32000,...cfg}};
+  if(!Array.isArray(parts)&&parts.system)payload.systemInstruction={parts:[{text:parts.system}]};
+  const body=JSON.stringify(payload);
+  let g,d;
+  try{g=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":k.key},body});d=await g.json()}
+  catch(e){k.st.err="Network error";k.st.cool=Date.now()+15000;save();const er=new Error(k.label+": network error");er.retry=true;throw er}
+  if(g.ok){
+    if(k.st.day!==today()){k.st.day=today();k.st.used=0}
+    k.st.used++;k.st.err="";k.st.cool=0;k.st.bad=false;k.st.last=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});save();
+    return((d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts)||[]).map(x=>x.text||"").join("").trim();
+  }
+  const msg=(d&&d.error&&d.error.message)||String(g.status);
+  const er=new Error(k.label+": "+msg);
+  if(g.status===429){k.st.cool=Date.now()+60000;k.st.err="Rate limit or quota reached";er.retry=true}
+  else if(g.status>=500){k.st.cool=Date.now()+20000;k.st.err="Gemini is busy";er.retry=true}
+  else if(g.status===401||g.status===403||/API key/i.test(msg)){k.st.bad=true;k.st.err="Key rejected";er.retry=true}
+  else k.st.err=msg.slice(0,140);
+  save();throw er;
+}
+async function gemRun(parts,cfg){
+  if(!S.keys.some(k=>k.enabled&&k.key))throw new Error("Add an API key first. Open API keys in the sidebar.");
+  let last="";
+  for(let round=0;round<2;round++){
+    if(round>0&&S.rotate==="one")break;
+    const list=usable();
+    if(!list.length){
+      if(S.rotate==="one")throw new Error("The selected key is not available. Pick another key or switch to Automatic.");
+      const live=S.keys.filter(k=>k.enabled&&k.key&&!k.st.bad);
+      if(!live.length)throw new Error(last||"All API keys were rejected. Check them on the API keys page.");
+      const soon=Math.min(...live.map(k=>k.st.cool||0))-Date.now();
+      if(round===0&&soon>0&&soon<=65000){say("All keys are at their limit. Waiting "+Math.ceil(soon/1000)+" seconds...");await sleep(soon+500);continue}
+      throw new Error("All keys are at their limit. Try again in about "+Math.max(1,Math.ceil(soon/1000))+" seconds, or add another key.");
+    }
+    for(const k of list){
+      try{say("Gemini ("+k.label+") is working. This can take a few minutes...");return{text:await callKey(k,parts,cfg),key:k}}
+      catch(e){last=e.message;if(!e.retry)throw e;say(k.label+" could not be used ("+(k.st.err||"error")+"). Trying the next key...")}
+    }
+  }
+  throw new Error(last||"No key could complete the request.");
+}
+async function makeOrbit(items,all,dir,no,pre,extra){
   const parts=[{text:GORBIT}];
+  if(extra)parts.push({text:"Extra instructions from the editor (follow them unless they conflict with the rules above):\n"+extra});
   let total=0;
   for(let i=0;i<items.length;i++){
     say(`Loading page photo ${i+1} of ${items.length}...`);
@@ -142,36 +355,318 @@ async function makeOrbit(items,all,dir,no,pre){
     parts.push({text:"--- Page "+(i+1)+" ("+items[i].name+") ---"});
     parts.push({inline_data:{mime_type:/png/i.test(items[i].name)?"image/png":/webp/i.test(items[i].name)?"image/webp":"image/jpeg",data:b64}});
   }
-  say("Gemini is reading the photos and making the Orbit chapter. This can take a few minutes...");
-  const out=await gem(parts,{responseMimeType:"application/json",responseSchema:ORBIT_SCHEMA,maxOutputTokens:32000});
-  let o;try{o=JSON.parse(out)}catch(e){throw new Error("Gemini's answer was cut off or not valid. Try again, or use fewer pages.")}
+  const res=await gemRun(parts,{responseMimeType:"application/json",responseSchema:ORBIT_SCHEMA});
+  let o;try{o=JSON.parse(res.text)}catch(e){throw new Error("Gemini's answer was cut off or not valid. Try again, use fewer pages, or raise Max output tokens for this key.")}
   if(!o.title)throw new Error("Gemini returned no chapter. Try again.");
+  const file=orbitJs(o,no,pre);
   const old=all.find(x=>x.name==="orbit-chapter.js");
-  await put(dir+"/orbit-chapter.js",u8b64(orbitJs(o,no,pre)),"Add Orbit chapter file for "+dir,old&&old.sha);
-}
-async function del(p,sha){
-  const r=await gh(p,{method:"DELETE",body:JSON.stringify({message:"Delete "+p,sha,branch:S.branch||"main"})});
-  if(!r.ok)throw new Error((await r.json()).message||r.status);
+  say("Saving to "+dir+"...");
+  if(S.history!==false&&old){
+    try{
+      const hl=await ls(dir+"/history");
+      if(!hl.length){const r=await gh(old.path,{},true);if(r.ok)await put(dir+"/history/orbit-chapter-earlier.js",u8b64(await r.text()),"Keep earlier Orbit chapter version for "+dir)}
+    }catch(e){}
+  }
+  await put(dir+"/orbit-chapter.js",u8b64(file),"Add Orbit chapter file for "+dir+" ("+res.key.label+")",old&&old.sha);
+  if(S.history!==false){
+    try{await put(dir+"/history/orbit-chapter-"+stamp()+".js",u8b64(file),"Save Orbit chapter version for "+dir)}
+    catch(e){say("Chapter saved, but the version copy failed: "+e.message)}
+  }
+  return res.key;
 }
 async function shrink(f){
-  const b=await createImageBitmap(f);
+  let b;try{b=await createImageBitmap(f,{imageOrientation:"from-image"})}catch(e){b=await createImageBitmap(f)}
   const k=Math.min(1,1800/Math.max(b.width,b.height));
   const c=document.createElement("canvas");c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);
   c.getContext("2d").drawImage(b,0,0,c.width,c.height);
   const bl=await new Promise(r=>c.toBlob(r,"image/jpeg",.82));
   return new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(",")[1]);fr.readAsDataURL(bl)});
 }
-function el(t,cls,txt,fn){const e=document.createElement(t);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(fn)e.onclick=fn;return e}
+
+/* ---------- orbit repo link ---------- */
+function orbitLink(){
+  if(!/^https:\/\//.test(S.orbitRepo||""))return null;
+  return h("a",{class:"g",href:S.orbitRepo,target:"_blank",rel:"noopener"},ic("lib"),"Orbit repo");
+}
+
+/* ---------- download ---------- */
+function dl(name,text){
+  const a=h("a",{href:URL.createObjectURL(new Blob([text],{type:"text/javascript"})),download:name});
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+async function dlRemote(it,name){
+  try{say("Preparing download...");const r=await gh(it.path,{},true);if(!r.ok)throw new Error("Could not load "+it.name);dl(name,await r.text());say("Downloaded "+name,3000)}
+  catch(e){say(e.message)}
+}
+
+/* ---------- shell ---------- */
+const NAV=[["dash","Dashboard","dash"],["lib","Library","lib"],["chat","Chatbot","chat"],["keys","API keys","key"]];
+function chrome(){
+  const n=$("nav");n.replaceChildren();
+  NAV.forEach(x=>{
+    const id=x[0];
+    const b=h("button",{class:"ni"+(view===id?" on":""),"aria-current":view===id?"page":null,onclick:()=>{if(id==="lib")P=[];nav(id)}},ic(x[2]),h("span",null,x[1]));
+    if(id==="keys"&&S.keys.length)b.append(h("em",{class:"cnt",title:"Keys ready"},String(S.keys.filter(k=>keyState(k)==="ok").length)));
+    n.append(b);
+  });
+  $("gear").className="ico gear"+(view==="set"?" on":"");
+  $("conn").textContent=ready()?S.owner+"/"+S.repo:"GitHub not connected";
+  $("ptitle").textContent=TITLES[view];
+}
+function nav(v){view=v;document.body.classList.remove("nav-open");window.scrollTo(0,0);render()}
+$("gear").append(ic("gear"));$("burger").append(ic("menu",22));
+$("gear").onclick=()=>nav("set");
+$("burger").onclick=()=>document.body.classList.toggle("nav-open");
+$("scrim").onclick=()=>document.body.classList.remove("nav-open");
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.body.classList.remove("nav-open")});
+
+async function render(){
+  const my=++rid;
+  const v=h("div");$("v").replaceChildren(v);
+  chrome();
+  try{
+    if(view==="keys")return keysPage(v);
+    if(view==="set")return settingsPage(v);
+    if(view==="chat")return chatPage(v);
+    if(!ready())return connectPrompt(v);
+    if(view==="dash")return await dashPage(v);
+    return await libPage(v);
+  }catch(e){if(my===rid)say(e.message)}
+}
+function connectPrompt(v){
+  v.append(h("div",{class:"pn"},h("h2",null,"Connect your GitHub repository"),h("p",{class:"sub"},"Books and generated files are stored in your private repo. Add the repo details once to get started."),h("button",{class:"p",onclick:()=>nav("set")},"Open settings")));
+}
+
+/* ---------- dashboard ---------- */
+const chName=d=>d.path.split("/").slice(1).map(s=>s.replace(/-/g," "));
+function chapterRow(d){
+  const n=chName(d);
+  return h("div",{class:"row"},h("div",{class:"tx"},h("b",null,n[5]),h("small",null,n.slice(0,5).join(" / "))),h("span",{class:"st"},d.pages+(d.pages===1?" page":" pages")),h("button",{class:"g",onclick:()=>{P=n;nav("lib")}},"Open"));
+}
+async function dashPage(v){
+  const box=h("div");v.append(box);
+  box.append(h("p",{class:"mut"},"Loading overview..."));
+  let t,cm;
+  try{[t,cm]=await Promise.all([tree(),commits().catch(()=>[])])}
+  catch(e){box.replaceChildren(h("div",{class:"empty"},e.message));return}
+  const dirs={};
+  const get=d=>dirs[d]||(dirs[d]={path:d,pages:0,orbit:false,ver:0});
+  (t.tree||[]).forEach(n=>{
+    if(n.type!=="blob"||n.path.indexOf("books/")!==0)return;
+    const p=n.path.split("/"),name=p[p.length-1];
+    if(p.length===8){
+      const o=get(p.slice(0,7).join("/"));
+      if(/\.(jpe?g|png|webp)$/i.test(name))o.pages++;else if(name==="orbit-chapter.js")o.orbit=true;
+    }else if(p.length===9&&p[7]==="history"&&/^orbit-chapter-.*\.js$/.test(name))get(p.slice(0,7).join("/")).ver++;
+  });
+  const ch=Object.values(dirs).filter(d=>d.pages>0);
+  const done=ch.filter(d=>d.orbit),wait=ch.filter(d=>!d.orbit);
+  const pages=ch.reduce((a,d)=>a+d.pages,0);
+  const keysOk=S.keys.filter(k=>keyState(k)==="ok").length;
+  const tile=(n,l)=>h("div",{class:"tile"},h("b",null,String(n)),h("span",null,l));
+  const pct=ch.length?Math.round(done.length/ch.length*100):0;
+  const pp=h("section",{class:"pn"},h("h2",null,"Chapter progress"),
+    h("p",{class:"sub"},ch.length?`${done.length} of ${ch.length} chapters have an Orbit file (${pct}%).`:"No chapters with photos yet. Open the Library, pick a chapter and add its pages."),
+    ch.length?h("div",{class:"bar",role:"img","aria-label":pct+"% of chapters done"},h("i",{style:"width:"+pct+"%"})):null);
+  if(wait.length){
+    pp.append(h("h2",{style:"margin:18px 0 4px;font-size:14px"},"Waiting for Orbit content"));
+    const rs=h("div",{class:"rows"});wait.slice(0,8).forEach(d=>rs.append(chapterRow(d)));pp.append(rs);
+    if(wait.length>8)pp.append(h("p",{class:"sub",style:"margin:8px 0 0"},"and "+(wait.length-8)+" more"));
+  }
+  const ol=orbitLink();
+  if(ol)pp.append(h("div",{class:"bt",style:"margin-top:14px"},ol,h("span",{class:"sub",style:"margin:0"},"Paste finished chapter files into the Orbit course file there.")));
+  const kp=h("section",{class:"pn"},h("h2",null,"API keys"),h("p",{class:"sub"},S.rotate==="one"?"Using one selected key.":"Automatic switching is on."));
+  if(!S.keys.length){kp.append(h("div",{class:"empty"},"No API key yet."),h("div",{class:"bt",style:"margin-top:12px"},h("button",{class:"p",onclick:()=>nav("keys")},ic("plus"),"Add API key")))}
+  else{
+    const rs=h("div",{class:"rows"});
+    S.keys.forEach(k=>rs.append(h("div",{class:"row"},h("div",{class:"tx"},h("b",null,k.label),h("small",null,k.model+", "+usedToday(k)+" requests today")),pill(k))));
+    kp.append(rs,h("div",{class:"bt",style:"margin-top:12px"},h("button",{class:"g",onclick:()=>nav("keys")},"Manage keys")));
+  }
+  const ap=h("section",{class:"pn"},h("h2",null,"Recent activity"),h("p",{class:"sub"},"Latest saves in your repository."));
+  if(!cm.length)ap.append(h("div",{class:"empty"},"No activity yet."));
+  else{
+    const rs=h("div",{class:"rows"});
+    cm.forEach(c=>{const dt=new Date(c.commit.author.date);rs.append(h("div",{class:"row"},h("div",{class:"tx"},h("b",null,c.commit.message.split("\n")[0]),h("small",null,dt.toLocaleDateString(undefined,{day:"numeric",month:"short"})+" at "+dt.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})))))});
+    ap.append(rs);
+  }
+  box.replaceChildren(
+    h("div",{class:"tiles"},tile(ch.length,"Chapters with photos"),tile(pages,"Page photos"),tile(done.length,"Orbit files made"),tile(keysOk+" of "+S.keys.length,"API keys ready")),
+    pp,h("div",{class:"two"},kp,ap),
+    ...(t.truncated?[h("p",{class:"mut"},"The repository is large, so these counts may be incomplete.")]:[]));
+}
+
+/* ---------- API keys page ---------- */
+function keysPage(v){
+  const again=()=>{v.replaceChildren();keysPage(v)};
+  const modeSel=h("select",{class:"in"});fillMode(modeSel);
+  modeSel.onchange=()=>{setMode(modeSel.value);say("Saved.",1500)};
+  v.append(h("section",{class:"pn"},h("h2",null,"Gemini API keys"),
+    h("p",{class:"sub",html:'Add as many keys as you need. Each key has its own model and limits. Keys are used from top to bottom, and when one reaches its limit the next one takes over. Create keys in <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--a)">Google AI Studio</a>.'}),
+    h("label",{class:"fl"},h("span",{class:"f"},"Which keys to use"),modeSel),
+    h("div",{class:"bt",style:"margin-top:14px"},h("button",{class:"p",onclick:()=>{S.keys.push(newKey("Gemini key "+(S.keys.length+1)));save();again()}},ic("plus"),"Add API key"))));
+  if(!S.keys.length)v.append(h("div",{class:"empty"},"No API keys yet. Add one to start making Orbit content."));
+  S.keys.forEach((k,i)=>{
+    const c=h("section",{class:"kc"+(k.enabled?"":" off")});
+    const hold=h("span");const setPill=()=>hold.replaceChildren(pill(k));setPill();
+    const saved=()=>{save();chrome();say("Saved.",1500)};
+    const lab=h("input",{class:"in",value:k.label,"aria-label":"Key name"});
+    lab.onchange=()=>{k.label=lab.value.trim()||"Gemini key "+(i+1);lab.value=k.label;saved();fillMode(modeSel)};
+    const cb=h("input",{type:"checkbox","aria-label":"Use this key"});cb.checked=k.enabled;
+    cb.onchange=()=>{k.enabled=cb.checked;c.classList.toggle("off",!k.enabled);setPill();saved()};
+    c.append(h("div",{class:"kh"},lab,hold,h("label",{class:"sw",title:"Use this key"},cb,h("span"))));
+    const kin=h("input",{class:"in",type:"password",value:k.key,autocomplete:"off",spellcheck:"false","aria-label":"API key"});
+    kin.onchange=()=>{k.key=kin.value.trim();k.st.bad=false;k.st.err="";setPill();saved()};
+    const sh=h("button",{class:"g",type:"button",onclick:()=>{kin.type=kin.type==="password"?"text":"password";sh.textContent=kin.type==="password"?"Show":"Hide"}},"Show");
+    const mod=h("input",{class:"in",list:"models",value:k.model,"aria-label":"Model"});
+    mod.onchange=()=>{k.model=mod.value.trim()||"gemini-2.5-flash";mod.value=k.model;saved();fillMode(modeSel)};
+    const tmp=h("input",{class:"in",type:"number",min:0,max:2,step:0.1,value:k.temp});
+    tmp.onchange=()=>{k.temp=Math.min(2,Math.max(0,+tmp.value||0));tmp.value=k.temp;saved()};
+    const mt=h("input",{class:"in",type:"number",min:256,max:65536,step:256,value:k.maxTokens});
+    mt.onchange=()=>{k.maxTokens=Math.min(65536,Math.max(256,Math.round(+mt.value||32000)));mt.value=k.maxTokens;saved()};
+    c.append(h("div",{class:"fg"},
+      h("div",{class:"full"},h("span",{class:"f"},"API key"),h("div",{class:"pw"},kin,sh)),
+      h("label",{class:"fl"},h("span",{class:"f"},"Model"),mod),
+      h("label",{class:"fl"},h("span",{class:"f"},"Temperature (0 is the most exact)"),tmp),
+      h("label",{class:"fl"},h("span",{class:"f"},"Max output tokens"),mt)));
+    const info=h("div",{class:"info"},usedToday(k)+" requests today. "+(k.st.err?"Last error: "+k.st.err+".":k.st.last?"Last success at "+k.st.last+".":"Not used yet."));
+    const test=h("button",{class:"g",type:"button",onclick:async()=>{
+      if(!k.key){say("Paste the key first.",3000);return}
+      test.disabled=true;say("Testing "+k.label+"...");
+      try{k.st.bad=false;k.st.cool=0;await callKey(k,[{text:"Reply with the single word OK."}],{maxOutputTokens:64});say(k.label+" works.",3500)}
+      catch(e){say(e.message,7000)}
+      chrome();again();
+    }},"Test key");
+    const up=h("button",{class:"g",type:"button","aria-label":"Move up",title:"Move up",disabled:i===0,onclick:()=>{S.keys.splice(i-1,0,S.keys.splice(i,1)[0]);save();again()}},ic("caretu"));
+    const dn=h("button",{class:"g",type:"button","aria-label":"Move down",title:"Move down",disabled:i===S.keys.length-1,onclick:()=>{S.keys.splice(i+1,0,S.keys.splice(i,1)[0]);save();again()}},ic("caretd"));
+    const rm=h("button",{class:"dg",type:"button",onclick:()=>{
+      if(!confirm("Delete "+k.label+"?"))return;
+      S.keys.splice(i,1);if(S.pick===k.id){S.rotate="auto";S.pick=""}save();chrome();again();
+    }},ic("trash"),"Delete");
+    c.append(h("div",{class:"kf"},info,test,up,dn,rm));
+    v.append(c);
+  });
+}
+
+/* ---------- chatbot ---------- */
+const CHAT_SYS="You are the assistant inside BooksForOrbit, a private tool a teacher uses to turn textbook page photos into study content for the Orbit learning app (classes 1 to 12; Assamese, English and Hindi books). Help with explaining chapters, writing questions and answers, translating between Assamese, English and Hindi, reading text from photos, and planning Orbit content. Reply in the language the user writes in; Hinglish is fine. Be accurate and concise. If a photo is unclear or you are not sure, say so instead of guessing.";
+if(!Array.isArray(S.chat))S.chat=[];
+let chatBusy=false,chatErr="",chatImgs=[],chatDraw=null;
+const chatDefault=()=>CHAT_SYS+(S.orbitRepo?" The Orbit app code lives at "+S.orbitRepo+", but you cannot open it, so never claim to have read it.":"");
+const chatSystem=()=>(S.chatSys&&S.chatSys.trim())||chatDefault();
+async function chatSend(text){
+  const imgs=chatImgs.splice(0);
+  chatBusy=true;chatErr="";
+  const label=text+(imgs.length?(text?"\n":"")+"["+imgs.length+(imgs.length>1?" photos":" photo")+" attached]":"");
+  S.chat.push({r:"user",t:label});S.chat=S.chat.slice(-40);save();
+  if(chatDraw)chatDraw();
+  try{
+    const parts=[];if(text)parts.push({text:text});
+    for(const im of imgs){parts.push({inline_data:{mime_type:"image/jpeg",data:await shrink(im.f)}});URL.revokeObjectURL(im.url)}
+    if(!parts.length)parts.push({text:"(empty message)"});
+    const hist=S.chat.slice(0,-1).slice(-20).map(m=>({role:m.r==="user"?"user":"model",parts:[{text:m.t}]}));
+    while(hist.length&&hist[0].role!=="user")hist.shift();
+    const res=await gemRun({contents:[...hist,{role:"user",parts:parts}],system:chatSystem()},{temperature:0.7,maxOutputTokens:8192});
+    S.chat.push({r:"model",t:res.text||"Gemini sent an empty answer. Try rephrasing your message.",k:res.key.label});
+    S.chat=S.chat.slice(-40);save();say("");
+  }catch(e){chatErr=e.message;say("")}
+  chatBusy=false;if(chatDraw)chatDraw();
+}
+function chatPage(v){
+  if(!S.keys.some(k=>k.enabled&&k.key)){
+    v.append(h("section",{class:"pn"},h("h2",null,"Add an API key to use the chatbot"),h("p",{class:"sub"},"The chatbot uses the same Gemini keys as the chapter maker, including automatic switching."),h("button",{class:"p",onclick:()=>nav("keys")},ic("key"),"Open API keys")));
+    return;
+  }
+  const msgs=h("div",{class:"msgs",role:"log","aria-live":"polite"});
+  const ta=h("textarea",{class:"in",rows:1,placeholder:"Ask about a chapter, write questions, translate...","aria-label":"Message"});
+  const pg=h("div",{class:"pg",style:"margin:0 0 10px"});
+  const cam=h("input",{type:"file",accept:"image/*",capture:"environment",hidden:true});
+  const gal=h("input",{type:"file",accept:"image/*",multiple:true,hidden:true});
+  const send=h("button",{class:"p",type:"button"},ic("send"),"Send");
+  const drawImgs=()=>pg.replaceChildren(...chatImgs.map((p,i)=>h("div",{class:"th"},h("img",{src:p.url,alt:"Attached photo "+(i+1)}),h("button",{type:"button","aria-label":"Remove photo "+(i+1),onclick:()=>{URL.revokeObjectURL(p.url);chatImgs.splice(i,1);drawImgs()}},"x"))));
+  const take=inp=>{const fs=[...inp.files];inp.value="";fs.slice(0,Math.max(0,4-chatImgs.length)).forEach(f=>chatImgs.push({f:f,url:URL.createObjectURL(f)}));drawImgs()};
+  cam.onchange=()=>take(cam);gal.onchange=()=>take(gal);
+  function draw(){
+    msgs.replaceChildren();
+    if(!S.chat.length&&!chatBusy){
+      msgs.append(h("p",{class:"sub"},"Ask anything, or start with one of these. You can also attach a photo of a book page."));
+      const ch=h("div",{class:"chips"});
+      ["Explain this chapter in simple words","Write 10 quiz questions with answers","Translate this to Assamese"].forEach(t=>ch.append(h("button",{class:"g",type:"button",onclick:()=>{ta.value=t;ta.focus()}},t)));
+      msgs.append(ch);
+    }
+    S.chat.forEach(m=>{
+      if(m.r==="user")msgs.append(h("div",{class:"bub u"},m.t));
+      else msgs.append(h("div",{class:"bub m"},h("div",null,m.t),h("div",{class:"bf"},h("small",null,m.k?"Answered by "+m.k:""),h("button",{type:"button",onclick:async()=>{try{await navigator.clipboard.writeText(m.t);say("Copied.",1500)}catch(e){say("Select and copy manually.",2500)}}},"Copy"))));
+    });
+    if(chatBusy)msgs.append(h("div",{class:"bub m mut"},"Thinking..."));
+    if(chatErr)msgs.append(h("div",{class:"bub e",role:"alert"},chatErr));
+    send.disabled=chatBusy;
+    const last=msgs.lastElementChild;if(last&&S.chat.length)last.scrollIntoView({block:"nearest"});
+  }
+  chatDraw=draw;
+  const go=()=>{const t=ta.value.trim();if(chatBusy||(!t&&!chatImgs.length))return;ta.value="";ta.style.height="";chatSend(t);drawImgs()};
+  send.onclick=go;
+  ta.oninput=()=>{ta.style.height="auto";ta.style.height=Math.min(160,ta.scrollHeight)+"px"};
+  ta.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&matchMedia("(pointer:fine)").matches){e.preventDefault();go()}};
+  const sys=h("textarea",{class:"in",rows:6,"aria-label":"Chatbot instructions"});sys.value=chatSystem();
+  sys.onchange=()=>{const t=sys.value.trim();S.chatSys=t===chatDefault()?"":t;save();say("Saved.",1500)};
+  const reset=h("button",{class:"g",type:"button",onclick:()=>{S.chatSys="";save();sys.value=chatSystem();say("Instructions reset.",1800)}},"Reset instructions");
+  const fresh=h("button",{class:"g",type:"button",onclick:()=>{if(S.chat.length&&!confirm("Start a new chat? The current conversation will be cleared."))return;S.chat=[];chatErr="";save();draw()}},ic("plus"),"New chat");
+  v.append(h("section",{class:"pn"},
+    h("div",{class:"row",style:"border:0;padding:0 0 12px"},h("div",{class:"tx"},h("h2",{style:"margin:0"},"Chatbot"),h("small",null,S.rotate==="one"?"Using one selected key":"Switches keys automatically when one reaches its limit")),fresh),
+    h("details",{class:"dt"},h("summary",null,"Chatbot instructions"),h("div",{style:"margin-top:10px"},sys,h("div",{class:"bt",style:"margin-top:8px"},reset))),
+    msgs,
+    h("div",{class:"comp"},pg,h("div",{class:"crow"},
+      h("button",{class:"g",type:"button","aria-label":"Take photo",title:"Take photo",onclick:()=>cam.click()},ic("cam")),
+      h("button",{class:"g",type:"button","aria-label":"Attach from gallery",title:"Attach from gallery",onclick:()=>gal.click()},ic("img")),
+      ta,send),cam,gal)));
+  drawImgs();draw();
+}
+
+/* ---------- settings page ---------- */
+function settingsPage(v){
+  const fl=(t,i)=>h("label",{class:"fl"},h("span",{class:"f"},t),i);
+  const o=h("input",{class:"in",value:S.owner||"",autocomplete:"off"});
+  const r=h("input",{class:"in",value:S.repo||"booksfororbit",autocomplete:"off"});
+  const br=h("input",{class:"in",value:S.branch||"main",autocomplete:"off"});
+  const tk=h("input",{class:"in",type:"password",value:S.token||"",autocomplete:"off",spellcheck:"false"});
+  const conn=h("button",{class:"p",onclick:async()=>{
+    S.owner=o.value.trim();S.repo=r.value.trim();S.branch=br.value.trim()||"main";S.token=tk.value.trim();save();
+    try{
+      say("Checking the repository...");
+      const res=await fetch(`https://api.github.com/repos/${S.owner}/${S.repo}`,{headers:{Authorization:"Bearer "+S.token}});
+      if(!res.ok){say("Could not open the repo ("+res.status+"). Check username, repo name and token.");chrome();return}
+      say("Connected.",2500);nav("dash");
+    }catch(e){say("Network error. Check your connection.")}
+  }},"Save and connect");
+  v.append(h("section",{class:"pn"},h("h2",null,"GitHub connection"),h("p",{class:"sub"},"Books and generated files are saved in this private repository."),
+    h("div",{class:"fg"},fl("GitHub username",o),fl("Repository name (private)",r),fl("Branch",br),fl("Fine-grained token (this repo only, Contents: read and write)",tk)),
+    h("div",{class:"bt",style:"margin-top:14px"},conn)));
+  const hc=h("input",{type:"checkbox","aria-label":"Keep every generated version"});hc.checked=S.history!==false;
+  hc.onchange=()=>{S.history=hc.checked;save();say("Saved.",1500)};
+  const ex=h("textarea",{class:"in",rows:3,placeholder:"Optional. For example: keep the words list to 30 terms."});ex.value=S.extra||"";
+  ex.onchange=()=>{S.extra=ex.value.trim();save();say("Saved.",1500)};
+  const orp=h("input",{class:"in",type:"text",value:S.orbitRepo||"",placeholder:"https://github.com/owner/orbit-firebase",autocomplete:"off"});
+  orp.onchange=()=>{S.orbitRepo=orp.value.trim().replace(/\.git$/,"");orp.value=S.orbitRepo;save();say("Saved.",1500)};
+  v.append(h("section",{class:"pn"},h("h2",null,"Saving generated content"),h("p",{class:"sub"},"The newest file is always saved as orbit-chapter.js in the chapter folder."),
+    h("div",{class:"chk"},h("label",{class:"sw"},hc,h("span")),h("div",null,h("b",null,"Keep every generated version"),h("div",{class:"sub",style:"margin:0"},"Copies are saved in a history folder inside the chapter, so you can restore an older one."))),
+    h("div",{style:"margin-top:14px"},fl("Default extra instructions for Gemini",ex)),
+    h("div",{style:"margin-top:14px"},fl("Orbit app repository link (added to generated files and shown as a shortcut)",orp))));
+  v.append(h("section",{class:"pn"},h("h2",null,"This device"),h("p",{class:"sub"},"The GitHub token and API keys stay only in this browser. Photos you read are sent to Google Gemini. If you lose the device, revoke the token on GitHub and the keys in Google AI Studio."),
+    h("button",{class:"dg",onclick:()=>{if(!confirm("Remove the token, API keys and all settings from this browser?"))return;try{localStorage.removeItem("bfo")}catch(e){}location.reload()}},ic("trash"),"Remove all saved settings")));
+}
+
+/* ---------- library ---------- */
 function go(n){P=P.slice(0,n);render()}
 function crumb(v){
-  const c=el("div","crumb");
-  const h=el("a",null,"Home",()=>go(0));c.append(h);
-  P.forEach((x,i)=>{c.append(" / ");if(i<P.length-1)c.append(el("a",null,x,()=>go(i+1)));else c.append(x)});
+  const c=h("nav",{class:"crumb","aria-label":"Breadcrumb"});
+  c.append(h("a",{href:"#",onclick:e=>{e.preventDefault();go(0)}},"Library"));
+  P.forEach((x,i)=>{c.append(" / ");if(i<P.length-1)c.append(h("a",{href:"#",onclick:e=>{e.preventDefault();go(i+1)}},x));else c.append(h("b",null,x))});
   v.append(c);
 }
 function cards(v,items,fn){
-  const g=el("div","grid");
-  items.forEach(x=>g.append(el("button","card",x,()=>fn(x))));
+  const g=h("div",{class:"grid"});
+  items.forEach(x=>g.append(h("button",{class:"card",onclick:()=>fn(x)},x)));
   v.append(g);return g;
 }
 async function addFolder(kind){
@@ -180,121 +675,162 @@ async function addFolder(kind){
   try{say("Creating...");await put(base()+"/"+slug(n)+"/.gitkeep","","Add "+kind+" "+n);say("");P.push(n.trim());render()}
   catch(e){say(e.message)}
 }
-function settings(v){
-  const b=el("div","box");
-  b.innerHTML=`<h2 style="margin-top:0">Connect your private GitHub repo</h2>
-  <label>GitHub username</label><input type="text" id="o" value="${S.owner||""}">
-  <label>Repo name (private)</label><input type="text" id="r" value="${S.repo||"booksfororbit"}">
-  <label>Branch</label><input type="text" id="br" value="${S.branch||"main"}">
-  <label>Fine-grained token (this repo only, Contents: read and write)</label><input type="password" id="tk" value="${S.token||""}">
-  <h2>Gemini (reads book photos and makes Orbit content)</h2>
-  <label>Gemini API key (from Google AI Studio)</label><input type="password" id="gk" value="${S.gem||""}">
-  <label>Gemini model</label><input type="text" id="gm" value="${S.model||"gemini-2.5-flash"}">
-  <p class="crumb">The token and the Gemini key stay only in this browser. Photos you read are sent to Google Gemini. If you lose the device, revoke the token on GitHub and the key in Google AI Studio.</p>`;
-  const s=el("button","p","Save and connect",async()=>{
-    S={owner:$("o").value.trim(),repo:$("r").value.trim(),branch:$("br").value.trim()||"main",token:$("tk").value.trim(),gem:$("gk").value.trim(),model:$("gm").value.trim()||"gemini-2.5-flash"};
-    try{localStorage.setItem("bfo",JSON.stringify(S))}catch(e){}
-    const r=await fetch(`https://api.github.com/repos/${S.owner}/${S.repo}`,{headers:{Authorization:"Bearer "+S.token}});
-    if(!r.ok){say("Could not open the repo ("+r.status+"). Check username, repo name and token.");return}
-    say("");cfgOpen=false;render();
-  });
-  b.append(s);v.append(b);
+async function libPage(v){
+  crumb(v);
+  const L=P.length;
+  if(L===0){for(const g in G){v.append(h("h3",{class:"sec"},g));cards(v,G[g],o=>{P=[g,o];render()})}}
+  else if(L===1){v.append(h("h3",{class:"sec"},P[0]));cards(v,G[P[0]]||[],o=>{P=[P[0],o];render()})}
+  else if(L===2){v.append(h("h3",{class:"sec"},"Class"));cards(v,CLASSES,c=>{P.push(c);render()})}
+  else if(L===3){v.append(h("h3",{class:"sec"},"Medium"));cards(v,MED,m=>{P.push(m);render()})}
+  else if(L===4||L===5){
+    const kind=L===4?"subject":"chapter";
+    v.append(h("h3",{class:"sec"},kind==="subject"?"Subjects":"Chapters"));
+    let d=[];try{d=(await ls(base())).filter(x=>x.type==="dir")}catch(e){say(e.message)}
+    const g=cards(v,d.map(x=>x.name.replace(/-/g," ")),n=>{P.push(n);render()});
+    g.append(h("button",{class:"card add",onclick:()=>addFolder(kind)},"+ Add "+kind));
+    if(!d.length)v.append(h("div",{class:"empty",style:"margin-top:12px"},"Empty. Add the first "+kind+"."));
+  }else if(L===6)await photos(v);
 }
+
+let pending=[],pendFor="";
+function clearPending(){pending.forEach(p=>URL.revokeObjectURL(p.url));pending=[]}
 async function photos(v){
   const dir=base();
-  const bx=el("div","box");
-  bx.innerHTML=`<label>Add page photos (select many; they are numbered in file-name order)</label><br>`;
-  const fi=el("input");fi.type="file";fi.multiple=true;fi.accept="image/*";
-  const up=el("button","p","Upload",async()=>{
-    const fs=[...fi.files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
-    if(!fs.length){say("Choose photos first.");return}
+  if(pendFor!==dir){clearPending();pendFor=dir}
+  let all=[],items=[];
+  try{all=await ls(dir)}catch(e){say(e.message);return}
+  items=all.filter(x=>/\.(jpe?g|png|webp)$/i.test(x.name));
+  const hasOrbit=all.some(x=>x.name==="orbit-chapter.js");
+  v.append(h("section",{class:"pn"},h("div",{class:"row",style:"border:0;padding:0"},
+    h("div",{class:"tx"},h("b",{style:"font-size:17px;white-space:normal"},P[5]),h("small",null,items.length+(items.length===1?" page photo":" page photos"))),
+    h("span",{class:"st "+(hasOrbit?"ok":"")},hasOrbit?"Orbit file ready":"No Orbit file yet"))));
+
+  /* add pages: camera + gallery */
+  const addp=h("section",{class:"pn"},h("h2",null,"Add pages"),h("p",{class:"sub"},"Take photos with the camera or pick them from the gallery. On a phone, Take photo opens the camera; tap it again for each next page. Pages are numbered in the order you add them."));
+  const cam=h("input",{type:"file",accept:"image/*",capture:"environment",hidden:true});
+  const gal=h("input",{type:"file",accept:"image/*",multiple:true,hidden:true});
+  const pg=h("div",{class:"pg"}),actions=h("div",{class:"bt",style:"margin-top:12px"});
+  async function doUp(btn){
+    btn.disabled=true;
     try{
       const ex=await ls(dir);
       let n=Math.max(0,...ex.map(x=>+((x.name.match(/^page-(\d+)/)||[])[1]||0)))+1;
-      for(let i=0;i<fs.length;i++){
-        say(`Uploading ${i+1} of ${fs.length}...`);
-        await put(`${dir}/page-${String(n).padStart(3,"0")}.jpg`,await shrink(fs[i]),"Add page "+n+" to "+dir);n++;
+      const total=pending.length;let i=0;
+      while(pending.length){
+        say(`Uploading ${++i} of ${total}...`);
+        await put(`${dir}/page-${String(n).padStart(3,"0")}.jpg`,await shrink(pending[0].f),"Add page "+n+" to "+dir);
+        n++;URL.revokeObjectURL(pending[0].url);pending.shift();draw();
       }
-      say("Done. "+fs.length+" photos saved.");render();
-    }catch(e){say(e.message)}
-  });
-  up.style.marginLeft="8px";
-  bx.append(fi,up);v.append(bx);
-  let all=[],items=[];
-  try{all=await ls(dir);items=all.filter(x=>/\.(jpe?g|png|webp)$/i.test(x.name))}catch(e){say(e.message);return}
-  if(!items.length){v.append(el("div","empty","No photos yet. Upload the pages of this chapter above."));return}
-  const ed=el("div");
-  const openFile=async(title,t)=>{
+      say("Done. "+total+(total===1?" photo":" photos")+" saved.",3500);render();
+    }catch(e){say(e.message);btn.disabled=false}
+  }
+  function draw(){
+    pg.replaceChildren(...pending.map((p,i)=>h("div",{class:"th"},h("img",{src:p.url,alt:"New page "+(i+1)}),h("button",{type:"button","aria-label":"Remove photo "+(i+1),onclick:()=>{URL.revokeObjectURL(p.url);pending.splice(i,1);draw()}},"x"))));
+    actions.replaceChildren();
+    if(!pending.length)return;
+    actions.append(h("button",{class:"p",onclick:e=>doUp(e.currentTarget)},ic("up"),"Upload "+pending.length+(pending.length===1?" photo":" photos")),h("button",{class:"g",onclick:()=>{clearPending();draw()}},"Clear"));
+  }
+  const take=(inp,sort)=>{
+    const fs=[...inp.files];inp.value="";if(!fs.length)return;
+    if(sort)fs.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+    fs.forEach(f=>pending.push({f:f,url:URL.createObjectURL(f)}));draw();
+  };
+  cam.onchange=()=>take(cam,false);gal.onchange=()=>take(gal,true);
+  addp.append(h("div",{class:"bt"},
+    h("button",{class:"p",type:"button",onclick:()=>cam.click()},ic("cam"),"Take photo"),
+    h("button",{class:"g",type:"button",onclick:()=>gal.click()},ic("img"),"Choose from gallery"),cam,gal),pg,actions);
+  v.append(addp);draw();
+  if(!items.length){v.append(h("div",{class:"empty"},"No photos yet. Add the pages of this chapter above."));return}
+
+  /* make Orbit content */
+  const ed=h("div");
+  const dlName=n=>slug(P[5])+"-"+n;
+  const openFile=async(title,t,ro)=>{
     try{
       say("Loading...");
       const r=await gh(t.path,{},true);const txt=await r.text();say("");
-      ed.innerHTML="";const b=el("div","box");
-      b.append(el("h2",null,title));
-      const ta=el("textarea","ed");ta.value=txt;b.append(ta);
-      b.append(el("button","p","Save changes",async()=>{
+      ed.replaceChildren();const b=h("section",{class:"pn"});
+      b.append(h("h2",null,title));
+      const ta=h("textarea",{class:"ed",spellcheck:"false"});ta.value=txt;if(ro)ta.readOnly=true;b.append(ta);
+      const bar=h("div",{class:"bt"});
+      if(!ro)bar.append(h("button",{class:"p",onclick:async()=>{
         try{say("Saving...");const cur=await ls(dir);const c=cur.find(x=>x.path===t.path);
-          await put(t.path,u8b64(ta.value),"Edit "+t.name,c&&c.sha);say("Saved.");render()}catch(e){say(e.message)}
-      }));
-      const cp=el("button","g","Copy",async()=>{try{await navigator.clipboard.writeText(ta.value);say("Copied.")}catch(e){ta.select();say("Select and copy manually.")}});
-      cp.style.margin="0 8px";b.append(cp,el("button","g","Close",()=>{ed.innerHTML=""}));
-      ed.append(b);b.scrollIntoView({behavior:"smooth"});
+          await put(t.path,u8b64(ta.value),"Edit "+t.name,c&&c.sha);say("Saved.",2500);render()}catch(e){say(e.message)}
+      }},"Save changes"));
+      bar.append(h("button",{class:"g",onclick:()=>dl(dlName(t.name),ta.value)},ic("down"),"Download"),h("button",{class:"g",onclick:async()=>{try{await navigator.clipboard.writeText(ta.value);say("Copied.",2000)}catch(e){ta.select();say("Select and copy manually.")}}},"Copy"),h("button",{class:"g",onclick:()=>ed.replaceChildren()},"Close"));
+      b.append(bar);ed.append(b);b.scrollIntoView({behavior:"smooth"});
     }catch(e){say(e.message)}
   };
-  const ob=el("div","box");
-  ob.append(el("h2",null,"Make Orbit content (Gemini)"));
-  ob.append(el("label",null,"Gemini reads all the page photos of this chapter and writes orbit-chapter.js in the same pattern as the Class 7 courses (words, notes for the AI, exercises). No text files are saved."));
   const cls=(P[2].match(/\d+/)||[""])[0];
   const ini=P[4].split(/\s+/).map(w=>w[0]).join("").toLowerCase().replace(/[^a-z]/g,"")||"q";
   const dn=+((P[5].match(/\d+/)||[1])[0]);
-  const lb1=el("label",null,"Chapter number in the course");lb1.style.display="block";lb1.style.marginTop="10px";
-  const ino=el("input");ino.type="text";ino.value=dn;
-  const lb2=el("label",null,"Question id prefix (must not clash with other courses)");lb2.style.display="block";
-  const ipre=el("input");ipre.type="text";ipre.value=ini+cls+"c"+dn+"-";
+  const ino=h("input",{class:"in",type:"text",value:dn});
+  const ipre=h("input",{class:"in",type:"text",value:ini+cls+"c"+dn+"-"});
   ino.oninput=()=>{const n=+ino.value||1;ipre.value=ini+cls+"c"+n+"-"};
-  const mk=el("button","p",all.some(x=>x.name==="orbit-chapter.js")?"Make again":"Make Orbit chapter",async()=>{
+  const ksel=h("select",{class:"in"});fillMode(ksel);ksel.onchange=()=>setMode(ksel.value);
+  const extra=h("textarea",{class:"in",rows:3,placeholder:"Optional. For example: keep the words list to 30 terms."});extra.value=S.extra||"";
+  const mk=h("button",{class:"p",onclick:async()=>{
     const n=+ino.value;if(!n){say("Type the chapter number.");return}
-    if(all.some(x=>x.name==="orbit-chapter.js")&&!confirm("Replace the existing orbit-chapter.js?"))return;
-    try{await makeOrbit(items,all,dir,n,ipre.value.trim());say("orbit-chapter.js saved. Press Open Orbit file to check it.");render()}
-    catch(e){say(e.message)}
-  });
-  ob.append(lb1,ino,lb2,ipre,mk);
+    if(hasOrbit&&!confirm("Replace the current orbit-chapter.js?"+(S.history!==false?" The old file stays in Saved versions.":"")))return;
+    mk.disabled=true;
+    try{const k=await makeOrbit(items,all,dir,n,ipre.value.trim(),extra.value.trim());say("orbit-chapter.js saved using "+k.label+".",5000);render()}
+    catch(e){say(e.message);mk.disabled=false}
+  }},ic("spark"),hasOrbit?"Make again":"Make Orbit chapter");
+  const gp=h("section",{class:"pn"},h("h2",null,"Make Orbit content"),
+    h("p",{class:"sub"},"Gemini reads every page photo of this chapter and writes orbit-chapter.js with words, notes for the AI and the exercises. The file is saved in this chapter's folder."),
+    h("div",{class:"fg"},
+      h("label",{class:"fl"},h("span",{class:"f"},"Chapter number in the course"),ino),
+      h("label",{class:"fl"},h("span",{class:"f"},"Question id prefix (must not clash with other courses)"),ipre),
+      h("label",{class:"fl full"},h("span",{class:"f"},"API key to use"),ksel),
+      h("label",{class:"fl full"},h("span",{class:"f"},"Extra instructions"),extra)),
+    h("div",{class:"bt",style:"margin-top:14px"},mk));
   const of=all.find(x=>x.name==="orbit-chapter.js");
-  if(of){const op=el("button","g","Open Orbit file",()=>openFile("orbit-chapter.js",of));op.style.marginLeft="8px";ob.append(op)}
-  v.append(ob,ed);
-  const g=el("div","grid");v.append(g);
+  if(of)gp.querySelector(".bt").append(h("button",{class:"g",onclick:()=>openFile("orbit-chapter.js",of)},"Open Orbit file"),h("button",{class:"g",onclick:()=>dlRemote(of,dlName(of.name))},ic("down"),"Download"));
+  gp.querySelector(".bt").append(h("button",{class:"g",onclick:()=>nav("keys")},ic("key"),"Manage keys"));
+  const ol2=orbitLink();if(ol2)gp.querySelector(".bt").append(ol2);
+  v.append(gp,ed);
+
+  /* saved versions */
+  const vp=h("section",{class:"pn"},h("h2",null,"Saved versions"),h("p",{class:"sub"},"Every generated file is kept here. Restore one to make it the current orbit-chapter.js."));
+  const vl=h("div",{class:"rows"});vp.append(vl);v.append(vp);
+  (async()=>{
+    let hl=[];
+    try{hl=(await ls(dir+"/history")).filter(x=>/^orbit-chapter-.*\.js$/.test(x.name))}catch(e){}
+    if(!hl.length){vl.append(h("div",{class:"empty"},S.history===false?"Version history is off. Turn it on in Settings.":"No saved versions yet. They appear after you make Orbit content."));return}
+    hl.sort((a,b)=>b.name.localeCompare(a.name));
+    hl.slice(0,12).forEach(it=>{
+      const m=it.name.match(/(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})(\d{2})/);
+      const lab=m?`${m[3]}-${m[2]}-${m[1]} ${m[4]}:${m[5]}`:"Earlier version";
+      vl.append(h("div",{class:"row"},h("div",{class:"tx"},h("b",null,lab),h("small",null,it.name)),
+        h("button",{class:"g",onclick:()=>openFile("Version "+lab,it,true)},"View"),
+        h("button",{class:"g",title:"Download","aria-label":"Download "+lab,onclick:()=>dlRemote(it,dlName(it.name))},ic("down")),
+        h("button",{class:"g",onclick:async()=>{
+          if(!confirm("Make "+lab+" the current orbit-chapter.js?"))return;
+          try{
+            say("Restoring...");
+            const r=await gh(it.path,{},true);if(!r.ok)throw new Error("Could not load that version.");
+            const txt=await r.text();const cur=await ls(dir);const c=cur.find(x=>x.name==="orbit-chapter.js");
+            await put(dir+"/orbit-chapter.js",u8b64(txt),"Restore Orbit chapter version "+it.name,c&&c.sha);
+            say("Restored.",3000);render();
+          }catch(e){say(e.message)}
+        }},"Restore")));
+    });
+  })();
+
+  /* page photos */
+  const g=h("div",{class:"grid"});
+  v.append(h("section",{class:"pn"},h("h2",null,"Pages ("+items.length+")"),g));
   for(const it of items){
-    const d=el("div","ph"),im=el("img"),cap=el("span",null,it.name);
-    im.alt=it.name;
-    const x=el("button",null,"x",async()=>{
+    const im=h("img",{alt:it.name});
+    g.append(h("div",{class:"ph"},im,h("button",{"aria-label":"Delete "+it.name,onclick:async()=>{
       if(!confirm("Delete "+it.name+"?"))return;
       try{await del(it.path,it.sha);render()}catch(e){say(e.message)}
-    });
-    d.append(im,x,cap);
-    g.append(d);
+    }},"x"),h("span",null,it.name)));
   }
   const imgs=[...g.querySelectorAll("img")];
   for(let i=0;i<items.length;i++){
     try{const r=await gh(items[i].path,{},true);if(r.ok)imgs[i].src=URL.createObjectURL(await r.blob())}catch(e){}
   }
 }
-async function render(){
-  const v=$("v");v.innerHTML="";
-  if(!S.token||!S.owner||cfgOpen){settings(v);return}
-  crumb(v);
-  const L=P.length;
-  if(L===0){
-    for(const g in G){v.append(el("h2",null,g));cards(v,G[g],o=>{P=[g,o];render()})}
-  }else if(L===2){v.append(el("h2",null,"Class"));cards(v,CLASSES,c=>{P.push(c);render()})}
-  else if(L===3){v.append(el("h2",null,"Medium"));cards(v,MED,m=>{P.push(m);render()})}
-  else if(L===4||L===5){
-    const kind=L===4?"Subject":"Chapter";
-    v.append(el("h2",null,kind+"s"));
-    let d=[];try{d=(await ls(base())).filter(x=>x.type==="dir")}catch(e){say(e.message)}
-    const g=cards(v,d.map(x=>x.name.replace(/-/g," ")),n=>{P.push(n);render()});
-    g.append(el("button","card add","+ Add "+kind.toLowerCase(),()=>addFolder(kind.toLowerCase())));
-    if(!d.length)v.append(el("div","empty","Empty. Add the first "+kind.toLowerCase()+"."));
-  }else if(L===6){v.append(el("h2",null,P[5]));await photos(v)}
-}
-$("gear").onclick=()=>{cfgOpen=!cfgOpen;render()};
 render();
 </script></body></html>
