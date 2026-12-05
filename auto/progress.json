@@ -1,15 +1,11 @@
 {
  "state": "working",
- "message": "Making Computer Science / Chapter-3-More-on-Windows (Class 3, Adarsha Jatiya Bidyalay). 42 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-3-More-on-Windows",
-  "pages": 7,
-  "startedAt": "2026-12-05T22:02:20.831Z"
- },
+ "message": "Finished Computer Science / Chapter-3-More-on-Windows.",
+ "current": null,
  "totals": {
   "chapters": 88,
-  "done": 45,
-  "pending": 43,
+  "done": 46,
+  "pending": 42,
   "failed": 0,
   "waitingForPhotos": 0,
   "otherFolders": 26,
@@ -17,17 +13,30 @@
   "unsurePhotos": 12
  },
  "next": [
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-3-More-on-Windows",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-4-Working-with-MS-PAINT",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-5-Working-with-CALCULATOR",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-6-Introduction-to-MS-WORD",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-1-The-Sentence",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-2-Framing-Questions",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-3-Subject-and-Predicate",
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-4-The-Nouns"
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-4-The-Nouns",
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-5-Singular-and-Plural"
  ],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-3-More-on-Windows",
+   "at": "2026-12-05T22:06:26.468Z",
+   "result": "done",
+   "title": "More on Windows",
+   "words": 25,
+   "questions": 4,
+   "unclear": 0,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 246,
+   "check": ""
+  },
   {
    "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-2-Hardware-and-Software",
    "at": "2026-12-05T22:01:48.037Z",
@@ -719,6 +728,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T22:02:20.831Z",
+ "updatedAt": "2026-12-05T22:06:27.144Z",
  "sortFailed": {}
 }
