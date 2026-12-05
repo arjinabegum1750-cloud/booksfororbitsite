@@ -1,15 +1,11 @@
 {
  "state": "working",
- "message": "Making English / Chapter-1-The-Sentence (Class 3, Adarsha Jatiya Bidyalay). 38 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-1-The-Sentence",
-  "pages": 1,
-  "startedAt": "2026-12-05T22:49:45.216Z"
- },
+ "message": "Finished English / Chapter-1-The-Sentence.",
+ "current": null,
  "totals": {
   "chapters": 88,
-  "done": 49,
-  "pending": 39,
+  "done": 50,
+  "pending": 38,
   "failed": 1,
   "waitingForPhotos": 0,
   "otherFolders": 26,
@@ -17,17 +13,30 @@
   "unsurePhotos": 12
  },
  "next": [
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-1-The-Sentence",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-2-Framing-Questions",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-3-Subject-and-Predicate",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-4-The-Nouns",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-5-Singular-and-Plural",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-6-The-Pronouns",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-7-The-Gender",
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-8-The-Verbs"
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-8-The-Verbs",
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-1-Parts-of-the-Body-and-Their-Functions"
  ],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-1-The-Sentence",
+   "at": "2026-12-05T22:50:11.395Z",
+   "result": "done",
+   "title": "The Sentence",
+   "words": 20,
+   "questions": 0,
+   "unclear": 0,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 26,
+   "check": "no exercise questions found"
+  },
   {
    "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-2-বাঘৰ-বিয়া",
    "at": "2026-12-05T22:49:12.720Z",
@@ -731,14 +740,6 @@
    "reviewed": true,
    "seconds": 85,
    "check": ""
-  },
-  {
-   "dir": "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/All",
-   "at": "2026-12-05T11:00:09.506Z",
-   "result": "sorted",
-   "moved": 0,
-   "chapters": 0,
-   "unsure": 5
   }
  ],
  "failed": {
@@ -771,6 +772,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T22:49:45.216Z",
+ "updatedAt": "2026-12-05T22:50:11.872Z",
  "sortFailed": {}
 }
