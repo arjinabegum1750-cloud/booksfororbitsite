@@ -1,11 +1,7 @@
 {
  "state": "working",
  "message": "Making Assamese / Chapter-2-বাঘৰ-বিয়া (Class 3, Adarsha Jatiya Bidyalay). 50 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-2-বাঘৰ-বিয়া",
-  "pages": 4,
-  "startedAt": "2026-12-05T21:03:16.908Z"
- },
+ "current": null,
  "totals": {
   "chapters": 88,
   "done": 38,
@@ -17,17 +13,24 @@
   "unsurePhotos": 12
  },
  "next": [
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-2-বাঘৰ-বিয়া",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-3-শংকৰদেৱ",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-4-লৃগাঙৰ-আনন্দ",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-5-মাহবোৰৰ-গীত",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-6-শহা-আৰু-হাতী",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-7-থকত-ছানী-কোন",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-1-Computer-System",
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-2-Hardware-and-Software"
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-2-Hardware-and-Software",
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-3-More-on-Windows"
  ],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-2-বাঘৰ-বিয়া",
+   "at": "2026-12-05T21:06:12.391Z",
+   "result": "failed",
+   "error": "Gemini answer not usable: answer was not valid JSON",
+   "try": 1
+  },
   {
    "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-1-অ'-ফুল-অ'-ফুল",
    "at": "2026-12-05T21:02:43.737Z",
@@ -584,7 +587,13 @@
    "try": 1
   }
  ],
- "failed": {},
+ "failed": {
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-2-বাঘৰ-বিয়া": {
+   "count": 1,
+   "lastError": "Gemini answer not usable: answer was not valid JSON",
+   "at": "2026-12-05T21:06:12.391Z"
+  }
+ },
  "runs": {
   "lastStart": "2026-12-05T20:50:57.804Z",
   "lastEnd": "2026-12-05T20:42:26.481Z",
@@ -608,6 +617,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T21:03:16.908Z",
+ "updatedAt": "2026-12-05T21:06:13.201Z",
  "sortFailed": {}
 }
