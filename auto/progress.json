@@ -1,15 +1,11 @@
 {
  "state": "working",
- "message": "Making English / Chapter-9-Madam-Rides-the-Bus (Class 10, SEBA). 81 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/English/Chapter-9-Madam-Rides-the-Bus",
-  "pages": 11,
-  "startedAt": "2026-12-05T17:53:11.437Z"
- },
+ "message": "Finished English / Chapter-9-Madam-Rides-the-Bus.",
+ "current": null,
  "totals": {
   "chapters": 90,
-  "done": 9,
-  "pending": 81,
+  "done": 10,
+  "pending": 80,
   "failed": 0,
   "waitingForPhotos": 0,
   "otherFolders": 26,
@@ -17,17 +13,30 @@
   "unsurePhotos": 15
  },
  "next": [
-  "books/Boards/SEBA/Class-10/Assamese-Medium/English/Chapter-9-Madam-Rides-the-Bus",
   "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-1-Plant-Reproduction",
   "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-2",
   "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-3-Safety-and-first-aid",
   "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-4-Rocks-and-Minerals",
   "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-5-ANIMAL-LIFE-1",
   "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-6-ANIMAL-LIFE-II",
-  "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-7-Skeletal-and-Muscular-System"
+  "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-7-Skeletal-and-Muscular-System",
+  "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-8-NERVOUS-SYSTEM"
  ],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/English/Chapter-9-Madam-Rides-the-Bus",
+   "at": "2026-12-05T17:55:59.932Z",
+   "result": "done",
+   "title": "Madam Rides the Bus",
+   "words": 23,
+   "questions": 20,
+   "unclear": 0,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 168,
+   "check": ""
+  },
   {
    "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/English/Chapter-2-Nelson-Mandela-Long-Walk-to-Freedom",
    "at": "2026-12-05T17:52:37.787Z",
@@ -218,6 +227,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T17:53:11.437Z",
+ "updatedAt": "2026-12-05T17:56:00.984Z",
  "sortFailed": {}
 }
