@@ -1,6 +1,6 @@
 {
  "state": "working",
- "message": "Sorting 155 photos of Adarsha Jatiya Bidyalay / Class 3 / English Medium into chapter folders.",
+ "message": "Sorting photos of Adarsha Jatiya Bidyalay / Class 3 / English Medium / All: 10 of 155 checked, 10 moved into chapter folders so far.",
  "current": {
   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/All",
   "pages": 155,
@@ -8,16 +8,20 @@
   "sorting": true
  },
  "totals": {
-  "chapters": 7,
+  "chapters": 10,
   "done": 7,
-  "pending": 0,
+  "pending": 3,
   "failed": 0,
   "waitingForPhotos": 0,
-  "otherFolders": 12,
-  "unsortedPhotos": 515,
+  "otherFolders": 13,
+  "unsortedPhotos": 505,
   "unsurePhotos": 5
  },
- "next": [],
+ "next": [
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-1-सबसे-सीखें",
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-2-अनुशासन",
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-3-मैं-और-मेरा-देश"
+ ],
  "waiting": [],
  "recent": [
   {
@@ -150,6 +154,6 @@
   "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/All/page-029.jpg",
   "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/All/page-030.jpg"
  ],
- "updatedAt": "2026-12-05T14:52:09.523Z",
+ "updatedAt": "2026-12-05T14:56:42.499Z",
  "sortFailed": {}
 }
