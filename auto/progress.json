@@ -1,12 +1,7 @@
 {
  "state": "working",
- "message": "Sorting 5 photos of Halimon Nessa Academy / Class 6 / Assamese Medium into chapter folders.",
- "current": {
-  "dir": "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/All",
-  "pages": 5,
-  "startedAt": "2026-12-05T10:54:53.208Z",
-  "sorting": true
- },
+ "message": "Sorted 0 photos into 0 chapter folder(s); 5 unclear page(s) stay in All.",
+ "current": null,
  "totals": {
   "chapters": 7,
   "done": 2,
@@ -14,8 +9,8 @@
   "failed": 0,
   "waitingForPhotos": 0,
   "otherFolders": 12,
-  "unsortedPhotos": 160,
-  "unsurePhotos": 0
+  "unsortedPhotos": 155,
+  "unsurePhotos": 5
  },
  "next": [
   "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/Assamese/Chapter-1-বিহু-আদৰণি",
@@ -26,6 +21,14 @@
  ],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/All",
+   "at": "2026-12-05T11:00:09.506Z",
+   "result": "sorted",
+   "moved": 0,
+   "chapters": 0,
+   "unsure": 5
+  },
   {
    "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/All",
    "at": "2026-12-05T10:54:51.784Z",
@@ -41,6 +44,12 @@
   "madeLastRun": 0
  },
  "remake": [],
- "sortUnsure": [],
- "updatedAt": "2026-12-05T10:54:53.208Z"
+ "sortUnsure": [
+  "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/All/page-022.jpg",
+  "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/All/page-024.jpg",
+  "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/All/page-025.jpg",
+  "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/All/page-029.jpg",
+  "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/All/page-030.jpg"
+ ],
+ "updatedAt": "2026-12-05T11:00:09.506Z"
 }
