@@ -1,0 +1,55 @@
+// Chapter 5 for Orbit, made automatically by BooksForOrbit Auto with Gemini from this folder's page photos.
+// Check the questions against the book, then paste this object into the chapters array of the course file in orbit-firebase (https://github.com/aminulislamsikandar-lang/orbit-firebase).
+{
+  no: 5, title: "মাহবোৰৰ গীত", kind: "পাঠ : পাঁচ",
+  words: [
+    ["ব'হাগ", "first Assamese month"],
+    ["কপৌ ফুল", "foxtail orchid"],
+    ["জেঠমহীয়া", "relating to Jeth month"],
+    ["ৰ'দৰ তাপ", "heat of the sun"],
+    ["ব্যাকুল", "restless or distressed"],
+    ["আহাৰ", "third Assamese month"],
+    ["বাৰী", "orchard or garden"],
+    ["কঁঠাল", "jackfruit"],
+    ["জাম", "black plum or jamun"],
+    ["শাঁওনমহীয়া", "relating to Saon month"],
+    ["বৰষুণ", "rain"],
+    ["সাধু", "folktale or story"],
+    ["ভাদ", "fifth Assamese month"],
+    ["মহাপুৰুষ", "great saint"],
+    ["তিথি", "death or birth anniversary"],
+    ["আহিন", "sixth Assamese month"],
+    ["দুবৰি বন", "Bermuda grass"],
+    ["হিম", "dew or moisture"],
+    ["তিতি", "getting soaked or wet"],
+    ["কাতি", "seventh Assamese month"],
+    ["আকাশ বন্তি", "sky lantern or lamp"],
+    ["শাৰী শাৰী", "in rows"],
+    ["আঘোণ", "eighth Assamese month"],
+    ["সোণালী ধান", "golden ripe paddy"],
+    ["পথাৰ", "field or meadow"],
+    ["পুহমহীয়া", "relating to Puh month"],
+    ["জাৰ", "winter cold"],
+    ["নিশানি", "quilt or blanket"],
+    ["মাঘ", "tenth Assamese month"],
+    ["ভোগালী", "feastful or bountiful"],
+    ["বিহুৰ পিঠা", "Bihu rice cakes"],
+    ["ফাগুন", "eleventh Assamese month"],
+    ["পলাশ ফুল", "flame of the forest"],
+    ["পছোৱা বতাহ", "westerly spring wind"],
+    ["চ'ত", "twelfth Assamese month"],
+    ["নতুন বছৰ", "New Year"],
+    ["আদৰি", "welcoming"],
+    ["নিশাচৰ", "nocturnal creature"]
+  ],
+  context: `Chapter 5: 'মাহবোৰৰ গীত' (The Song of the Months) is a Class 3 Assamese poem describing the twelve months of the Assamese calendar (অসমীয়া বাৰটা মাহ), highlighting their seasonal traits, nature, fruits, and cultural celebrations. 1. Bohag (ব'হাগ মাহ): The first month of the Assamese year. In this month, foxtail orchids (কপৌ ফুল) blossom on tree branches, heralding the arrival of Rongali Bihu and the Assamese New Year. 2. Jeth (জেঠ মাহ): The intense summer heat of the sun (ৰ'দৰ তাপ) makes people's bodies restless and exhausted (শৰীৰ ব্যাকুল). 3. Ahar (আহাৰ মাহ): Seasonal fruits like mangoes (আম), jackfruits (কঁঠাল), and black plums or jamuns (জাম) ripen in home gardens and orchards (বাৰী). 4. Saon (শাওণ / শাঁওন মাহ): A month of heavy, incessant monsoon showers (শাঁওনমহীয়া বৰষুণ). Since outdoor movement is restricted, children and family members stay indoors listening to folktales and stories (সাধু শুনা). 5. Bhad (ভাদ মাহ): Commemoration of the sacred death anniversaries (তিথি) of the two great Vaishnavite saints (মহাপুৰুষ দুজনা) of Assam: Srimanta Sankardeva (শ্ৰীমন্ত শংকৰদেৱ) and his foremost disciple Sri Sri Madhavdeva (শ্ৰীশ্ৰী মাধৱদেৱ). 6. Ahin (আহিন মাহ): With the onset of autumn, dew (হিম / নিয়ৰ) forms in the mornings, soaking the blades of Bermuda grass (দুবৰি বন). 7. Kati (কাতি মাহ): During this month, sky lamps (আকাশ বন্তি) are placed on tall bamboo poles in rows across paddy fields and courtyards on Kati Bihu. 8. Aghon (আঘোণ মাহ): The agricultural fields (পথাৰ) are lush and full of ripe golden paddy crops (সোণালী ধান), ready for harvesting. 9. Puh (পুহ মাহ): The severe chill and freezing winter weather (জাৰ) makes people shiver, wrapping themselves in warm quilts, blankets, or shawls (নিশানি / লেপ). 10. Magh (মাঘ মাহ): Celebrated as the month of feasting and enjoyment, popularly called Bhogali (ভোগালী মাহ), where people make, share, and eat delicious rice cakes (বিহুৰ পিঠা) during Magh Bihu. 11. Phagun (ফাগুন মাহ): The fiery red palash flowers (পলাশ ফুল) bloom everywhere, and the warm westerly breeze of spring (পছোৱা বতাহ) starts blowing. 12. Chot (চ'ত মাহ): The twelfth and final month of the Assamese calendar. At the close of Chot (চ'তৰ শেষত), people prepare to welcome the upcoming New Year (নতুন বছৰ আদৰি ল'ব হয়). Important Vocabulary Definitions: - ব্যাকুল: আতুৰ; অতিশয় আকুল; উৎকণ্ঠিত (very restless, agitated, or eager). - হিম: নিয়ৰ; বায়ুৰ লগত মিহলি হৈ থকা বাষ্পৰ ভাগ (dew or water vapor mixed in the air). - আকাশ বন্তি: কাতি মাহত দীঘল বাঁহ পুতি তাৰ ওচৰত লগোৱা চাকি (a special earthen lamp hung high on a tall bamboo pole during Kati Bihu). - নিশানি: গাত লোৱা জাৰ-কাপোৰ; লেপ (a warm wrap, quilt, or winter cover). - তিথি: কোনো মহাপুৰুষৰ জন্ম বা মৃত্যুৰ দিন (a lunar day marking the birth or death anniversary of a great spiritual leader). The Twelve Assamese Months in Chronological Order (একাদিক্ৰমে বাৰটা মাহৰ নাম): ব'হাগ (Bohag), জেঠ (Jeth), আহাৰ (Ahar), শাওণ (Saon), ভাদ (Bhad), আহিন (Ahin), কাতি (Kati), আঘোণ (Aghon), পুহ (Puh), মাঘ (Magh), ফাগুন (Phagun), চ'ত (Chot). The Six Seasons (ছটা ঋতু) and Associated Months: 1. গ্ৰীষ্ম (Summer): ব'হাগ - জেঠ. 2. বৰ্ষা (Monsoon): আহাৰ - শাওণ. 3. শৰৎ (Autumn): ভাদ - আহিন. 4. হেমন্ত (Late Autumn): কাতি - আঘোণ. 5. শীত (Winter): পুহ - মাঘ. 6. বসন্ত (Spring): ফাগুন - চ'ত. Riddle Solution (ভাবা আৰু উত্তৰ উলিওৱা): 'চৰায়ে নকয় মই / উড়িব নোৱৰা / নিশাচৰ বুলিলে মানুহে / মোৰ কথাই কয়।' Answer: বাদুলি (Bat). A bat is a flying mammal (not classified as a bird in biology, yet it flies) and is widely recognized as a nocturnal creature (নিশাচৰ).`,
+  sections: [
+    { title: "অনুশীলনী", questions: [
+      { id: "ch5-1", no: 1, label: "[১]", text: "প্ৰথমে কোৱা, তাৰ পাছত লিখা :", parts: ["(ক) গছৰ ডালত কপৌফুল কেতিয়া ফুলে?", "(খ) জেঠমাহত ৰ'দৰ তাপত শৰীৰৰ অৱস্থা কেনেকুৱা হয়?", "(গ) আম, কঁঠাল, জাম কেতিয়া পকে?", "(ঘ) মহাপুৰুষ দুজনাৰ তিথি কোন মাহত হয়?", "(ঙ) মহাপুৰুষ দুজনা কোন কোন?", "(চ) আঘোণ মাহত পথাৰ কিহেৰে ভৰি পৰে?", "(ছ) মাঘ মাহক আৰু কি নামেৰে জনা যায়?", "(জ) পলাশ ফুল কেতিয়া ফুলে?"] },
+      { id: "ch5-2", no: 2, label: "[২]", text: "কবিতাটিত উল্লেখ থকা মাহবোৰৰ নাম একাদিক্ৰমে লিখা।" },
+      { id: "ch5-3", no: 3, label: "[৩]", text: "বাক্য ৰচনা কৰা : মহাপুৰুষ, ভোগালী, নিশানি, পছোৱা, সোণালী।" },
+      { id: "ch5-4", no: 4, label: "[৪]", text: "দুখন বাকচ লিখা :", parts: ["ঋতুৰ নাম | মাহ : গ্ৰীষ্ম | ______ ; হেমন্ত | ______ ; শীত | ______", "আহিন-কাতি | বসন্ত ; আঘোণ-পুহ | বৰ্ষা ; মাঘ-ফাগুন | শৰৎ ; ...................... | ...................... ; ...................... | ...................... ; ...................... | ......................"] },
+      { id: "ch5-5", no: 5, label: "[৫]", text: "ভাবা আৰু উত্তৰ উলিওৱা :", parts: ["চৰায়ে নকয় মই", "উড়িব নোৱৰা", "নিশাচৰ বুলিলে মানুহে", "মোৰ কথাই কয়।"] }
+    ] }
+  ]
+},
