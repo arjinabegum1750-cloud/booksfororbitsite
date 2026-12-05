@@ -1,33 +1,36 @@
 {
  "state": "working",
  "message": "Making Assamese / Chapter-2-বাঘৰ-বিয়া (Class 3, Adarsha Jatiya Bidyalay). 39 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-2-বাঘৰ-বিয়া",
-  "pages": 4,
-  "startedAt": "2026-12-05T22:46:41.331Z"
- },
+ "current": null,
  "totals": {
   "chapters": 88,
   "done": 49,
   "pending": 39,
-  "failed": 0,
+  "failed": 1,
   "waitingForPhotos": 0,
   "otherFolders": 26,
   "unsortedPhotos": 0,
   "unsurePhotos": 12
  },
  "next": [
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-2-বাঘৰ-বিয়া",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-1-The-Sentence",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-2-Framing-Questions",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-3-Subject-and-Predicate",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-4-The-Nouns",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-5-Singular-and-Plural",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-6-The-Pronouns",
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-7-The-Gender"
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-7-The-Gender",
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-8-The-Verbs"
  ],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-2-বাঘৰ-বিয়া",
+   "at": "2026-12-05T22:49:12.720Z",
+   "result": "failed",
+   "error": "Gemini answer not usable: answer was not valid JSON",
+   "try": 3
+  },
   {
    "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-6-Introduction-to-MS-WORD",
    "at": "2026-12-05T22:19:22.388Z",
@@ -732,20 +735,13 @@
    "moved": 0,
    "chapters": 0,
    "unsure": 5
-  },
-  {
-   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/All",
-   "at": "2026-12-05T10:54:51.784Z",
-   "result": "failed",
-   "error": "Sorting: Gemini sort answer could not be read",
-   "try": 1
   }
  ],
  "failed": {
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-2-বাঘৰ-বিয়া": {
-   "count": 2,
+   "count": 3,
    "lastError": "Gemini answer not usable: answer was not valid JSON",
-   "at": "2026-12-05T21:53:12.079Z"
+   "at": "2026-12-05T22:49:12.720Z"
   }
  },
  "runs": {
@@ -771,6 +767,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T22:46:41.331Z",
+ "updatedAt": "2026-12-05T22:49:13.208Z",
  "sortFailed": {}
 }
