@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Making Assamese / Chapter-2-বাঘৰ-বিয়া (Class 3, Adarsha Jatiya Bidyalay). 50 chapter(s) in the queue.",
- "current": null,
+ "message": "Making Assamese / Chapter-3-শংকৰদেৱ (Class 3, Adarsha Jatiya Bidyalay). 49 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-3-শংকৰদেৱ",
+  "pages": 3,
+  "startedAt": "2026-12-05T21:06:45.524Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 38,
@@ -617,6 +621,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T21:06:13.201Z",
+ "updatedAt": "2026-12-05T21:06:45.524Z",
  "sortFailed": {}
 }
