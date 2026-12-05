@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished Assamese / Chapter-1-বিহু-আদৰণি.",
- "current": null,
+ "message": "Making English / Chapter-1-Robinson-Crusoe (Class 6, Halimon Nessa Academy). 4 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/English/Chapter-1-Robinson-Crusoe",
+  "pages": 4,
+  "startedAt": "2026-12-05T11:02:08.805Z"
+ },
  "totals": {
   "chapters": 7,
   "done": 3,
@@ -63,5 +67,5 @@
   "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/All/page-029.jpg",
   "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/All/page-030.jpg"
  ],
- "updatedAt": "2026-12-05T11:01:36.860Z"
+ "updatedAt": "2026-12-05T11:02:08.805Z"
 }
