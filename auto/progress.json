@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished Assamese / Chapter-5-মাহবোৰৰ-গীত.",
- "current": null,
+ "message": "Making Assamese / Chapter-6-শহা-আৰু-হাতী (Class 3, Adarsha Jatiya Bidyalay). 46 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-6-শহা-আৰু-হাতী",
+  "pages": 3,
+  "startedAt": "2026-12-05T21:23:30.388Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 41,
@@ -656,6 +660,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T21:22:57.965Z",
+ "updatedAt": "2026-12-05T21:23:30.388Z",
  "sortFailed": {}
 }
