@@ -1,11 +1,7 @@
 {
- "state": "working",
- "message": "Making English / Chapter-5-Singular-and-Plural (Class 3, Adarsha Jatiya Bidyalay). 34 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-5-Singular-and-Plural",
-  "pages": 2,
-  "startedAt": "2026-12-05T22:56:06.249Z"
- },
+ "state": "waiting-limit",
+ "message": "Gemini limit reached for now (key 9, gemini-flash-latest: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai). It tries again in the next run.",
+ "current": null,
  "totals": {
   "chapters": 88,
   "done": 53,
@@ -755,8 +751,8 @@
  },
  "runs": {
   "lastStart": "2026-12-05T22:46:40.859Z",
-  "lastEnd": "2026-12-05T22:19:57.088Z",
-  "madeLastRun": 6
+  "lastEnd": "2026-12-05T22:56:48.904Z",
+  "madeLastRun": 4
  },
  "remake": [],
  "sortUnsure": [
@@ -776,6 +772,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T22:56:06.249Z",
+ "updatedAt": "2026-12-05T22:56:48.904Z",
  "sortFailed": {}
 }
