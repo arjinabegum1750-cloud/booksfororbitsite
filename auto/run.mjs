@@ -35,7 +35,9 @@ function loadProgress() {
   let p = {}; try { p = JSON.parse(fs.readFileSync(PFILE, 'utf8')); } catch (e) { /* first run */ }
   return { state: 'idle', message: '', current: null, totals: {}, next: [], waiting: [], recent: [], failed: {}, runs: {}, remake: [], sortUnsure: [], ...p };
 }
-function saveProgress(p) { p.updatedAt = now(); p.recent = (p.recent || []).slice(0, 60); fs.writeFileSync(PFILE, JSON.stringify(p, null, 1) + '\n'); }
+let lastSaved = '';   // what progress.json last said (without times), so a run that ends the same way as it started still saves its last state
+const sig = p => JSON.stringify({ ...p, updatedAt: 0, runs: 0 });
+function saveProgress(p) { p.updatedAt = now(); p.recent = (p.recent || []).slice(0, 60); fs.writeFileSync(PFILE, JSON.stringify(p, null, 1) + '\n'); lastSaved = sig(p); }
 
 /* ---------- git: commit + push with retry (the site may push at the same time) ---------- */
 function commitPush(files, msg) {
@@ -281,7 +283,7 @@ async function main() {
   const maxCh = +process.env.MAX_CHAPTERS || Infinity;
   let made = 0;
   const tried = new Set();   // one try per chapter per run: a failing chapter waits 30 minutes, so a short Gemini problem does not use up all its tries
-  const before = JSON.stringify({ ...P, updatedAt: 0, runs: 0 });
+  lastSaved = sig(P);
   if (+st.retry > (+P.retrySeen || 0)) { P.failed = {}; P.retrySeen = +st.retry; }   // "Try failed chapters again" on the site
   const refresh = () => {
     const all = scan(st), quietBefore = Date.now() / 1000 - st.quietHours * 3600;
@@ -384,7 +386,7 @@ async function main() {
     await sleep(st.pauseBetweenChaptersSeconds * 1000);
   }
   P.runs.lastEnd = now(); P.runs.madeLastRun = made;
-  if (JSON.stringify({ ...P, updatedAt: 0, runs: 0 }) === before) { log('nothing changed, no commit'); return; }   // no empty "idle" commit every 30 minutes
+  if (sig(P) === lastSaved) { log('nothing changed, no commit'); return; }   // no empty "idle" commit every 30 minutes
   saveProgress(P); commitPush(['auto/progress.json'], 'Auto: ' + P.state);
 }
 main().catch(e => { console.error(e); try { const P = loadProgress(); P.state = 'error'; P.current = null; P.message = 'Run stopped: ' + String(e.message).slice(0, 200); saveProgress(P); commitPush(['auto/progress.json'], 'Auto: error'); } catch (e2) { /* ignore */ } process.exit(1); });
