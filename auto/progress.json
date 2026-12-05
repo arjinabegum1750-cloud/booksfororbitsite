@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished General Science / Chapter-11-কাৰ্য-আৰু-শক্তি.",
- "current": null,
+ "message": "Making General Science / Chapter-12-শব্দ (Class 9, SEBA). 57 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-12-শব্দ",
+  "pages": 11,
+  "startedAt": "2026-12-05T20:13:39.149Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 30,
@@ -502,6 +506,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T20:13:06.517Z",
+ "updatedAt": "2026-12-05T20:13:39.149Z",
  "sortFailed": {}
 }
