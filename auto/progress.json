@@ -1,6 +1,6 @@
 {
  "state": "working",
- "message": "Sorting photos of Adarsha Jatiya Bidyalay / Class 3 / English Medium / All: 130 of 155 checked, 128 moved into chapter folders so far.",
+ "message": "Sorting photos of Adarsha Jatiya Bidyalay / Class 3 / English Medium / All: 140 of 155 checked, 138 moved into chapter folders so far.",
  "current": {
   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/All",
   "pages": 155,
@@ -8,13 +8,13 @@
   "sorting": true
  },
  "totals": {
-  "chapters": 46,
+  "chapters": 47,
   "done": 7,
-  "pending": 39,
+  "pending": 40,
   "failed": 0,
   "waitingForPhotos": 0,
   "otherFolders": 18,
-  "unsortedPhotos": 385,
+  "unsortedPhotos": 375,
   "unsurePhotos": 7
  },
  "next": [
@@ -161,6 +161,6 @@
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/All/page-093.jpg",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/All/page-113.jpg"
  ],
- "updatedAt": "2026-12-05T15:27:23.187Z",
+ "updatedAt": "2026-12-05T15:28:08.200Z",
  "sortFailed": {}
 }
