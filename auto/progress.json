@@ -1,15 +1,11 @@
 {
  "state": "working",
- "message": "Making Computer Science / Chapter-1-Computer-System (Class 3, Adarsha Jatiya Bidyalay). 44 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-1-Computer-System",
-  "pages": 5,
-  "startedAt": "2026-12-05T21:53:45.048Z"
- },
+ "message": "Finished Computer Science / Chapter-1-Computer-System.",
+ "current": null,
  "totals": {
   "chapters": 88,
-  "done": 43,
-  "pending": 45,
+  "done": 44,
+  "pending": 44,
   "failed": 0,
   "waitingForPhotos": 0,
   "otherFolders": 26,
@@ -17,17 +13,30 @@
   "unsurePhotos": 12
  },
  "next": [
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-1-Computer-System",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-2-Hardware-and-Software",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-3-More-on-Windows",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-4-Working-with-MS-PAINT",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-5-Working-with-CALCULATOR",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-6-Introduction-to-MS-WORD",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-1-The-Sentence",
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-2-Framing-Questions"
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-2-Framing-Questions",
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-3-Subject-and-Predicate"
  ],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-1-Computer-System",
+   "at": "2026-12-05T21:58:48.891Z",
+   "result": "done",
+   "title": "Computer SYSTEM",
+   "words": 28,
+   "questions": 7,
+   "unclear": 0,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 304,
+   "check": ""
+  },
   {
    "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-2-বাঘৰ-বিয়া",
    "at": "2026-12-05T21:53:12.079Z",
@@ -693,6 +702,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T21:53:45.048Z",
+ "updatedAt": "2026-12-05T21:58:49.585Z",
  "sortFailed": {}
 }
