@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished General Science / Chapter-5-জীৱৰ-মৌলিক-একক.",
- "current": null,
+ "message": "Making General Science / Chapter-6-কলা (Class 9, SEBA). 63 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-6-কলা",
+  "pages": 5,
+  "startedAt": "2026-12-05T19:31:10.323Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 24,
@@ -424,6 +428,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T19:30:37.609Z",
+ "updatedAt": "2026-12-05T19:31:10.323Z",
  "sortFailed": {}
 }
