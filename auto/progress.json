@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished Assamese / Chapter-1-অ'-ফুল-অ'-ফুল.",
- "current": null,
+ "message": "Making Assamese / Chapter-2-বাঘৰ-বিয়া (Class 3, Adarsha Jatiya Bidyalay). 50 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-2-বাঘৰ-বিয়া",
+  "pages": 4,
+  "startedAt": "2026-12-05T21:03:16.908Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 38,
@@ -604,6 +608,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T21:02:44.551Z",
+ "updatedAt": "2026-12-05T21:03:16.908Z",
  "sortFailed": {}
 }
