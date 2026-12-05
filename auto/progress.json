@@ -1,15 +1,11 @@
 {
  "state": "working",
- "message": "Making Assamese / Chapter-3-শংকৰদেৱ (Class 3, Adarsha Jatiya Bidyalay). 49 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-3-শংকৰদেৱ",
-  "pages": 3,
-  "startedAt": "2026-12-05T21:06:45.524Z"
- },
+ "message": "Finished Assamese / Chapter-3-শংকৰদেৱ.",
+ "current": null,
  "totals": {
   "chapters": 88,
-  "done": 38,
-  "pending": 50,
+  "done": 39,
+  "pending": 49,
   "failed": 0,
   "waitingForPhotos": 0,
   "otherFolders": 26,
@@ -17,17 +13,30 @@
   "unsurePhotos": 12
  },
  "next": [
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-3-শংকৰদেৱ",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-4-লৃগাঙৰ-আনন্দ",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-5-মাহবোৰৰ-গীত",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-6-শহা-আৰু-হাতী",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-7-থকত-ছানী-কোন",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-1-Computer-System",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-2-Hardware-and-Software",
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-3-More-on-Windows"
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-3-More-on-Windows",
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-4-Working-with-MS-PAINT"
  ],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-3-শংকৰদেৱ",
+   "at": "2026-12-05T21:10:39.426Z",
+   "result": "done",
+   "title": "শংকৰদেৱ",
+   "words": 34,
+   "questions": 4,
+   "unclear": 0,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 234,
+   "check": ""
+  },
   {
    "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-2-বাঘৰ-বিয়া",
    "at": "2026-12-05T21:06:12.391Z",
@@ -621,6 +630,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T21:06:45.524Z",
+ "updatedAt": "2026-12-05T21:10:40.229Z",
  "sortFailed": {}
 }
