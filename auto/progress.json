@@ -1,7 +1,11 @@
 {
- "state": "waiting-next-run",
- "message": "82 chapter(s) left. Continues in the next run (every 30 minutes).",
- "current": null,
+ "state": "working",
+ "message": "Making English / Chapter-2-Nelson-Mandela-Long-Walk-to-Freedom (Class 10, SEBA). 82 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/English/Chapter-2-Nelson-Mandela-Long-Walk-to-Freedom",
+  "pages": 4,
+  "startedAt": "2026-12-05T17:48:44.977Z"
+ },
  "totals": {
   "chapters": 90,
   "done": 8,
@@ -179,7 +183,7 @@
  ],
  "failed": {},
  "runs": {
-  "lastStart": "2026-12-05T16:51:10.876Z",
+  "lastStart": "2026-12-05T17:48:44.047Z",
   "lastEnd": "2026-12-05T17:36:32.831Z",
   "madeLastRun": 1
  },
@@ -201,6 +205,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T17:36:32.831Z",
+ "updatedAt": "2026-12-05T17:48:44.977Z",
  "sortFailed": {}
 }
