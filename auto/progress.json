@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished English / Chapter-1-The-Sentence.",
- "current": null,
+ "message": "Making English / Chapter-2-Framing-Questions (Class 3, Adarsha Jatiya Bidyalay). 37 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-2-Framing-Questions",
+  "pages": 1,
+  "startedAt": "2026-12-05T22:50:43.931Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 50,
@@ -772,6 +776,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T22:50:11.872Z",
+ "updatedAt": "2026-12-05T22:50:43.931Z",
  "sortFailed": {}
 }
