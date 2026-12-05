@@ -1,12 +1,7 @@
 {
  "state": "working",
- "message": "Sorting photos of SEBA / Class 10 / Assamese Medium / All: 8 of 8 checked, 8 moved into chapter folders so far.",
- "current": {
-  "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/All",
-  "pages": 8,
-  "startedAt": "2026-12-05T16:51:10.895Z",
-  "sorting": true
- },
+ "message": "Sorted 8 photos into 2 chapter folder(s).",
+ "current": null,
  "totals": {
   "chapters": 73,
   "done": 7,
@@ -29,6 +24,14 @@
  ],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/All",
+   "at": "2026-12-05T16:53:05.280Z",
+   "result": "sorted",
+   "moved": 8,
+   "chapters": 2,
+   "unsure": 0
+  },
   {
    "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/All",
    "at": "2026-12-05T15:33:24.290Z",
@@ -172,6 +175,6 @@
   "books/Boards/SEBA/Class-10/Assamese-Medium/All/page-029.jpg",
   "books/Boards/SEBA/Class-10/Assamese-Medium/All/page-030.jpg"
  ],
- "updatedAt": "2026-12-05T16:53:03.013Z",
+ "updatedAt": "2026-12-05T16:53:05.280Z",
  "sortFailed": {}
 }
