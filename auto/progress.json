@@ -1,18 +1,33 @@
 {
- "state": "waiting-limit",
- "message": "Gemini limit reached for now (No Gemini key. Add the GEMINI_API_KEYS secret in GitHub (see auto/README.md).). It tries again in the next run.",
+ "state": "paused",
+ "message": "Paused from the site. Turn it back on in Auto AI to continue.",
  "current": null,
- "totals": {},
- "next": [],
+ "totals": {
+  "chapters": 7,
+  "done": 2,
+  "pending": 5,
+  "failed": 0,
+  "waitingForPhotos": 0,
+  "otherFolders": 12,
+  "unsortedPhotos": 160,
+  "unsurePhotos": 0
+ },
+ "next": [
+  "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/Assamese/Chapter-1-বিহু-আদৰণি",
+  "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/English/Chapter-1-Robinson-Crusoe",
+  "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/General-Science/Chapter-1-জীৱজগত",
+  "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/Hindi/Chapter-1-तब-याद-तुम्हारी-आती-है",
+  "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/Mathematics/Chapter-1-সংখ্যা"
+ ],
  "waiting": [],
  "recent": [],
  "failed": {},
  "runs": {
-  "lastStart": "2026-12-05T10:09:10.026Z",
+  "lastStart": "2026-12-05T10:27:02.278Z",
   "lastEnd": "2026-12-05T10:09:11.197Z",
   "madeLastRun": 0
  },
  "remake": [],
  "sortUnsure": [],
- "updatedAt": "2026-12-05T10:09:11.197Z"
+ "updatedAt": "2026-12-05T10:27:02.308Z"
 }
