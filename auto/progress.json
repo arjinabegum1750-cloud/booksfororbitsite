@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished English / Chapter-2-Nelson-Mandela-Long-Walk-to-Freedom.",
- "current": null,
+ "message": "Making English / Chapter-9-Madam-Rides-the-Bus (Class 10, SEBA). 81 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/English/Chapter-9-Madam-Rides-the-Bus",
+  "pages": 11,
+  "startedAt": "2026-12-05T17:53:11.437Z"
+ },
  "totals": {
   "chapters": 90,
   "done": 9,
@@ -214,6 +218,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T17:52:38.771Z",
+ "updatedAt": "2026-12-05T17:53:11.437Z",
  "sortFailed": {}
 }
