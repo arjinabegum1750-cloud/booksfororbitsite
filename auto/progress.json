@@ -1,6 +1,6 @@
 {
- "state": "working",
- "message": "Finished General Science / Chapter-6-কলা.",
+ "state": "waiting-next-run",
+ "message": "62 chapter(s) left. Continues in the next run (every 30 minutes).",
  "current": null,
  "totals": {
   "chapters": 88,
@@ -416,7 +416,7 @@
  "failed": {},
  "runs": {
   "lastStart": "2026-12-05T18:53:27.199Z",
-  "lastEnd": "2026-12-05T18:29:42.102Z",
+  "lastEnd": "2026-12-05T19:38:17.870Z",
   "madeLastRun": 9
  },
  "remake": [],
@@ -437,6 +437,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T19:37:45.197Z",
+ "updatedAt": "2026-12-05T19:38:17.870Z",
  "sortFailed": {}
 }
