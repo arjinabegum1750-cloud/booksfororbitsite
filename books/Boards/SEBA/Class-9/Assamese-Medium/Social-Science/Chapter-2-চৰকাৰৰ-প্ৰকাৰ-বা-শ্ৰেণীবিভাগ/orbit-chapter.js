@@ -1,0 +1,95 @@
+// Chapter 2 for Orbit, made automatically by BooksForOrbit Auto with Gemini from this folder's page photos.
+// Check the questions against the book, then paste this object into the chapters array of the course file in orbit-firebase (https://github.com/aminulislamsikandar-lang/orbit-firebase).
+{
+  no: 2, title: "চৰকাৰৰ প্ৰকাৰ বা শ্ৰেণীবিভাগ", kind: "দ্বিতীয় অধ্যায়",
+  words: [
+    ["ৰাজতন্ত্ৰ", "monarchy"],
+    ["স্বৈৰতন্ত্ৰ", "tyranny"],
+    ["অভিজাততন্ত্ৰ", "aristocracy"],
+    ["আঢ্যৱন্ততন্ত্ৰ", "oligarchy"],
+    ["গণতন্ত্ৰ", "democracy"],
+    ["একনায়কতন্ত্ৰ", "dictatorship"],
+    ["সংসদীয় চৰকাৰ", "parliamentary government"],
+    ["ৰাষ্ট্ৰপতীয় চৰকাৰ", "presidential government"],
+    ["এককেন্দ্ৰীয় চৰকাৰ", "unitary government"],
+    ["যুক্তৰাষ্ট্ৰীয় চৰকাৰ", "federal government"],
+    ["ক্ষমতাৰ পৃথকীকৰণ", "separation of powers"],
+    ["অৱৰোধন আৰু সন্তুলন", "checks and balances"],
+    ["মহাভিযোগ প্ৰস্তাৱ", "impeachment motion"],
+    ["দ্বৈত নাগৰিকত্ব", "dual citizenship"],
+    ["একক নাগৰিকত্ব", "single citizenship"],
+    ["সামূহিক দায়িত্ব", "collective responsibility"],
+    ["দৰিদ্ৰতা", "poverty"],
+    ["দৰিদ্ৰতাৰ সীমাৰেখা", "poverty line"],
+    ["চৰম দৰিদ্ৰতা", "absolute poverty"],
+    ["আপেক্ষিক দৰিদ্ৰতা", "relative poverty"],
+    ["জনসংখ্যাৰ ঘনত্ব", "population density"],
+    ["লিংগ অনুপাত", "sex ratio"],
+    ["নিবনুৱা", "unemployed"],
+    ["ছদ্মবেশী নিবনুৱা", "disguised unemployment"],
+    ["ঋতুজ নিবনুৱা", "seasonal unemployment"],
+    ["ঔদ্যোগিক নিবনুৱা", "industrial unemployment"],
+    ["শিক্ষিত নিবনুৱা", "educated unemployment"],
+    ["সংগঠিত খণ্ড", "organized sector"],
+    ["অসংগঠিত খণ্ড", "unorganized sector"],
+    ["অবিধিগত খণ্ড", "informal sector"],
+    ["মুদ্ৰাস্ফীতি", "inflation"],
+    ["চাহিদাজনিত মুদ্ৰাস্ফীতি", "demand-pull inflation"],
+    ["ব্যয়জনিত মুদ্ৰাস্ফীতি", "cost-push inflation"],
+    ["মুক্ত মুদ্ৰাস্ফীতি", "open inflation"],
+    ["দমিত মুদ্ৰাস্ফীতি", "suppressed inflation"],
+    ["বহনক্ষম উন্নয়ন", "sustainable development"],
+    ["সেউজ অৰ্থনীতি", "green economy"]
+  ],
+  context: `Classification of Government (চৰকাৰৰ শ্ৰেণীবিভাগ): Ancient Greek philosophers Plato (প্লেটো) and Aristotle (এৰিষ্ট'টল) were the first to classify governments. Aristotle classified governments on two bases: the number of rulers and their purpose (normal/perverted). Rule by one: Monarchy (ৰাজতন্ত্ৰ, normal) and Tyranny (স্বৈৰতন্ত্ৰ, perverted). Rule by few: Aristocracy (অভিজাততন্ত্ৰ, normal) and Oligarchy (আঢ্যৱন্ততন্ত্ৰ বা স্বাৰ্থতন্ত্ৰ, perverted). Rule by many: Polity (ৰাইজৰ শাসন বা ৰাজ্য ব্যৱস্থা, normal) and Democracy (গণতন্ত্ৰ, perverted). In the modern era, democracy is regarded as the best system. Modern political scientist Stephen Leacock classified modern government into Dictatorship (একনায়কতন্ত্ৰ) and Democracy (গণতন্ত্ৰ). Democracy is divided into Direct (প্ৰত্যক্ষ, e.g., ancient Athens) and Indirect/Representative (পৰোক্ষ). Indirect democracy is divided into Limited Monarchy (সীমিত ৰাজতন্ত্ৰ, e.g., Britain) and Republic (প্ৰজাতন্ত্ৰ, e.g., India, USA). Each can be Unitary (এককেন্দ্ৰীয়) or Federal (যুক্তৰাষ্ট্ৰীয়), and Parliamentary (সংসদীয়) or Presidential (ৰাষ্ট্ৰপতীয়). Parliamentary Government (সংসদীয় পদ্ধতিৰ চৰকাৰ): Origin in Britain, also known as the Westminster model. Features: dual executive (nominal head like King/Queen or President, and real head, the Prime Minister with the Council of Ministers); close relation between executive and legislature (ministers must be members of legislature); collective responsibility (সামূহিক দায়বদ্ধতা) to the legislature. Merits: harmony between executive and legislature, responsive to public opinion, flexible. Demerits: coalition instability, bureaucratic dominance, lack of strict separation of powers. Presidential Government (ৰাষ্ট্ৰপতীয় চৰকাৰ): Found in the USA. Features: no difference between head of state and head of government (President is both); separation of powers (ক্ষমতাৰ পৃথকীকৰণ) with checks and balances (অৱৰোধন আৰু সন্তুলন); fixed tenure for President (can only be removed by impeachment, মহাভিযোগ প্ৰস্তাৱ); legislature cannot be dissolved prematurely; cabinet is merely advisory. Merits: stable government, swift decision making in emergencies, administration by experts. Demerits: risk of presidential authoritarianism, deadlock between executive and legislature. Unitary Government (এককেন্দ্ৰীয় চৰকাৰ): All powers concentrated in a single central government. Found in Britain, France, Japan, Italy, Netherlands. Features: strong center, written or unwritten constitution (Britain has unwritten, Netherlands written), single citizenship (একক নাগৰিকত্ব), weak judiciary (no judicial review over parliamentary supremacy), flexible constitution. Merits: administrative uniformity, economical, quick in emergencies. Demerits: unsuitable for large countries, weak regional autonomy, heavy administrative burden on center, bureaucratic. Federal Government (যুক্তৰাষ্ট্ৰীয় চৰকাৰ): Dual government (center and constituent states) with division of powers by a written, rigid constitution. USA is the classic homeland of federalism; other examples include India, Switzerland, Australia, Canada. Features: decentralization of power, written and rigid constitution, independent judiciary, dual government, dual citizenship (USA has dual, but India has single citizenship). Merits: unites regional autonomy with national unity, suitable for diverse populations. Demerits: center-state conflicts, delay in decisions, costly, rigid. Major Economic Problems (মূল অৰ্থনৈতিক সমস্যাসমূহ): 1. Poverty (দৰিদ্ৰতা): Inability of an individual to fulfill basic necessities (food, clothing, shelter, education, health). Vicious circle of poverty (দৰিদ্ৰতাৰ পাকচক্ৰ). Poverty line (দৰিদ্ৰতাৰ সীমাৰেখা): defined by Planning Commission based on minimum calorie intake—2400 calories/day in rural areas and 2100 calories/day in urban areas. In 2000-2001, monthly per capita expenditure below Rs 328 (rural) and Rs 454 (urban) was below poverty line; in 2005-2006, Rs 368 (rural) and Rs 558 (urban). Suresh Tendulkar Committee (2009): 2009-10 poverty rate for India was 29.8% (rural 33.8%, urban 20.9%); Assam was 37.9% (rural 39.9%, urban 26.1%). Rangarajan Committee (2014): 2011-12 poverty rate for India was 29.5% (rural 30.9%, urban 26.4%); Assam was 40.9% (rural 42.0%, urban 34.2%). Absolute poverty (চৰম দৰিদ্ৰতা) is absolute deprivation of necessities, while relative poverty (আপেক্ষিক দৰিদ্ৰতা) is income inequality compared to others. Causes of poverty: British colonial exploitation (Dadabhai Naoroji's 'Poverty and Un-British Rule in India'), lack of land ownership, low agricultural productivity, lack of industrialization, illiteracy, casteism. 2. Population Problem (জনসংখ্যা বৃদ্ধি সমস্যা): In 2011 Census, India's population was 121 crore (17.5% of world population on 2.4% of world land area). Uttar Pradesh is most populous (19.9 crore), Lakshadweep least (64,429). Assam's population was 3.12 crore (3,12,05,576); Nagaon most populous district (28.26 lakh), Dima Hasao least (2,13,529). Population density (জনসংখ্যাৰ ঘনত্ব): India 382 per sq km (West Bengal highest among major states at 1029, Arunachal lowest at 17); Assam density 397 per sq km (Kamrup Metro highest 2010, Dima Hasao lowest 44). Decadal growth (2001-2011): India 17.64%, Assam 16.93% (Dhubri highest 24.4%, Kokrajhar lowest 5.19%). Sex ratio (লিংগ অনুপাত): India 940 (Kerala highest 1084, Haryana lowest 877); Assam 954 (Morigaon highest 974, Kamrup Metro lowest 922). Causes of rapid growth: high birth rate, poverty, illiteracy, lack of population education, and influx/immigration into Assam. 3. Unemployment (নিবনুৱা সমস্যা): Ability and willingness to work at current wages, but unable to find work. Worker-Population Ratio (কৰ্মী-জনসংখ্যা অনুপাত) = (Total workers / Total population) × 100. Rural types: seasonal unemployment (ঋতুজ নিবনুৱা) and disguised unemployment (ছদ্মবেশী নিবনুৱা, surplus workers whose marginal productivity is zero). Urban types: industrial (ঔদ্যোগিক) and educated (শিক্ষিত) unemployment. Employment sectors: organized sector (সংগঠিত খণ্ড, 10 or more workers, regular wages, social security) and unorganized/informal sector (অসংগঠিত বা অবিধিগত খণ্ড, less than 10 workers, low wages, no social security). Causes: rapid population growth, jobless growth (নিয়োগবিহীন উন্নয়ন), stagnant agriculture, defective education system lacking vocational training. 4. Inflation (মুদ্ৰাস্ফীতি): Persistent rise in general price level resulting in fall in money's purchasing power. Coulborn: 'Inflation is a situation of too much money chasing too few goods.' Causes: demand-pull (চাহিদাজনিত) and cost-push (ব্যয়জনিত—rise in wages, raw material cost, profit margin, indirect taxes). Open inflation (মুক্ত মুদ্ৰাস্ফীতি, prices rise without restriction) vs suppressed inflation (দমিত মুদ্ৰাস্ফীতি, prices restrained through government rationing and price controls). Effects: hurts fixed-income groups, lowers savings, harms exports. Remedies: monetary policy (মৌদ্ৰিক নীতি, bank rate, credit squeeze), fiscal policy (ৰাজকোষীয় নীতি, cutting expenditure, raising taxes), and boosting production (উৎপাদন বৃদ্ধি নীতি). 5. Sustainable Development (বহনক্ষম উন্নয়ন): Defined in 1987 by Brundtland Commission (World Commission on Environment and Development) as 'development that meets the needs of the present without compromising the ability of future generations to meet their own needs.' Guiding motto: 'Think globally, act locally' (বিশ্বজনীনভাৱে চিন্তা আৰু স্থানীয়ভাৱে কাৰ্য কৰা). 6. Green Economy (সেউজ অৰ্থনীতি): An economy that aims at sustainable development and reducing environmental risks and ecological scarcities without causing degradation.`,
+  sections: [
+    { title: "অনুশীলনী — অতি চমু উত্তৰৰ প্ৰশ্ন", questions: [
+      { id: "ch2-1", no: 1, label: "১।", text: "চৰকাৰৰ শ্ৰেণীবিভাজন কৰা প্ৰথমগৰাকী ৰাজনৈতিক দার্শনিক কোন?" },
+      { id: "ch2-2", no: 2, label: "২।", text: "বৰ্তমান বিশ্বৰ আটাইতকৈ জনপ্রিয় চৰকাৰ কোনবিধ?" },
+      { id: "ch2-3", no: 3, label: "৩।", text: "সংসদীয় পদ্ধতিৰ চৰকাৰ থকা ৰাষ্ট্ৰ এখনৰ নাম লিখা।" },
+      { id: "ch2-4", no: 4, label: "৪।", text: "সংসদীয় পদ্ধতিৰ চৰকাৰৰ চৰকাৰপ্ৰধান আৰু ৰাষ্ট্ৰপ্ৰধান কোন?" },
+      { id: "ch2-5", no: 5, label: "৫।", text: "ক্ষমতাৰ পৃথকীকৰণ নীতি কেনে প্ৰকাৰৰ চৰকাৰত থাকে?" },
+      { id: "ch2-6", no: 6, label: "৬।", text: "ৰাষ্ট্ৰপতীয় চৰকাৰ থকা এখন ৰাষ্ট্ৰৰ নাম লিখা।" },
+      { id: "ch2-7", no: 7, label: "৭।", text: "এককেন্দ্ৰীয় চৰকাৰ থকা ৰাষ্ট্ৰ এখনৰ নাম লিখা।" },
+      { id: "ch2-8", no: 8, label: "৮।", text: "যুক্তৰাষ্ট্ৰীয় পদ্ধতিৰ চৰকাৰত থকা দুবিধ চৰকাৰ কি কি?" },
+      { id: "ch2-9", no: 9, label: "৯।", text: "ছুইজাৰলেণ্ডত কোন পদ্ধতিৰ চৰকাৰ আছে?" },
+      { id: "ch2-10", no: 10, label: "১০।", text: "ভাৰতবৰ্ষত দ্বৈত নাগৰিকত্বৰ ব্যৱস্থা আছেনে?" }
+    ] },
+    { title: "অনুশীলনী — চমু উত্তৰৰ প্ৰশ্ন", questions: [
+      { id: "ch2-s2-1", no: 1, label: "১।", text: "বৰ্তমান সময়ত প্রচলিত বিশ্বৰ বিভিন্ন প্ৰকাৰৰ চৰকাৰ কি কি?" },
+      { id: "ch2-s2-2", no: 2, label: "২।", text: "সংসদীয় পদ্ধতিৰ চৰকাৰৰ দুটা বৈশিষ্ট্য লিখা।" },
+      { id: "ch2-s2-3", no: 3, label: "৩।", text: "সংসদীয় পদ্ধতিৰ চৰকাৰৰ দুটা দোষ আৰু দুটা গুণ চমুকৈ লিখা।" },
+      { id: "ch2-s2-4", no: 4, label: "৪।", text: "ক্ষমতাৰ পৃথকীকৰণ নীতি মানে কি?" },
+      { id: "ch2-s2-5", no: 5, label: "৫।", text: "ৰাষ্ট্ৰপতীয় চৰকাৰৰ দুটা বৈশিষ্ট্য লিখা।" },
+      { id: "ch2-s2-6", no: 6, label: "৬।", text: "এককেন্দ্ৰীয় চৰকাৰৰ দুটা গুণ আৰু দুটা দোষ চমুকৈ লিখা।" }
+    ] },
+    { title: "অনুশীলনী — দীঘল উত্তৰৰ প্ৰশ্ন", questions: [
+      { id: "ch2-s3-1", no: 1, label: "১।", text: "ৰাষ্ট্ৰপতীয় চৰকাৰৰ গুণ আৰু দোষসমূহ লিখা।" },
+      { id: "ch2-s3-2", no: 2, label: "২।", text: "সংসদীয় পদ্ধতিৰ চৰকাৰৰ বৈশিষ্ট্যসমূহ লিখা।" },
+      { id: "ch2-s3-3", no: 3, label: "৩।", text: "যুক্তৰাষ্ট্ৰীয় পদ্ধতিৰ চৰকাৰ বৰ্তমান কিয় জনপ্রিয় হৈছে, উদাহৰণসহ আলোচনা কৰা।" },
+      { id: "ch2-s3-4", no: 4, label: "৪।", text: "এককেন্দ্ৰীয় চৰকাৰৰ বৈশিষ্ট্যসমূহ লিখা।" },
+      { id: "ch2-s3-5", no: 5, label: "৫।", text: "এককেন্দ্ৰীয় চৰকাৰ প্ৰকৃততে গণতান্ত্রিকনে? সমালোচনা আগবঢ়োৱা।" }
+    ] },
+    { title: "অনুশীলনী — অতি চমু/ চমু উত্তৰৰ প্ৰশ্ন (মূল অৰ্থনৈতিক সমস্যাসমূহ)", questions: [
+      { id: "ch2-s4-1", no: 1, label: "১।", text: "সংজ্ঞা লিখা—", parts: ["(ক) দৰিদ্ৰতা", "(খ) নিবনুৱা", "(গ) জনসংখ্যাৰ ঘনত্ব", "(ঘ) লিংগ অনুপাত", "(ঙ) চৰম দৰিদ্ৰতা", "(চ) আপেক্ষিক দৰিদ্ৰতা", "(ছ) বহনক্ষম উন্নয়ন", "(জ) সেউজ অর্থনীতি"] },
+      { id: "ch2-s4-2", no: 2, label: "২।", text: "দৰিদ্ৰতাৰ সীমাৰেখা কি? গাঁও অঞ্চল আৰু চহৰ অঞ্চলৰ দৰিদ্ৰতাৰ সীমাৰেখা কি?" },
+      { id: "ch2-s4-3", no: 3, label: "৩।", text: "২০১১ চনৰ লোকপিয়লমতে ভাৰতবৰ্ষ আৰু অসমৰ জনসংখ্যা কিমান?" },
+      { id: "ch2-s4-4", no: 4, label: "৪।", text: "বিশ্বৰ মাটিকালিৰ কিমান শতাংশ ভাৰতত আছে?" },
+      { id: "ch2-s4-5", no: 5, label: "৫।", text: "ভাৰতৰ সৰ্বাধিক লিংগ অনুপাত থকা ৰাজ্য কোনখন আৰু কিমান?" },
+      { id: "ch2-s4-6", no: 6, label: "৬।", text: "অসমৰ জনসংখ্যাৰ ঘনত্ব কিমান?" },
+      { id: "ch2-s4-7", no: 7, label: "৭।", text: "ছদ্মবেশী নিবনুৱা কাক কয়?" },
+      { id: "ch2-s4-8", no: 8, label: "৮।", text: "মুদ্ৰাস্ফীতি কি?" },
+      { id: "ch2-s4-9", no: 9, label: "৯।", text: "মুদ্ৰাস্ফীতিৰ কাৰণবোৰ কি কি?" },
+      { id: "ch2-s4-10", no: 10, label: "১০।", text: "দমিত মুদ্ৰাস্ফীতি কাক বোলে?" },
+      { id: "ch2-s4-11", no: 11, label: "১১।", text: "অবিধিগত খণ্ডত শ্ৰমিকৰ সংখ্যা কিমান থাকে?" },
+      { id: "ch2-s4-12", no: 12, label: "১২।", text: "কৰ্মী জনসংখ্যা = মুঠ কৰ্মী সংখ্যা / ........ × ১০০ সম্পূৰ্ণ কৰা।" }
+    ] },
+    { title: "অনুশীলনী — দীঘল উত্তৰৰ প্ৰশ্ন (মূল অৰ্থনৈতিক সমস্যাসমূহ)", questions: [
+      { id: "ch2-s5-1", no: 1, label: "১।", text: "ভাৰতবৰ্ষত জনসংখ্যা বৃদ্ধি সমস্যাৰ মূল কাৰণবোৰ আলোচনা কৰা।" },
+      { id: "ch2-s5-2", no: 2, label: "২।", text: "দৰিদ্ৰতা কাক কয়? দৰিদ্ৰতাৰ সীমাৰেখাই কিদৰে দৰিদ্ৰতা নিৰূপণ কৰে ব্যাখ্যা কৰা।" },
+      { id: "ch2-s5-3", no: 3, label: "৩।", text: "মুদ্ৰাস্ফীতি কাক বোলে? মুদ্ৰাস্ফীতি নিয়ন্ত্ৰণৰ মূল পদ্ধতিসমূহ আলোচনা কৰা।" },
+      { id: "ch2-s5-4", no: 4, label: "৪।", text: "নিবনুৱা সমস্যা কাক বোলে? ইয়াৰ প্ৰকাৰ কি কি? এই সমস্যাৰ মূল কাৰণসমূহ উল্লেখ কৰা।" },
+      { id: "ch2-s5-5", no: 5, label: "৫।", text: "চমুটোকা লিখা :", parts: ["(ক) ঋতুজ নিবনুৱা", "(খ) চাহিদাজনিত আৰু ব্যয়জনিত মুদ্ৰাস্ফীতি", "(গ) বহনক্ষম উন্নয়ন", "(ঘ) সেউজ অর্থনীতি", "(ঙ) মুক্ত আৰু দমিত মুদ্ৰাস্ফীতি।"] }
+    ] }
+  ]
+},

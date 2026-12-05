@@ -1,15 +1,11 @@
 {
  "state": "working",
- "message": "Making Social Science / Chapter-2-চৰকাৰৰ-প্ৰকাৰ-বা-শ্ৰেণীবিভাগ (Class 9, SEBA). 52 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/Social-Science/Chapter-2-চৰকাৰৰ-প্ৰকাৰ-বা-শ্ৰেণীবিভাগ",
-  "pages": 26,
-  "startedAt": "2026-12-05T20:50:58.506Z"
- },
+ "message": "Finished Social Science / Chapter-2-চৰকাৰৰ-প্ৰকাৰ-বা-শ্ৰেণীবিভাগ.",
+ "current": null,
  "totals": {
   "chapters": 88,
-  "done": 36,
-  "pending": 52,
+  "done": 37,
+  "pending": 51,
   "failed": 0,
   "waitingForPhotos": 0,
   "otherFolders": 26,
@@ -17,17 +13,30 @@
   "unsurePhotos": 12
  },
  "next": [
-  "books/Boards/SEBA/Class-9/Assamese-Medium/Social-Science/Chapter-2-চৰকাৰৰ-প্ৰকাৰ-বা-শ্ৰেণীবিভাগ",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-1-অ'-ফুল-অ'-ফুল",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-2-বাঘৰ-বিয়া",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-3-শংকৰদেৱ",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-4-লৃগাঙৰ-আনন্দ",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-5-মাহবোৰৰ-গীত",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-6-শহা-আৰু-হাতী",
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-7-থকত-ছানী-কোন"
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-7-থকত-ছানী-কোন",
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-1-Computer-System"
  ],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/Social-Science/Chapter-2-চৰকাৰৰ-প্ৰকাৰ-বা-শ্ৰেণীবিভাগ",
+   "at": "2026-12-05T20:56:45.106Z",
+   "result": "done",
+   "title": "চৰকাৰৰ প্ৰকাৰ বা শ্ৰেণীবিভাগ",
+   "words": 37,
+   "questions": 38,
+   "unclear": 0,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 347,
+   "check": ""
+  },
   {
    "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/Social-Science/Chapter-1-ভাৰতৰ-ৰাজনৈতিক-দল",
    "at": "2026-12-05T20:41:52.878Z",
@@ -582,6 +591,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T20:50:58.506Z",
+ "updatedAt": "2026-12-05T20:56:45.971Z",
  "sortFailed": {}
 }
