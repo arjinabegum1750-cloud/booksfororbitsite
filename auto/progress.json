@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished social science / Chapter-4-ভাৰতৰ-স্বাধীনতা-আন্দোলন-আৰু-অসমত-জাতীয়-জ.",
- "current": null,
+ "message": "Making social science / Chapter-5-ভাৰত-আৰু-উত্তৰ-পূৰ্বাঞ্চলৰ-সাংস্কৃতিক-ঐত (Class 10, SEBA). 69 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/social-science/Chapter-5-ভাৰত-আৰু-উত্তৰ-পূৰ্বাঞ্চলৰ-সাংস্কৃতিক-ঐত",
+  "pages": 23,
+  "startedAt": "2026-12-05T19:01:54.182Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 18,
@@ -346,6 +350,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T19:01:21.625Z",
+ "updatedAt": "2026-12-05T19:01:54.182Z",
  "sortFailed": {}
 }
