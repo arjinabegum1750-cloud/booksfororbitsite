@@ -1,15 +1,11 @@
 {
  "state": "working",
- "message": "Making English / Chapter-1-A-Letter-to-God (Class 10, SEBA). 83 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/English/Chapter-1-A-Letter-to-God",
-  "pages": 4,
-  "startedAt": "2026-12-05T17:31:06.266Z"
- },
+ "message": "Finished English / Chapter-1-A-Letter-to-God.",
+ "current": null,
  "totals": {
   "chapters": 90,
-  "done": 7,
-  "pending": 83,
+  "done": 8,
+  "pending": 82,
   "failed": 0,
   "waitingForPhotos": 0,
   "otherFolders": 26,
@@ -17,17 +13,30 @@
   "unsurePhotos": 15
  },
  "next": [
-  "books/Boards/SEBA/Class-10/Assamese-Medium/English/Chapter-1-A-Letter-to-God",
   "books/Boards/SEBA/Class-10/Assamese-Medium/English/Chapter-2-Nelson-Mandela-Long-Walk-to-Freedom",
   "books/Boards/SEBA/Class-10/Assamese-Medium/English/Chapter-9-Madam-Rides-the-Bus",
   "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-1-Plant-Reproduction",
   "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-2",
   "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-3-Safety-and-first-aid",
   "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-4-Rocks-and-Minerals",
-  "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-5-ANIMAL-LIFE-1"
+  "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-5-ANIMAL-LIFE-1",
+  "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-6-ANIMAL-LIFE-II"
  ],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/English/Chapter-1-A-Letter-to-God",
+   "at": "2026-12-05T17:35:58.910Z",
+   "result": "done",
+   "title": "A Letter to God",
+   "words": 24,
+   "questions": 14,
+   "unclear": 0,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 293,
+   "check": ""
+  },
   {
    "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/All",
    "at": "2026-12-05T17:31:03.853Z",
@@ -192,6 +201,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T17:31:06.266Z",
+ "updatedAt": "2026-12-05T17:36:00.315Z",
  "sortFailed": {}
 }
