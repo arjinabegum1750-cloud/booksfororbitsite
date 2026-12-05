@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished Computer Science / Chapter-1-Computer-System.",
- "current": null,
+ "message": "Making Computer Science / Chapter-2-Hardware-and-Software (Class 3, Adarsha Jatiya Bidyalay). 43 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-2-Hardware-and-Software",
+  "pages": 4,
+  "startedAt": "2026-12-05T21:59:21.825Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 44,
@@ -702,6 +706,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T21:58:49.585Z",
+ "updatedAt": "2026-12-05T21:59:21.825Z",
  "sortFailed": {}
 }
