@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished Hindi / Chapter-1-तब-याद-तुम्हारी-आती-है.",
- "current": null,
+ "message": "Making Mathematics / Chapter-1-সংখ্যা (Class 6, Halimon Nessa Academy). 1 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/Mathematics/Chapter-1-সংখ্যা",
+  "pages": 8,
+  "startedAt": "2026-12-05T11:15:25.409Z"
+ },
  "totals": {
   "chapters": 7,
   "done": 6,
@@ -99,5 +103,5 @@
   "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/All/page-029.jpg",
   "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/All/page-030.jpg"
  ],
- "updatedAt": "2026-12-05T11:14:54.003Z"
+ "updatedAt": "2026-12-05T11:15:25.409Z"
 }
