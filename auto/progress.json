@@ -1,7 +1,11 @@
 {
- "state": "waiting-next-run",
- "message": "71 chapter(s) left. Continues in the next run (every 30 minutes).",
- "current": null,
+ "state": "working",
+ "message": "Making social science / Chapter-3-অসমত-ব্ৰিটিছ-বিৰোধী-জাগৰণ-আৰু-কৃষক-বিদ্ৰ (Class 10, SEBA). 71 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/social-science/Chapter-3-অসমত-ব্ৰিটিছ-বিৰোধী-জাগৰণ-আৰু-কৃষক-বিদ্ৰ",
+  "pages": 22,
+  "startedAt": "2026-12-05T18:53:28.079Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 16,
@@ -298,7 +302,7 @@
  ],
  "failed": {},
  "runs": {
-  "lastStart": "2026-12-05T17:48:44.047Z",
+  "lastStart": "2026-12-05T18:53:27.199Z",
   "lastEnd": "2026-12-05T18:29:42.102Z",
   "madeLastRun": 9
  },
@@ -320,6 +324,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T18:29:42.102Z",
+ "updatedAt": "2026-12-05T18:53:28.079Z",
  "sortFailed": {}
 }
