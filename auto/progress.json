@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished General Science / Chapter-2.",
- "current": null,
+ "message": "Making General Science / Chapter-3-Safety-and-first-aid (Class 10, SEBA). 78 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-3-Safety-and-first-aid",
+  "pages": 8,
+  "startedAt": "2026-12-05T18:06:00.029Z"
+ },
  "totals": {
   "chapters": 90,
   "done": 12,
@@ -253,6 +257,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T18:05:27.337Z",
+ "updatedAt": "2026-12-05T18:06:00.029Z",
  "sortFailed": {}
 }
