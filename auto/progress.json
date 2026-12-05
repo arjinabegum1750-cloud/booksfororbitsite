@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished Assamese / Chapter-4-লৃগাঙৰ-আনন্দ.",
- "current": null,
+ "message": "Making Assamese / Chapter-5-মাহবোৰৰ-গীত (Class 3, Adarsha Jatiya Bidyalay). 47 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-5-মাহবোৰৰ-গীত",
+  "pages": 2,
+  "startedAt": "2026-12-05T21:17:30.760Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 40,
@@ -643,6 +647,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T21:16:58.283Z",
+ "updatedAt": "2026-12-05T21:17:30.760Z",
  "sortFailed": {}
 }
