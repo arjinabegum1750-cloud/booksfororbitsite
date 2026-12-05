@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished English / Chapter-8-The-Verbs.",
- "current": null,
+ "message": "Making Environmental Studies / Chapter-1-Parts-of-the-Body-and-Their-Functions (Class 3, Adarsha Jatiya Bidyalay). 30 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-1-Parts-of-the-Body-and-Their-Functions",
+  "pages": 5,
+  "startedAt": "2026-12-05T23:58:02.192Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 57,
@@ -784,6 +788,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T23:57:30.239Z",
+ "updatedAt": "2026-12-05T23:58:02.192Z",
  "sortFailed": {}
 }
