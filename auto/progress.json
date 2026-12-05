@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished Computer Science / Chapter-6-Introduction-to-MS-WORD.",
- "current": null,
+ "message": "Making English / Chapter-1-The-Sentence (Class 3, Adarsha Jatiya Bidyalay). 38 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-1-The-Sentence",
+  "pages": 1,
+  "startedAt": "2026-12-05T22:19:55.230Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 49,
@@ -767,6 +771,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T22:19:23.039Z",
+ "updatedAt": "2026-12-05T22:19:55.230Z",
  "sortFailed": {}
 }
