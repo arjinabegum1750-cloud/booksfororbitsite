@@ -1,12 +1,7 @@
 {
  "state": "working",
- "message": "Sorting photos of SEBA / Class 9 / Assamese Medium / All: 172 of 172 checked, 167 moved into chapter folders so far.",
- "current": {
-  "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/All",
-  "pages": 172,
-  "startedAt": "2026-12-05T16:53:06.504Z",
-  "sorting": true
- },
+ "message": "Sorted 167 photos into 18 chapter folder(s); 5 unclear page(s) stay in All.",
+ "current": null,
  "totals": {
   "chapters": 90,
   "done": 7,
@@ -29,6 +24,14 @@
  ],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/All",
+   "at": "2026-12-05T17:31:03.853Z",
+   "result": "sorted",
+   "moved": 167,
+   "chapters": 18,
+   "unsure": 5
+  },
   {
    "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/All",
    "at": "2026-12-05T16:53:05.280Z",
@@ -185,6 +188,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T17:31:01.302Z",
+ "updatedAt": "2026-12-05T17:31:03.853Z",
  "sortFailed": {}
 }
