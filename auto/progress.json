@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished General Science / Chapter-14-প্ৰাকৃতিক-সম্পদ.",
- "current": null,
+ "message": "Making General Science / Chapter-15-খাদ্য-সম্পদৰ-উৎকৰ্ষ-সাধন (Class 9, SEBA). 54 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-15-খাদ্য-সম্পদৰ-উৎকৰ্ষ-সাধন",
+  "pages": 12,
+  "startedAt": "2026-12-05T20:30:29.512Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 34,
@@ -552,6 +556,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T20:29:56.961Z",
+ "updatedAt": "2026-12-05T20:30:29.512Z",
  "sortFailed": {}
 }
