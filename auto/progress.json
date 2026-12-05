@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Making Assamese / Chapter-2-বাঘৰ-বিয়া (Class 3, Adarsha Jatiya Bidyalay). 45 chapter(s) in the queue.",
- "current": null,
+ "message": "Making Computer Science / Chapter-1-Computer-System (Class 3, Adarsha Jatiya Bidyalay). 44 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-1-Computer-System",
+  "pages": 5,
+  "startedAt": "2026-12-05T21:53:45.048Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 43,
@@ -689,6 +693,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T21:53:12.778Z",
+ "updatedAt": "2026-12-05T21:53:45.048Z",
  "sortFailed": {}
 }
