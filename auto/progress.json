@@ -1,6 +1,6 @@
 {
- "state": "working",
- "message": "Finished Social Science / Chapter-1-ভাৰতৰ-ৰাজনৈতিক-দল.",
+ "state": "waiting-next-run",
+ "message": "52 chapter(s) left. Continues in the next run (every 30 minutes).",
  "current": null,
  "totals": {
   "chapters": 88,
@@ -557,8 +557,8 @@
  "failed": {},
  "runs": {
   "lastStart": "2026-12-05T19:56:58.905Z",
-  "lastEnd": "2026-12-05T19:38:17.870Z",
-  "madeLastRun": 9
+  "lastEnd": "2026-12-05T20:42:26.481Z",
+  "madeLastRun": 11
  },
  "remake": [],
  "sortUnsure": [
@@ -578,6 +578,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T20:41:53.861Z",
+ "updatedAt": "2026-12-05T20:42:26.481Z",
  "sortFailed": {}
 }
