@@ -1,15 +1,11 @@
 {
  "state": "working",
- "message": "Making social science / Chapter-5-ভাৰত-আৰু-উত্তৰ-পূৰ্বাঞ্চলৰ-সাংস্কৃতিক-ঐত (Class 10, SEBA). 69 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/social-science/Chapter-5-ভাৰত-আৰু-উত্তৰ-পূৰ্বাঞ্চলৰ-সাংস্কৃতিক-ঐত",
-  "pages": 23,
-  "startedAt": "2026-12-05T19:01:54.182Z"
- },
+ "message": "Finished social science / Chapter-5-ভাৰত-আৰু-উত্তৰ-পূৰ্বাঞ্চলৰ-সাংস্কৃতিক-ঐত.",
+ "current": null,
  "totals": {
   "chapters": 88,
-  "done": 18,
-  "pending": 70,
+  "done": 19,
+  "pending": 69,
   "failed": 0,
   "waitingForPhotos": 1,
   "otherFolders": 26,
@@ -17,19 +13,32 @@
   "unsurePhotos": 12
  },
  "next": [
-  "books/Boards/SEBA/Class-10/Assamese-Medium/social-science/Chapter-5-ভাৰত-আৰু-উত্তৰ-পূৰ্বাঞ্চলৰ-সাংস্কৃতিক-ঐত",
   "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-1-আমাৰ-চাৰিওকাষৰ-বস্তুবোৰ",
   "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-2",
   "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-3-অণু-আৰু-পৰমাণু",
   "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-4-পৰমাণুৰ-গঠন",
   "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-5-জীৱৰ-মৌলিক-একক",
   "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-6-কলা",
-  "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-7-জীৱৰ-বিচিত্ৰতা"
+  "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-7-জীৱৰ-বিচিত্ৰতা",
+  "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-8-গতি"
  ],
  "waiting": [
   "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-8-NERVOUS-SYSTEM"
  ],
  "recent": [
+  {
+   "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/social-science/Chapter-5-ভাৰত-আৰু-উত্তৰ-পূৰ্বাঞ্চলৰ-সাংস্কৃতিক-ঐত",
+   "at": "2026-12-05T19:04:57.191Z",
+   "result": "done",
+   "title": "ভাৰত আৰু উত্তৰ-পূৰ্বাঞ্চলৰ সাংস্কৃতিক ঐতিহ্য",
+   "words": 25,
+   "questions": 38,
+   "unclear": 0,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 183,
+   "check": ""
+  },
   {
    "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/social-science/Chapter-4-ভাৰতৰ-স্বাধীনতা-আন্দোলন-আৰু-অসমত-জাতীয়-জ",
    "at": "2026-12-05T19:01:20.659Z",
@@ -350,6 +359,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T19:01:54.182Z",
+ "updatedAt": "2026-12-05T19:04:58.162Z",
  "sortFailed": {}
 }
