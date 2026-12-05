@@ -1,6 +1,6 @@
 {
  "state": "working",
- "message": "Sorting photos of SEBA / Class 10 / Assamese Medium / All: 10 of 188 checked, 10 moved into chapter folders so far.",
+ "message": "Sorting photos of SEBA / Class 10 / Assamese Medium / All: 20 of 188 checked, 20 moved into chapter folders so far.",
  "current": {
   "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/All",
   "pages": 188,
@@ -8,24 +8,24 @@
   "sorting": true
  },
  "totals": {
-  "chapters": 61,
+  "chapters": 65,
   "done": 7,
-  "pending": 54,
+  "pending": 58,
   "failed": 0,
   "waitingForPhotos": 0,
   "otherFolders": 20,
-  "unsortedPhotos": 350,
+  "unsortedPhotos": 340,
   "unsurePhotos": 7
  },
  "next": [
+  "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-2",
+  "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-3-Safety-and-first-aid",
+  "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-4-Rocks-and-Minerals",
+  "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-5-ANIMAL-LIFE-1",
   "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-6-ANIMAL-LIFE-II",
   "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-7-Skeletal-and-Muscular-System",
   "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-8-NERVOUS-SYSTEM",
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-1-অ'-ফুল-অ'-ফুল",
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-2-বাঘৰ-বিয়া",
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-3-শংকৰদেৱ",
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-4-লৃগাঙৰ-আনন্দ",
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-5-মাহবোৰৰ-গীত"
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-1-অ'-ফুল-অ'-ফুল"
  ],
  "waiting": [],
  "recent": [
@@ -169,6 +169,6 @@
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/All/page-093.jpg",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/All/page-113.jpg"
  ],
- "updatedAt": "2026-12-05T15:49:51.615Z",
+ "updatedAt": "2026-12-05T15:52:48.929Z",
  "sortFailed": {}
 }
