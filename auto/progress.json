@@ -1,6 +1,6 @@
 {
  "state": "working",
- "message": "Sorting photos of SEBA / Class 10 / Assamese Medium / All: 50 of 188 checked, 47 moved into chapter folders so far.",
+ "message": "Sorting photos of SEBA / Class 10 / Assamese Medium / All: 60 of 188 checked, 57 moved into chapter folders so far.",
  "current": {
   "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/All",
   "pages": 188,
@@ -8,24 +8,24 @@
   "sorting": true
  },
  "totals": {
-  "chapters": 68,
+  "chapters": 69,
   "done": 7,
-  "pending": 61,
+  "pending": 62,
   "failed": 0,
   "waitingForPhotos": 0,
   "otherFolders": 24,
-  "unsortedPhotos": 310,
+  "unsortedPhotos": 300,
   "unsurePhotos": 10
  },
  "next": [
   "books/Boards/SEBA/Class-10/Assamese-Medium/English/Chapter-1-A-Letter-to-God",
   "books/Boards/SEBA/Class-10/Assamese-Medium/English/Chapter-2-Nelson-Mandela-Long-Walk-to-Freedom",
+  "books/Boards/SEBA/Class-10/Assamese-Medium/English/Chapter-9-Madam-Rides-the-Bus",
   "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-1-Plant-Reproduction",
   "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-2",
   "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-3-Safety-and-first-aid",
   "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-4-Rocks-and-Minerals",
-  "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-5-ANIMAL-LIFE-1",
-  "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-6-ANIMAL-LIFE-II"
+  "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-5-ANIMAL-LIFE-1"
  ],
  "waiting": [],
  "recent": [
@@ -172,6 +172,6 @@
   "books/Boards/SEBA/Class-10/Assamese-Medium/All/page-029.jpg",
   "books/Boards/SEBA/Class-10/Assamese-Medium/All/page-030.jpg"
  ],
- "updatedAt": "2026-12-05T15:59:43.092Z",
+ "updatedAt": "2026-12-05T16:01:08.002Z",
  "sortFailed": {}
 }
