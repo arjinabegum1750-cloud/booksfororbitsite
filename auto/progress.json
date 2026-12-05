@@ -1,15 +1,11 @@
 {
  "state": "working",
- "message": "Making Assamese / Chapter-1-অ'-ফুল-অ'-ফুল (Class 3, Adarsha Jatiya Bidyalay). 51 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-1-অ'-ফুল-অ'-ফুল",
-  "pages": 3,
-  "startedAt": "2026-12-05T20:57:18.490Z"
- },
+ "message": "Finished Assamese / Chapter-1-অ'-ফুল-অ'-ফুল.",
+ "current": null,
  "totals": {
   "chapters": 88,
-  "done": 37,
-  "pending": 51,
+  "done": 38,
+  "pending": 50,
   "failed": 0,
   "waitingForPhotos": 0,
   "otherFolders": 26,
@@ -17,17 +13,30 @@
   "unsurePhotos": 12
  },
  "next": [
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-1-অ'-ফুল-অ'-ফুল",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-2-বাঘৰ-বিয়া",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-3-শংকৰদেৱ",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-4-লৃগাঙৰ-আনন্দ",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-5-মাহবোৰৰ-গীত",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-6-শহা-আৰু-হাতী",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-7-থকত-ছানী-কোন",
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-1-Computer-System"
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-1-Computer-System",
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-2-Hardware-and-Software"
  ],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-1-অ'-ফুল-অ'-ফুল",
+   "at": "2026-12-05T21:02:43.737Z",
+   "result": "done",
+   "title": "অ' ফুল অ' ফুল",
+   "words": 40,
+   "questions": 7,
+   "unclear": 0,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 325,
+   "check": ""
+  },
   {
    "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/Social-Science/Chapter-2-চৰকাৰৰ-প্ৰকাৰ-বা-শ্ৰেণীবিভাগ",
    "at": "2026-12-05T20:56:45.106Z",
@@ -595,6 +604,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T20:57:18.490Z",
+ "updatedAt": "2026-12-05T21:02:44.551Z",
  "sortFailed": {}
 }
