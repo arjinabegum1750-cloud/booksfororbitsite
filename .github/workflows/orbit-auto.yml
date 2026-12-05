@@ -1,0 +1,33 @@
+name: Orbit auto chapters
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: orbit-auto
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Make the next chapters
+        env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name "BooksForOrbit Auto"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node auto/run.mjs
