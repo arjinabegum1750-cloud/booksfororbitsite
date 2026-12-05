@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished General Science / Chapter-3-অণু-আৰু-পৰমাণু.",
- "current": null,
+ "message": "Making General Science / Chapter-4-পৰমাণুৰ-গঠন (Class 9, SEBA). 65 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-4-পৰমাণুৰ-গঠন",
+  "pages": 9,
+  "startedAt": "2026-12-05T19:22:34.194Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 22,
@@ -398,6 +402,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T19:22:01.630Z",
+ "updatedAt": "2026-12-05T19:22:34.194Z",
  "sortFailed": {}
 }
