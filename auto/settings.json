@@ -1,5 +1,5 @@
 {
-  "paused": true,
+  "paused": false,
   "models": [
     "gemini-2.5-flash",
     "gemini-flash-latest"
