@@ -1,15 +1,11 @@
 {
  "state": "working",
- "message": "Making Assamese / Chapter-7-থকত-ছানী-কোন (Class 3, Adarsha Jatiya Bidyalay). 45 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-7-থকত-ছানী-কোন",
-  "pages": 1,
-  "startedAt": "2026-12-05T21:27:22.681Z"
- },
+ "message": "Finished Assamese / Chapter-7-থকত-ছানী-কোন.",
+ "current": null,
  "totals": {
   "chapters": 88,
-  "done": 42,
-  "pending": 46,
+  "done": 43,
+  "pending": 45,
   "failed": 0,
   "waitingForPhotos": 0,
   "otherFolders": 26,
@@ -17,17 +13,30 @@
   "unsurePhotos": 12
  },
  "next": [
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-7-থকত-ছানী-কোন",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-1-Computer-System",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-2-Hardware-and-Software",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-3-More-on-Windows",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-4-Working-with-MS-PAINT",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-5-Working-with-CALCULATOR",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-6-Introduction-to-MS-WORD",
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-1-The-Sentence"
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-1-The-Sentence",
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-2-Framing-Questions"
  ],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-7-থকত-ছানী-কোন",
+   "at": "2026-12-05T21:31:40.523Z",
+   "result": "done",
+   "title": "থকত ছানী কোন",
+   "words": 22,
+   "questions": 0,
+   "unclear": 0,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 258,
+   "check": "no exercise questions found"
+  },
   {
    "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-6-শহা-আৰু-হাতী",
    "at": "2026-12-05T21:26:49.560Z",
@@ -673,6 +682,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T21:27:22.681Z",
+ "updatedAt": "2026-12-05T21:31:41.273Z",
  "sortFailed": {}
 }
