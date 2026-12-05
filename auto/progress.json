@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished English / Chapter-3-Subject-and-Predicate.",
- "current": null,
+ "message": "Making English / Chapter-4-The-Nouns (Class 3, Adarsha Jatiya Bidyalay). 35 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-4-The-Nouns",
+  "pages": 2,
+  "startedAt": "2026-12-05T22:54:50.091Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 52,
@@ -772,6 +776,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T22:54:18.098Z",
+ "updatedAt": "2026-12-05T22:54:50.091Z",
  "sortFailed": {}
 }
