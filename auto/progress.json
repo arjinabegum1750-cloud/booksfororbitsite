@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished General Science / Chapter-13-আমি-অসুস্থ-হওঁ-কিয়.",
- "current": null,
+ "message": "Making General Science / Chapter-14-প্ৰাকৃতিক-সম্পদ (Class 9, SEBA). 55 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-14-প্ৰাকৃতিক-সম্পদ",
+  "pages": 6,
+  "startedAt": "2026-12-05T20:24:49.843Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 33,
@@ -539,6 +543,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T20:24:17.191Z",
+ "updatedAt": "2026-12-05T20:24:49.843Z",
  "sortFailed": {}
 }
