@@ -1,15 +1,11 @@
 {
  "state": "working",
- "message": "Making General Science / Chapter-14-প্ৰাকৃতিক-সম্পদ (Class 9, SEBA). 55 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-14-প্ৰাকৃতিক-সম্পদ",
-  "pages": 6,
-  "startedAt": "2026-12-05T20:24:49.843Z"
- },
+ "message": "Finished General Science / Chapter-14-প্ৰাকৃতিক-সম্পদ.",
+ "current": null,
  "totals": {
   "chapters": 88,
-  "done": 33,
-  "pending": 55,
+  "done": 34,
+  "pending": 54,
   "failed": 0,
   "waitingForPhotos": 0,
   "otherFolders": 26,
@@ -17,17 +13,30 @@
   "unsurePhotos": 12
  },
  "next": [
-  "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-14-প্ৰাকৃতিক-সম্পদ",
   "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-15-খাদ্য-সম্পদৰ-উৎকৰ্ষ-সাধন",
   "books/Boards/SEBA/Class-9/Assamese-Medium/Social-Science/Chapter-1-ভাৰতৰ-ৰাজনৈতিক-দল",
   "books/Boards/SEBA/Class-9/Assamese-Medium/Social-Science/Chapter-2-চৰকাৰৰ-প্ৰকাৰ-বা-শ্ৰেণীবিভাগ",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-1-অ'-ফুল-অ'-ফুল",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-2-বাঘৰ-বিয়া",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-3-শংকৰদেৱ",
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-4-লৃগাঙৰ-আনন্দ"
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-4-লৃগাঙৰ-আনন্দ",
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-5-মাহবোৰৰ-গীত"
  ],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-14-প্ৰাকৃতিক-সম্পদ",
+   "at": "2026-12-05T20:29:56.065Z",
+   "result": "done",
+   "title": "প্ৰাকৃতিক সম্পদ",
+   "words": 22,
+   "questions": 20,
+   "unclear": 1,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 306,
+   "check": ""
+  },
   {
    "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-13-আমি-অসুস্থ-হওঁ-কিয়",
    "at": "2026-12-05T20:24:16.236Z",
@@ -543,6 +552,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T20:24:49.843Z",
+ "updatedAt": "2026-12-05T20:29:56.961Z",
  "sortFailed": {}
 }
