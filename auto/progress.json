@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished English / Chapter-2-Framing-Questions.",
- "current": null,
+ "message": "Making English / Chapter-3-Subject-and-Predicate (Class 3, Adarsha Jatiya Bidyalay). 36 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-3-Subject-and-Predicate",
+  "pages": 2,
+  "startedAt": "2026-12-05T22:53:12.520Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 51,
@@ -772,6 +776,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T22:52:40.551Z",
+ "updatedAt": "2026-12-05T22:53:12.520Z",
  "sortFailed": {}
 }
