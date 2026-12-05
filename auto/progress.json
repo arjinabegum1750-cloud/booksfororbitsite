@@ -1,15 +1,11 @@
 {
  "state": "working",
- "message": "Making English / Chapter-3-Subject-and-Predicate (Class 3, Adarsha Jatiya Bidyalay). 36 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-3-Subject-and-Predicate",
-  "pages": 2,
-  "startedAt": "2026-12-05T22:53:12.520Z"
- },
+ "message": "Finished English / Chapter-3-Subject-and-Predicate.",
+ "current": null,
  "totals": {
   "chapters": 88,
-  "done": 51,
-  "pending": 37,
+  "done": 52,
+  "pending": 36,
   "failed": 1,
   "waitingForPhotos": 0,
   "otherFolders": 26,
@@ -17,17 +13,30 @@
   "unsurePhotos": 12
  },
  "next": [
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-3-Subject-and-Predicate",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-4-The-Nouns",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-5-Singular-and-Plural",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-6-The-Pronouns",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-7-The-Gender",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-8-The-Verbs",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-1-Parts-of-the-Body-and-Their-Functions",
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-2-Human-Beings-and-other-livings-Things"
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-2-Human-Beings-and-other-livings-Things",
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-3-Food-and-its-Type"
  ],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-3-Subject-and-Predicate",
+   "at": "2026-12-05T22:54:17.633Z",
+   "result": "done",
+   "title": "Subject and Predicate",
+   "words": 26,
+   "questions": 3,
+   "unclear": 0,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 65,
+   "check": ""
+  },
   {
    "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-2-Framing-Questions",
    "at": "2026-12-05T22:52:40.080Z",
@@ -731,19 +740,6 @@
    "reviewed": true,
    "seconds": 193,
    "check": ""
-  },
-  {
-   "dir": "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/English/Chapter-1-Robinson-Crusoe",
-   "at": "2026-12-05T11:04:51.584Z",
-   "result": "done",
-   "title": "Robinson Crusoe",
-   "words": 22,
-   "questions": 5,
-   "unclear": 0,
-   "model": "gemini-flash-latest",
-   "reviewed": true,
-   "seconds": 163,
-   "check": ""
   }
  ],
  "failed": {
@@ -776,6 +772,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T22:53:12.520Z",
+ "updatedAt": "2026-12-05T22:54:18.098Z",
  "sortFailed": {}
 }
