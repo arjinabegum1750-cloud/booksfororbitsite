@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished Social Science / Chapter-2-চৰকাৰৰ-প্ৰকাৰ-বা-শ্ৰেণীবিভাগ.",
- "current": null,
+ "message": "Making Assamese / Chapter-1-অ'-ফুল-অ'-ফুল (Class 3, Adarsha Jatiya Bidyalay). 51 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-1-অ'-ফুল-অ'-ফুল",
+  "pages": 3,
+  "startedAt": "2026-12-05T20:57:18.490Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 37,
@@ -591,6 +595,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T20:56:45.971Z",
+ "updatedAt": "2026-12-05T20:57:18.490Z",
  "sortFailed": {}
 }
