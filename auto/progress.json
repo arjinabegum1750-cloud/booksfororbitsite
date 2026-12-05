@@ -1,7 +1,11 @@
 {
- "state": "waiting-next-run",
- "message": "44 chapter(s) left. Continues in the next run (every 30 minutes).",
- "current": null,
+ "state": "working",
+ "message": "Making Assamese / Chapter-2-বাঘৰ-বিয়া (Class 3, Adarsha Jatiya Bidyalay). 45 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-2-বাঘৰ-বিয়া",
+  "pages": 4,
+  "startedAt": "2026-12-05T21:49:15.965Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 43,
@@ -13,14 +17,14 @@
   "unsurePhotos": 12
  },
  "next": [
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-2-বাঘৰ-বিয়া",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-1-Computer-System",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-2-Hardware-and-Software",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-3-More-on-Windows",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-4-Working-with-MS-PAINT",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-5-Working-with-CALCULATOR",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-6-Introduction-to-MS-WORD",
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-1-The-Sentence",
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-2-Framing-Questions"
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-1-The-Sentence"
  ],
  "waiting": [],
  "recent": [
@@ -660,7 +664,7 @@
   }
  },
  "runs": {
-  "lastStart": "2026-12-05T20:50:57.804Z",
+  "lastStart": "2026-12-05T21:49:15.305Z",
   "lastEnd": "2026-12-05T21:32:13.527Z",
   "madeLastRun": 7
  },
@@ -682,6 +686,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T21:32:13.527Z",
+ "updatedAt": "2026-12-05T21:49:15.965Z",
  "sortFailed": {}
 }
