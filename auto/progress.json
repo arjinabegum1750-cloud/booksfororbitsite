@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished Assamese / Chapter-3-শংকৰদেৱ.",
- "current": null,
+ "message": "Making Assamese / Chapter-4-লৃগাঙৰ-আনন্দ (Class 3, Adarsha Jatiya Bidyalay). 48 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-4-লৃগাঙৰ-আনন্দ",
+  "pages": 3,
+  "startedAt": "2026-12-05T21:11:12.497Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 39,
@@ -630,6 +634,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T21:10:40.229Z",
+ "updatedAt": "2026-12-05T21:11:12.497Z",
  "sortFailed": {}
 }
