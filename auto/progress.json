@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished social science / Chapter-5-ভাৰত-আৰু-উত্তৰ-পূৰ্বাঞ্চলৰ-সাংস্কৃতিক-ঐত.",
- "current": null,
+ "message": "Making General Science / Chapter-1-আমাৰ-চাৰিওকাষৰ-বস্তুবোৰ (Class 9, SEBA). 68 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-1-আমাৰ-চাৰিওকাষৰ-বস্তুবোৰ",
+  "pages": 6,
+  "startedAt": "2026-12-05T19:05:30.866Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 19,
@@ -359,6 +363,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T19:04:58.162Z",
+ "updatedAt": "2026-12-05T19:05:30.866Z",
  "sortFailed": {}
 }
