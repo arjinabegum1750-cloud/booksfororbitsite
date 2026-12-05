@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished General Science / Chapter-7-Skeletal-and-Muscular-System.",
- "current": null,
+ "message": "Making social science / Chapter-2-মহাত্মা-গান্ধী-আৰু-ভাৰতৰ-স্বাধীনতা-সংগ্ৰ (Class 10, SEBA). 72 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/social-science/Chapter-2-মহাত্মা-গান্ধী-আৰু-ভাৰতৰ-স্বাধীনতা-সংগ্ৰ",
+  "pages": 19,
+  "startedAt": "2026-12-05T18:25:01.334Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 15,
@@ -307,6 +311,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T18:24:27.130Z",
+ "updatedAt": "2026-12-05T18:25:01.334Z",
  "sortFailed": {}
 }
