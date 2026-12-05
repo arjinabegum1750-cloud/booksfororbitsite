@@ -1,11 +1,7 @@
 {
- "state": "working",
- "message": "Making English / Chapter-1-The-Sentence (Class 3, Adarsha Jatiya Bidyalay). 38 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-1-The-Sentence",
-  "pages": 1,
-  "startedAt": "2026-12-05T22:19:55.230Z"
- },
+ "state": "waiting-limit",
+ "message": "Gemini limit reached for now (key 9, gemini-flash-latest: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai). It tries again in the next run.",
+ "current": null,
  "totals": {
   "chapters": 88,
   "done": 49,
@@ -750,8 +746,8 @@
  },
  "runs": {
   "lastStart": "2026-12-05T21:49:15.305Z",
-  "lastEnd": "2026-12-05T21:32:13.527Z",
-  "madeLastRun": 7
+  "lastEnd": "2026-12-05T22:19:57.088Z",
+  "madeLastRun": 6
  },
  "remake": [],
  "sortUnsure": [
@@ -771,6 +767,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T22:19:55.230Z",
+ "updatedAt": "2026-12-05T22:19:57.088Z",
  "sortFailed": {}
 }
