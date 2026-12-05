@@ -1,15 +1,11 @@
 {
  "state": "working",
- "message": "Making General Science / Chapter-5-ANIMAL-LIFE-1 (Class 10, SEBA). 74 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-5-ANIMAL-LIFE-1",
-  "pages": 7,
-  "startedAt": "2026-12-05T18:17:22.835Z"
- },
+ "message": "Finished General Science / Chapter-5-ANIMAL-LIFE-1.",
+ "current": null,
  "totals": {
   "chapters": 88,
-  "done": 13,
-  "pending": 75,
+  "done": 14,
+  "pending": 74,
   "failed": 0,
   "waitingForPhotos": 1,
   "otherFolders": 26,
@@ -17,19 +13,32 @@
   "unsurePhotos": 15
  },
  "next": [
-  "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-5-ANIMAL-LIFE-1",
   "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-7-Skeletal-and-Muscular-System",
   "books/Boards/SEBA/Class-10/Assamese-Medium/social-science/Chapter-2-মহাত্মা-গান্ধী-আৰু-ভাৰতৰ-স্বাধীনতা-সংগ্ৰ",
   "books/Boards/SEBA/Class-10/Assamese-Medium/social-science/Chapter-3-অসমত-ব্ৰিটিছ-বিৰোধী-জাগৰণ-আৰু-কৃষক-বিদ্ৰ",
   "books/Boards/SEBA/Class-10/Assamese-Medium/social-science/Chapter-4-ভাৰতৰ-স্বাধীনতা-আন্দোলন-আৰু-অসমত-জাতীয়-জ",
   "books/Boards/SEBA/Class-10/Assamese-Medium/social-science/Chapter-5-ভাৰত-আৰু-উত্তৰ-পূৰ্বাঞ্চলৰ-সাংস্কৃতিক-ঐত",
   "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-1-আমাৰ-চাৰিওকাষৰ-বস্তুবোৰ",
-  "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-2"
+  "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-2",
+  "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-3-অণু-আৰু-পৰমাণু"
  ],
  "waiting": [
   "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-8-NERVOUS-SYSTEM"
  ],
  "recent": [
+  {
+   "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-5-ANIMAL-LIFE-1",
+   "at": "2026-12-05T18:20:25.673Z",
+   "result": "done",
+   "title": "মৌলৰ পৰ্যাবৃত্ত শ্ৰেণীবিভাজন",
+   "words": 23,
+   "questions": 23,
+   "unclear": 0,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 183,
+   "check": ""
+  },
   {
    "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-4-Rocks-and-Minerals",
    "at": "2026-12-05T18:16:48.636Z",
@@ -285,6 +294,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T18:17:22.835Z",
+ "updatedAt": "2026-12-05T18:20:26.667Z",
  "sortFailed": {}
 }
