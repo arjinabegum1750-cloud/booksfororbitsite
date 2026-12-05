@@ -1,0 +1,1754 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>BooksForOrbit</title>
+<style>
+:root{--bg:#eef0f6;--c:#fff;--c2:#f6f7fb;--t:#171c2e;--m:#5d667c;--a:#3a3fd8;--on:#fff;--w:#f2a516;--wt:#946000;--b:#d9dded;--r:#c0392b;--ok:#1b7f55;--side:#151934;--side-t:#c4c9ea;--side-h:#242952}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1019;--c:#171a28;--c2:#1d2133;--t:#eceef7;--m:#98a0b8;--a:#8e92ff;--on:#0e1019;--w:#f2b53a;--wt:#f2b53a;--b:#2b3046;--r:#ff7b6b;--ok:#4cc38a;--side:#0a0c15;--side-t:#aab0d0;--side-h:#1a1e33}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Noto Sans",sans-serif;background:var(--bg);color:var(--t)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.side :focus-visible{outline-color:var(--w)}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;background:var(--side);color:var(--side-t);display:flex;flex-direction:column;padding:16px 12px 12px;gap:4px;z-index:30}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 10px 20px;color:#fff;font-size:17px}
+.mark{width:26px;height:26px;border-radius:50%;border:4px solid var(--w);position:relative;flex:none}
+.mark::after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#fff;top:-6px;right:-1px}
+.ni{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;color:var(--side-t);cursor:pointer;text-align:left;position:relative}
+.ni:hover,.ni.on{background:var(--side-h);color:#fff}
+.ni.on::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:4px;border-radius:0 4px 4px 0;background:var(--w)}
+.ni>span:not(.i){flex:1;line-height:1.25}
+.cnt{font-style:normal;font-size:12px;background:rgba(255,255,255,.12);padding:1px 8px;border-radius:99px}
+.sfoot{margin-top:auto;display:flex;align-items:center;gap:8px;padding:12px 4px 0;border-top:1px solid rgba(255,255,255,.09)}
+.conn{flex:1;min-width:0;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ico{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;border:0;background:none;cursor:pointer;flex:none}
+.gear{color:var(--side-t)}
+.gear:hover,.gear.on{background:var(--side-h);color:#fff}
+.i{display:inline-grid;place-items:center;flex:none}
+.mainw{min-width:0}
+.top{display:flex;align-items:center;gap:10px;padding:14px 24px;background:var(--c);border-bottom:1px solid var(--b);position:sticky;top:0;z-index:20}
+.top h1{margin:0;font-size:18px}
+.menu{display:none;color:var(--t)}
+main{max-width:1040px;margin:0 auto;padding:22px 24px 90px}
+.scrim{display:none}
+@media(max-width:860px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .side{position:fixed;left:0;top:0;bottom:0;width:260px;transform:translateX(-100%);visibility:hidden;transition:transform .2s,visibility .2s}
+ .nav-open .side{transform:none;visibility:visible}
+ .menu{display:inline-grid}
+ .top{padding:10px 14px}
+ main{padding:16px 14px 90px}
+ .nav-open .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:25}
+}
+@media(prefers-reduced-motion:reduce){.side{transition:none}}
+.pn{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:18px;margin-bottom:16px}
+.pn h2{margin:0 0 4px;font-size:16px}
+.sub{margin:0 0 14px;color:var(--m);font-size:13px}
+.mut{color:var(--m)}
+.sec{margin:20px 0 8px;font-size:15px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.tile{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:14px 16px}
+.tile b{display:block;font-size:26px;line-height:1.15}
+.tile span{color:var(--m);font-size:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.bar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--b);margin-top:4px}
+.bar i{display:block;background:var(--ok)}
+.rows>.row:first-child{border-top:0}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--b)}
+.tx{flex:1;min-width:0}
+.tx b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tx small{display:block;color:var(--m);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;background:var(--c2);color:var(--m);border:1px solid var(--b);white-space:nowrap}
+.st.ok{color:var(--ok);border-color:currentColor}
+.st.warn{color:var(--wt);border-color:currentColor}
+.st.bad{color:var(--r);border-color:currentColor}
+.p,.g,.dg{border-radius:9px;padding:8px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;border:1px solid transparent}
+button.p{background:var(--a);color:var(--on)}
+button.g{background:none;border-color:var(--b);color:var(--t)}
+button.g:hover{background:var(--c2)}
+button.dg{background:none;border-color:var(--b);color:var(--r)}
+a.g{text-decoration:none;color:var(--t);border:1px solid var(--b)}
+a.g:hover{background:var(--c2)}
+button:disabled{opacity:.55;cursor:default}
+.bt{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.in{width:100%;padding:9px 10px;border:1px solid var(--b);border-radius:9px;background:var(--c);color:var(--t)}
+textarea.in{resize:vertical}
+.f{display:block;font-size:13px;color:var(--m);margin:0 0 4px}
+.fl{display:block}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.fg .full{grid-column:1/-1}
+.crumb{font-size:13px;color:var(--m);margin-bottom:14px}
+.crumb a{color:var(--a);text-decoration:underline}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:14px;cursor:pointer;text-align:left;color:var(--t)}
+.card:hover{border-color:var(--a)}
+.card.add{border-style:dashed;color:var(--a)}
+.empty{color:var(--m);padding:18px;border:1px dashed var(--b);border-radius:12px;text-align:center}
+.ph{position:relative;background:var(--c);border:1px solid var(--b);border-radius:8px;overflow:hidden}
+.ph img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:var(--b)}
+.ph span{display:block;font-size:12px;padding:4px 8px;color:var(--m)}
+.ph button{position:absolute;top:4px;right:4px;background:var(--r);color:#fff;border:0;border-radius:6px;padding:2px 8px;cursor:pointer}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:12px}
+.pg:empty{display:none}
+.th{position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--b)}
+.th img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.th button{position:absolute;top:3px;right:3px;width:22px;height:22px;border:0;border-radius:50%;background:rgba(0,0,0,.68);color:#fff;cursor:pointer;line-height:1}
+textarea.ed{width:100%;min-height:260px;padding:9px;border:1px solid var(--b);border-radius:9px;background:var(--c);color:var(--t);font:14px/1.5 system-ui,"Noto Sans Bengali",sans-serif;margin:8px 0}
+.kc{border:1px solid var(--b);border-radius:14px;background:var(--c);padding:16px;margin-bottom:14px}
+.kc.off{opacity:.72}
+.kh{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.kh .in{font-weight:600;flex:1;min-width:0}
+.kf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.kf .info{flex:1;min-width:180px;font-size:13px;color:var(--m)}
+.pw{display:flex;gap:6px}
+.sw{position:relative;display:inline-block;width:42px;height:24px;flex:none}
+.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1;width:100%;height:100%}
+.sw span{position:absolute;inset:0;background:var(--b);border-radius:99px;transition:background .15s}
+.sw span::after{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw input:checked+span{background:var(--ok)}
+.sw input:checked+span::after{transform:translateX(18px)}
+.sw input:focus-visible+span{outline:2px solid var(--a);outline-offset:2px}
+.chk{display:flex;align-items:center;gap:12px}
+.msgs{display:flex;flex-direction:column;gap:10px;padding:4px 0 14px;min-height:260px}
+.bub{max-width:min(88%,660px);padding:10px 13px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bub.u{align-self:flex-end;background:var(--a);color:var(--on);border-bottom-right-radius:4px}
+.bub.m{align-self:flex-start;background:var(--c2);border:1px solid var(--b);border-bottom-left-radius:4px}
+.bub.e{align-self:flex-start;border:1px solid var(--r);color:var(--r)}
+.bf{display:flex;align-items:center;gap:10px;margin-top:8px;white-space:normal}
+.bf small{color:var(--m);flex:1}
+.bf button{border:0;background:none;color:var(--a);cursor:pointer;padding:2px 4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.comp{position:sticky;bottom:0;background:var(--c);border-top:1px solid var(--b);padding-top:12px}
+.crow{display:flex;gap:8px;align-items:flex-end}
+.crow textarea{flex:1;min-width:0;min-height:42px;max-height:160px;resize:none}
+details.dt{margin-bottom:12px}
+details.dt summary{cursor:pointer;color:var(--a);font-size:14px}
+#st{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));pointer-events:none;transform:translateX(-50%);max-width:min(92vw,560px);background:var(--t);color:var(--bg);padding:10px 16px;border-radius:10px;display:none;z-index:50;font-size:14px}
+.pw .in{min-width:0}
+.pw .g{white-space:nowrap}
+.qb{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:9px 24px;background:var(--c2);border-bottom:1px solid var(--b);font-size:13px;color:var(--wt)}
+.qb[hidden]{display:none}
+.qb span{flex:1;min-width:200px}
+.th.wait img{opacity:.6}
+.ph.sel{outline:3px solid var(--a)}
+.ph.selm{cursor:pointer}
+.ph .ck{position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.45);color:#fff;display:grid;place-items:center;font-size:14px;line-height:1}
+.ph.sel .ck{background:var(--a);color:var(--on)}
+.sg{border:1px solid var(--b);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--c2)}
+.th .tg{position:absolute;left:0;right:0;bottom:0;font-size:11px;text-align:center;background:rgba(0,0,0,.62);color:#fff;padding:1px 0}
+@media(max-width:860px){.qb{padding:9px 14px}}
+.pv{display:block;width:100%;height:420px;border:1px solid var(--b);border-radius:9px;background:#fff;margin-top:12px}
+.fchip{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--b);border-radius:10px;background:var(--c2);margin-bottom:12px}
+.note{font-size:13px;color:var(--wt);margin:0 0 12px}
+.fchip .tx b{white-space:normal;overflow-wrap:anywhere}
+</style></head><body>
+<div class="app" id="app">
+ <aside class="side" id="side">
+  <div class="brand"><span class="mark"></span><b>BooksForOrbit</b></div>
+  <nav id="nav" aria-label="Main"></nav>
+  <div class="sfoot"><div class="conn" id="conn"></div><button class="ico gear" id="gear" aria-label="Settings" title="Settings"></button></div>
+ </aside>
+ <div class="scrim" id="scrim"></div>
+ <div class="mainw">
+  <header class="top"><button class="ico menu" id="burger" aria-label="Open menu"></button><h1 id="ptitle"></h1></header>
+  <div class="qb" id="qb" role="status" hidden></div>
+  <main id="v"></main>
+ </div>
+</div>
+<div id="st" role="status"></div>
+<script>
+const G={"Boards":["SEBA","CBSE"],"Schools":["Nashib Ali Academy","Popular Academy","Halimon Nessa Academy"]};
+const MED=["English Medium","Assamese Medium"];
+const CLASSES=Array.from({length:12},(_,i)=>"Class "+(i+1));
+const $=id=>document.getElementById(id);
+function h(t,a,...k){
+  const e=document.createElement(t);
+  if(a)for(const n in a){const v=a[n];if(v==null||v===false)continue;
+    if(n==="class")e.className=v;else if(n==="html")e.innerHTML=v;
+    else if(n.slice(0,2)==="on")e[n]=v;else if(n==="value")e.value=v;
+    else e.setAttribute(n,v===true?"":v)}
+  for(const c of k.flat(2))if(c!=null&&c!==false)e.append(c.nodeType?c:document.createTextNode(c));
+  return e;
+}
+const IC={
+ dash:'<path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"/>',
+ lib:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/>',
+ key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+ menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+ cam:'<path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/>',
+ img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
+ up:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+ send:'<path d="M4 12l16-8-6 16-3-7z"/>',
+ down:'<path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+ spark:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+ pin:'<path d="M9 4h6l-1 6 3 3H7l3-3z"/><path d="M12 13v7"/>',
+ caretu:'<path d="M6 15l6-6 6 6"/>',
+ caretd:'<path d="M6 9l6 6 6-6"/>',
+ file:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/>'
+};
+const ic=(n,s=18)=>h("span",{class:"i",html:`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`});
+
+function defaultModel(){
+  if(S.pins&&S.pins.length)return S.pins[0];
+  const l=(S.models&&S.models.list)||[];
+  const f=l.find(m=>m.id==="gemini-flash-latest")||l.find(m=>/-flash$/.test(m.id));
+  return f?f.id:"gemini-2.5-flash";
+}
+function newKey(label,key,model){
+  return{id:"k"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),label:label,key:key||"",model:model||defaultModel(),temp:0,maxTokens:32000,enabled:true,st:{used:0,day:"",last:"",err:"",cool:0,bad:false}};
+}
+let S={};try{S=JSON.parse(localStorage.getItem("bfo")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("bfo",JSON.stringify(S))}catch(e){}}
+if(!Array.isArray(S.keys)){S.keys=[];if(S.gem)S.keys.push(newKey("Gemini key 1",S.gem,S.model))}
+delete S.gem;delete S.model;
+S.keys.forEach(k=>{k.st=k.st||{used:0,day:"",last:"",err:"",cool:0,bad:false}});
+S.rotate=S.rotate||"auto";if(S.history===undefined)S.history=true;
+if(S.orbitRepo===undefined)S.orbitRepo="https://github.com/aminulislamsikandar-lang/orbit-firebase";save();
+
+const ready=()=>!!(S.token&&S.owner&&S.repo);
+let view=ready()?"dash":"set",P=[],rid=0;
+const TITLES={up:"Uploads",store:"Store",dash:"Dashboard",lib:"Library",chat:"Chatbot",ref:"Reference & Incomplete Files",auto:"Auto AI",keys:"API keys",set:"Settings"};
+let stT;
+const say=(m,ms)=>{const e=$("st");clearTimeout(stT);e.textContent=m;e.style.display=m?"block":"none";if(m&&ms)stT=setTimeout(()=>{e.style.display="none"},ms)};
+const slug=s=>s.trim().replace(/[\/\\?#%]+/g,"").replace(/\s+/g,"-");
+const nm=s=>String(s).replace(/-/g," ");
+const base=()=>"books/"+P.map(slug).join("/");
+const api=p=>`https://api.github.com/repos/${S.owner}/${S.repo}/contents/${p.split("/").map(encodeURIComponent).join("/")}`;
+function gh(p,o={},raw){
+  const get=!o.method||o.method==="GET";
+  return fetch(api(p)+(get?"?ref="+encodeURIComponent(S.branch||"main"):""),{...o,...(get?{cache:"no-store"}:{}),headers:{
+    Authorization:"Bearer "+S.token,
+    Accept:raw?"application/vnd.github.raw+json":"application/vnd.github+json",
+    ...(o.body?{"Content-Type":"application/json"}:{})}});
+}
+function cacheLs(p,a){
+  S.lsc=S.lsc||{};
+  S.lsc[p]=a.map(x=>({name:x.name,path:x.path,sha:x.sha,type:x.type}));
+  save();
+}
+/* strict=true: never fall back to the saved copy (used when uploading) */
+async function ls(p,strict){
+  let r;
+  try{r=await gh(p)}
+  catch(e){const c=!strict&&S.lsc&&S.lsc[p];if(c)return c;throw e}
+  if(r.status===404){cacheLs(p,[]);return[]}
+  if(!r.ok)throw new Error("GitHub error "+r.status+" - check Settings");
+  const d=await r.json(),a=Array.isArray(d)?d:[];cacheLs(p,a);return a;
+}
+/* write with automatic wait-and-retry when GitHub says "slow down" */
+async function ghw(p,o){
+  for(let a=0;;a++){
+    const r=await gh(p,o);
+    if(r.ok)return r;
+    let m="";try{m=(await r.clone().json()).message||""}catch(e){}
+    const rate=(r.status===403||r.status===429)&&/rate limit|abuse|secondary|too many/i.test(m);
+    if((rate||r.status>=500||r.status===409)&&a<6){
+      let w=+r.headers.get("retry-after")||0;if(!w)w=rate?60:3*(a+1);
+      for(let t=Math.min(w,120);t>0;t--){say((rate?"GitHub asked to slow down. ":"GitHub is busy. ")+"Continuing in "+t+" s...");await sleep(1000)}
+      continue;
+    }
+    throw new Error(m||String(r.status));
+  }
+}
+async function put(p,b64,msg,sha){
+  await ghw(p,{method:"PUT",body:JSON.stringify({message:msg,content:b64,branch:S.branch||"main",...(sha?{sha}:{})})});
+}
+async function del(p,sha){
+  await ghw(p,{method:"DELETE",body:JSON.stringify({message:"Delete "+p,sha,branch:S.branch||"main"})});
+}
+/* many changes in ONE commit: changes = [{path, sha}] where sha=null deletes the file.
+   An existing file's sha at a new path moves it without uploading again. */
+async function commitTree(changes,msg){
+  const br=S.branch||"main",bp=br.split("/").map(encodeURIComponent).join("/");
+  const H={Authorization:"Bearer "+S.token,Accept:"application/vnd.github+json","Content-Type":"application/json"};
+  const R=p=>`https://api.github.com/repos/${S.owner}/${S.repo}/git/${p}`;
+  const j=async r=>{const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||("GitHub error "+r.status));return d};
+  const ref=await j(await fetch(R("ref/heads/"+bp),{headers:H,cache:"no-store"}));
+  const head=ref.object.sha;
+  const cm=await j(await fetch(R("commits/"+head),{headers:H,cache:"no-store"}));
+  const tr=await j(await fetch(R("trees"),{method:"POST",headers:H,body:JSON.stringify({base_tree:cm.tree.sha,tree:changes.map(c=>({path:c.path,mode:"100644",type:"blob",sha:c.sha||null}))})}));
+  const nc=await j(await fetch(R("commits"),{method:"POST",headers:H,body:JSON.stringify({message:msg,tree:tr.sha,parents:[head]})}));
+  await j(await fetch(R("refs/heads/"+bp),{method:"PATCH",headers:H,body:JSON.stringify({sha:nc.sha})}));
+}
+async function tree(){
+  const r=await fetch(`https://api.github.com/repos/${S.owner}/${S.repo}/git/trees/${encodeURIComponent(S.branch||"main")}?recursive=1`,{headers:{Authorization:"Bearer "+S.token,Accept:"application/vnd.github+json"}});
+  if(!r.ok)throw new Error("GitHub error "+r.status+" - check Settings");
+  return r.json();
+}
+const u8b64=t=>{const by=new TextEncoder().encode(t);let s="";for(let i=0;i<by.length;i+=8192)s+=String.fromCharCode.apply(null,by.subarray(i,i+8192));return btoa(s)};
+const blobB64=bl=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(",")[1]);fr.readAsDataURL(bl)});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"-"+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())};
+const today=()=>new Date().toDateString();
+let lastFinish="";
+
+const GORBIT=`You are preparing one chapter of a school textbook for the Orbit study app. The photos below are every page of the chapter, in order. First read the printed text on each page (it may be Assamese, Bengali, English or Hindi), then make the chapter content in Orbit's format and return only JSON.
+Rules:
+- title: the chapter title exactly as printed, in the book's language.
+- kind: the type of chapter, or the exercise heading, in the book's own words. Examples: "ইতিহাস (History)", "Exercise (প্ৰশ্নাৱলী)".
+- words: 20 to 50 important terms from the chapter. term = the word in the book's language, meaning = a short English meaning.
+- context: hidden study notes for an AI tutor, written in English in your own words (do not copy long sentences from the book). Cover key definitions, names, dates, places, formulas, causes and results in the order of the chapter, and the facts needed to answer the exercise questions. Keep important names and terms in the book's script. 300 to 1200 words.
+- sections: copy the exercises of the chapter exactly as printed, in the book's language. One section per exercise heading (for example "অনুশীলনী" or "Exercise 1.1"). For each question: no = the number printed in the book, label = how it is printed (for example "1." or "Q1." or "A1."), text = the question text including the marks in brackets as printed. If a question has sub-questions (ক, খ, গ or i, ii, iii or a, b, c), put each one as a separate string in parts, keeping its letter. For choose-the-answer questions keep the options on the same line as the item. Do not answer the questions. Do not translate. If the chapter has no exercises, return sections as an empty list.
+- Read the photos carefully. If a word is unreadable, write [unclear] instead of guessing.
+- Do not invent facts that are not in the pages.
+Example of the style (Class 7 Social Science, Assamese medium):
+words: [{"term":"অৱদান","meaning":"contribution"},{"term":"বুৰঞ্জী","meaning":"Buranji (chronicle)"}]
+context: "Chapter 1: Ahom rule in Assam from the 13th to the 16th century. Arrival: early 13th century, over the Pangsau pass. Sukapha (চুকাফা, 1228-1268), founder: started from Maolung with 8 nobles and about 9000 people; set up the capital at Charaideo in 1253; created the offices Borgohain and Burhagohain. ..."
+sections: [{"title":"অনুশীলনী","questions":[{"no":1,"label":"1.","text":"সম্পূৰ্ণ বাক্যত উত্তৰ দিয়া : (১×১০=১০)","parts":["ক) আহোমসকলে কোন পথেদি অসমত প্ৰবেশ কৰিছিল?","খ) ..."]},{"no":2,"label":"2.","text":"ৰাজ্য শাসনৰ সুবিধাৰ বাবে চুহুংমুঙে কি কি স্থানীয় শাসনকৰ্তাৰ পদবী সৃষ্টি কৰিছিল? (৩)"}]}]
+
+The page photos follow, in order.
+`;
+const ORBIT_SCHEMA={type:"OBJECT",properties:{title:{type:"STRING"},kind:{type:"STRING"},
+  words:{type:"ARRAY",items:{type:"OBJECT",properties:{term:{type:"STRING"},meaning:{type:"STRING"}},required:["term","meaning"]}},
+  context:{type:"STRING"},
+  sections:{type:"ARRAY",items:{type:"OBJECT",properties:{title:{type:"STRING"},questions:{type:"ARRAY",items:{type:"OBJECT",properties:{no:{type:"INTEGER"},label:{type:"STRING"},text:{type:"STRING"},parts:{type:"ARRAY",items:{type:"STRING"}}},required:["no","text"]}}},required:["title","questions"]}}},
+  required:["title","kind","words","context","sections"]};
+const js=x=>JSON.stringify(x);
+const tpl=t=>"`"+t.replace(/\\/g,"\\\\").replace(/`/g,"\\`").replace(/\$\{/g,"\\${")+"`";
+function orbitJs(o,no,pre){
+  const L=[];
+  L.push(`// Chapter ${no} for Orbit, made by BooksForOrbit with Gemini from this folder's page photos.`);
+  L.push(`// Check the questions against the book, then paste this object into the chapters array of the course file in orbit-firebase${S.orbitRepo?" ("+S.orbitRepo+")":""}.`);
+  L.push(`{`);
+  L.push(`  no: ${no}, title: ${js(o.title)}, kind: ${js(o.kind)},`);
+  L.push(`  words: [`);
+  (o.words||[]).forEach((w,i,a)=>L.push(`    [${js(w.term)}, ${js(w.meaning)}]${i<a.length-1?",":""}`));
+  L.push(`  ],`);
+  L.push(`  context: ${tpl(o.context||"")},`);
+  L.push(`  sections: [`);
+  (o.sections||[]).forEach((sc,si,sa)=>{
+    L.push(`    { title: ${js(sc.title)}, questions: [`);
+    (sc.questions||[]).forEach((q,qi,qa)=>{
+      const id=pre+(si?"s"+(si+1)+"-":"")+q.no;
+      const f=[`id: ${js(id)}`,`no: ${q.no}`,`label: ${js(q.label||q.no+".")}`,`text: ${js(q.text)}`];
+      if(q.parts&&q.parts.length)f.push(`parts: [${q.parts.map(js).join(", ")}]`);
+      L.push(`      { ${f.join(", ")} }${qi<qa.length-1?",":""}`);
+    });
+    L.push(`    ] }${si<sa.length-1?",":""}`);
+  });
+  L.push(`  ]`);
+  L.push(`},`);
+  return L.join("\n")+"\n";
+}
+
+
+/* ---------- API keys: state, rotation, calls ---------- */
+function keyState(k){if(!k.enabled)return"off";if(!k.key)return"empty";if(k.st.bad)return"bad";if(k.st.modelBad&&k.st.modelBad===k.model)return"model";if(k.st.cool>Date.now())return"cool";return"ok"}
+const STL={model:["Model gone","bad"],ok:["Ready","ok"],off:["Off",""],empty:["No key",""],bad:["Rejected","bad"],cool:["At limit","warn"]};
+function pill(k){const s=STL[keyState(k)];return h("span",{class:"st "+s[1]},s[0])}
+const usedToday=k=>k.st.day===today()?k.st.used:0;
+const okKey=k=>k.enabled&&k.key&&!k.st.bad&&!(k.st.modelBad&&k.st.modelBad===k.model);
+function usable(){
+  const now=Date.now();
+  const l=S.keys.filter(okKey);
+  if(S.rotate==="one"){const k=l.find(x=>x.id===S.pick)||l[0];return k?[k]:[]}
+  return l.filter(k=>!(k.st.cool>now));
+}
+function setMode(val){if(val==="auto"){S.rotate="auto"}else{S.rotate="one";S.pick=val}save();chrome()}
+function fillMode(sel){
+  sel.replaceChildren(h("option",{value:"auto"},"Ask me before switching to the next key"),...S.keys.map(k=>h("option",{value:k.id},"Only "+k.label+" ("+k.model+")")));
+  sel.value=S.rotate==="one"&&S.keys.some(k=>k.id===S.pick)?S.pick:"auto";
+}
+function modelList(){return(S.models&&S.models.list)||[{id:"gemini-2.5-flash",name:"Gemini 2.5 Flash"},{id:"gemini-2.5-pro",name:"Gemini 2.5 Pro"},{id:"gemini-2.5-flash-lite",name:"Gemini 2.5 Flash-Lite"}]}
+function fillModels(sel,k){
+  const l=modelList(),pins=S.pins||[];
+  const byId={};l.forEach(m=>{byId[m.id]=m});
+  const nm=m=>m.name&&m.name!==m.id?m.name+" ("+m.id+")":m.id;
+  const mk=m=>h("option",{value:m.id},nm(m)+(m.gone?" (no longer listed)":""));
+  const pinned=pins.map(id=>byId[id]||{id:id,name:id,gone:!!S.models});
+  const shown=new Set(),kids=[];
+  if(pinned.length){kids.push(h("optgroup",{label:"Pinned"},...pinned.map(mk)));pinned.forEach(m=>shown.add(m.id))}
+  if(!S.onlyPinned||!pinned.length){
+    const rest=l.filter(m=>!pins.includes(m.id));
+    kids.push(h("optgroup",{label:pinned.length?"All other models":"All models"},...rest.map(mk)));rest.forEach(m=>shown.add(m.id));
+  }
+  if(!shown.has(k.model))kids.unshift(h("option",{value:k.model},k.model+(byId[k.model]?"":(S.models?" (no longer listed)":""))));
+  sel.replaceChildren(...kids);sel.value=k.model;
+}
+async function loadModels(k,force){
+  if(!force&&S.models&&S.models.list.length&&Date.now()-S.models.at<864e5)return S.models.list;
+  const out=[];let tok="";
+  for(let i=0;i<5;i++){
+    const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000"+(tok?"&pageToken="+encodeURIComponent(tok):""),{headers:{"x-goog-api-key":k.key}});
+    const d=await r.json();
+    if(!r.ok)throw new Error((d.error&&d.error.message)||"Could not load models ("+r.status+")");
+    (d.models||[]).forEach(m=>{
+      const id=String(m.name||"").replace(/^models\//,"");
+      if((m.supportedGenerationMethods||[]).includes("generateContent")&&/^gemini/.test(id)&&!/tts|image|audio|live|embedding|robotics|computer-use|dictation/i.test(id))out.push({id:id,name:m.displayName||id});
+    });
+    tok=d.nextPageToken;if(!tok)break;
+  }
+  if(!out.length)throw new Error("This key returned no usable models.");
+  out.sort((a,b)=>(/preview|exp/.test(a.id)-/preview|exp/.test(b.id))||b.id.localeCompare(a.id));
+  S.models={at:Date.now(),list:out};save();return out;
+}
+async function callKey(k,parts,cfg,ms){
+  const url="https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(k.model||"gemini-2.5-flash")+":generateContent";
+  const payload={contents:Array.isArray(parts)?[{parts}]:parts.contents,generationConfig:{temperature:+k.temp||0,maxOutputTokens:+k.maxTokens||32000,...cfg}};
+  if(!Array.isArray(parts)&&parts.system)payload.systemInstruction={parts:[{text:parts.system}]};
+  const body=JSON.stringify(payload);
+  let g,d;
+  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),ms||300000);
+  try{g=await fetch(url,{method:"POST",signal:ac.signal,headers:{"Content-Type":"application/json","x-goog-api-key":k.key},body});d=await g.json()}
+  catch(e){clearTimeout(tm);const to=!!e&&e.name==="AbortError";k.st.err=to?"No answer in time":"Network error";k.st.cool=Date.now()+15000;save();const er=new Error(k.label+": "+(to?"no answer in time. Check your internet or try again":"network error"));er.retry=true;throw er}
+  clearTimeout(tm);
+  if(g.ok){
+    if(k.st.day!==today()){k.st.day=today();k.st.used=0}
+    k.st.used++;k.st.err="";k.st.cool=0;k.st.bad=false;k.st.last=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});save();
+    lastFinish=(d.candidates&&d.candidates[0]&&d.candidates[0].finishReason)||"";
+    return((d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts)||[]).map(x=>x.text||"").join("");
+  }
+  const msg=(d&&d.error&&d.error.message)||String(g.status);
+  const er=new Error(k.label+": "+msg);
+  if(g.status===429){k.st.cool=Date.now()+60000;k.st.err="Rate limit or quota reached";er.retry=true}
+  else if(g.status>=500){k.st.cool=Date.now()+20000;k.st.err="Gemini is busy";er.retry=true;er.busy=true}
+  else if(g.status===404){k.st.modelBad=k.model;k.st.err="Model not available";er.retry=true}
+  else if(g.status===401||g.status===403||/API key/i.test(msg)){k.st.bad=true;k.st.err="Key rejected";er.retry=true}
+  else k.st.err=msg.slice(0,140);
+  save();throw er;
+}
+async function gemRun(parts,cfg,ms){
+  if(!S.keys.some(k=>k.enabled&&k.key))throw new Error("Add an API key first. Open API keys in the sidebar.");
+  let last="",tried=0;
+  for(let round=0;round<2;round++){
+    if(round>0&&S.rotate==="one")break;
+    const list=usable();
+    if(!tried&&S.rotate!=="one"&&list.length){const first=S.keys.find(okKey);if(first&&list[0]!==first&&!confirm(first.label+" is at its limit for now ("+(first.st.err||"limit")+").\n\nUse "+list[0].label+" instead?"))throw new Error(first.label+" is at its limit. Wait a minute, or pick another key on the API keys page.")}
+    if(!list.length){
+      if(S.rotate==="one")throw new Error("The selected key is not available. Pick another key or switch to Automatic.");
+      const live=S.keys.filter(okKey);
+      if(!live.length)throw new Error(last||"All API keys were rejected. Check them on the API keys page.");
+      const soon=Math.min(...live.map(k=>k.st.cool||0))-Date.now();
+      throw new Error("All keys are at their limit. Try again in about "+Math.max(1,Math.ceil(soon/1000))+" seconds, or add another key.");
+    }
+    for(const k of list){
+      if(tried&&!confirm("The previous key could not be used ("+last+").\n\nUse "+k.label+" instead?"))throw new Error(last||"Stopped. No other key was used.");
+      tried++;
+      for(let a=0;;a++){
+        try{say("Gemini ("+k.label+") is working. This can take a few minutes...");const tx=await callKey(k,parts,cfg,ms);return{text:tx,key:k,finish:lastFinish}}
+        catch(e){
+          last=e.message;
+          if(e.busy&&a<3){for(let t=[10,20,40][a];t>0;t--){say(k.label+" is busy (high demand). Trying the same key again in "+t+" s...");await sleep(1000)}continue}
+          if(!e.retry)throw e;
+          break;
+        }
+      }
+    }
+  }
+  throw new Error(last||"No key could complete the request.");
+}
+async function makeOrbit(items,all,dir,no,pre,extra){
+  const parts=[{text:GORBIT}];
+  if(extra)parts.push({text:"Extra instructions from the editor (follow them unless they conflict with the rules above):\n"+extra});
+  let total=0;
+  for(let i=0;i<items.length;i++){
+    say(`Loading page photo ${i+1} of ${items.length}...`);
+    const r=await gh(items[i].path,{},true);
+    if(!r.ok)throw new Error("Could not load "+items[i].name);
+    const b64=await blobB64(await r.blob());
+    total+=b64.length;
+    if(total>15000000)throw new Error("Too many photos for one request (about "+i+" pages fit). Split this chapter into two folders.");
+    parts.push({text:"--- Page "+(i+1)+" ("+items[i].name+") ---"});
+    parts.push({inline_data:{mime_type:/png/i.test(items[i].name)?"image/png":/webp/i.test(items[i].name)?"image/webp":"image/jpeg",data:b64}});
+  }
+  const res=await gemRun(parts,{responseMimeType:"application/json",responseSchema:ORBIT_SCHEMA});
+  let o;try{o=JSON.parse(res.text)}catch(e){throw new Error("Gemini's answer was cut off or not valid. Try again, use fewer pages, or raise Max output tokens for this key.")}
+  if(!o.title)throw new Error("Gemini returned no chapter. Try again.");
+  const file=orbitJs(o,no,pre);
+  const old=all.find(x=>x.name==="orbit-chapter.js");
+  say("Saving to "+dir+"...");
+  if(S.history!==false&&old){
+    try{
+      const hl=await ls(dir+"/history");
+      if(!hl.length){const r=await gh(old.path,{},true);if(r.ok)await put(dir+"/history/orbit-chapter-earlier.js",u8b64(await r.text()),"Keep earlier Orbit chapter version for "+dir)}
+    }catch(e){}
+  }
+  await put(dir+"/orbit-chapter.js",u8b64(file),"Add Orbit chapter file for "+dir+" ("+res.key.label+")",old&&old.sha);
+  if(S.history!==false){
+    try{await put(dir+"/history/orbit-chapter-"+stamp()+".js",u8b64(file),"Save Orbit chapter version for "+dir)}
+    catch(e){say("Chapter saved, but the version copy failed: "+e.message)}
+  }
+  return res.key;
+}
+async function shrinkBlob(f){
+  let b;try{b=await createImageBitmap(f,{imageOrientation:"from-image"})}catch(e){b=await createImageBitmap(f)}
+  const k=Math.min(1,1800/Math.max(b.width,b.height));
+  const c=document.createElement("canvas");c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);
+  c.getContext("2d").drawImage(b,0,0,c.width,c.height);
+  if(b.close)b.close();
+  return new Promise(r=>c.toBlob(r,"image/jpeg",.82));
+}
+async function shrinkTo(bl,max,q){
+  const b=await createImageBitmap(bl);
+  const k=Math.min(1,max/Math.max(b.width,b.height));
+  const c=document.createElement("canvas");c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);
+  c.getContext("2d").drawImage(b,0,0,c.width,c.height);
+  if(b.close)b.close();
+  return new Promise(r=>c.toBlob(r,"image/jpeg",q));
+}
+const isPhotoView=()=>P.length===6||(P.length===5&&P[4]==="All");
+const dlBlob=(name,bl)=>{const a=h("a",{href:URL.createObjectURL(bl),download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),8000)};
+async function dlFile(it){try{say("Preparing download...");const r=await gh(it.path,{},true);if(!r.ok)throw new Error("Could not load "+it.name);dlBlob(it.name,await r.blob());say("Downloaded "+it.name,3000)}catch(e){say(e.message)}}
+const shrink=async f=>blobB64(await shrinkBlob(f));
+
+/* ---------- offline photo queue ----------
+   Photos are kept in IndexedDB on this device. Once they are marked "queued"
+   they upload by themselves whenever internet is available. */
+let Q=[],qdb=null,syncing=false,qErr="",qHook=null,qseq=0,memId=0,qProg="",qCur=null,qRetry=0,qRetryAt=0,qRetryT=null,qLog=[],qMode=(()=>{try{return localStorage.getItem("bfo-qmode")==="manual"?"manual":"auto"}catch(e){return"auto"}})();
+function qOpen(){return qdb||(qdb=new Promise((res,rej)=>{
+  if(!window.indexedDB){rej(new Error("IndexedDB not available"));return}
+  const r=indexedDB.open("bfo-queue",1);
+  r.onupgradeneeded=()=>r.result.createObjectStore("q",{keyPath:"id",autoIncrement:true});
+  r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);
+}))}
+async function qTx(mode,fn){
+  const d=await qOpen();
+  return new Promise((res,rej)=>{const t=d.transaction("q",mode);const rq=fn(t.objectStore("q"));t.oncomplete=()=>res(rq&&rq.result);t.onerror=t.onabort=()=>rej(t.error)});
+}
+const qAll=()=>qTx("readonly",s=>s.getAll());
+const qAdd=r=>qTx("readwrite",s=>s.add(r));
+const qSet=r=>{const c={...r};delete c.url;return qTx("readwrite",s=>s.put(c))};
+const qDel=id=>qTx("readwrite",s=>s.delete(id));
+const qReady=qAll().then(l=>{Q=l;qseq=Math.max(0,...Q.map(r=>r.seq||0));Q.forEach(r=>{if(!r.seq)r.seq=++qseq})}).catch(()=>{});
+async function qNew(dir,blob,sha){
+  const r={dir:dir,blob:blob,sha:sha||null,state:"draft",seq:++qseq,t:Date.now()};
+  try{r.id=await qAdd(r)}catch(e){r.id=--memId}
+  Q.push(r);return r;
+}
+async function dropRec(r){
+  if(r.url)URL.revokeObjectURL(r.url);
+  const i=Q.indexOf(r);if(i>=0)Q.splice(i,1);
+  if(r.id>0)try{await qDel(r.id)}catch(e){}
+}
+const nQueued=()=>Q.filter(r=>r.state==="queued").length;
+function qBar(){
+  const b=$("qb");if(!b)return;
+  const n=nQueued(),off=!navigator.onLine;
+  if(!off&&!n&&!syncing){b.hidden=true;return}
+  b.hidden=false;b.replaceChildren();
+  const cnt=n+(n===1?" saved photo":" saved photos");
+  let t;
+  if(syncing)t=qProg||"Uploading saved photos...";
+  else if(off)t="No internet. "+(n?cnt+" stay on this device until you upload them.":"Photos you add are saved on this device. Upload them when internet is back.");
+  else if(qErr)t="Upload paused: "+qErr;
+  else t=cnt+(qMode==="auto"?" waiting. They upload by themselves when internet works.":" waiting. Manual mode: press Upload now.");
+  b.append(h("span",null,t));
+  if(!off&&!syncing&&n)b.append(h("button",{class:"g",onclick:()=>sync(true)},qErr?"Retry":"Upload now"));
+  if(view!=="up")b.append(h("button",{class:"g",onclick:()=>nav("up")},"Open uploads"));
+}
+async function sync(manual){
+  if(syncing||!ready()||!navigator.onLine)return;
+  await qReady;
+  if(manual){qErr="";qRetry=0}clearTimeout(qRetryT);qRetryAt=0;
+  const list=Q.filter(r=>r.state==="queued").sort((a,b)=>a.seq-b.seq);
+  if(!list.length)return;
+  const rs=await repoShas(true),seenR=new Set();let dups=0;
+  for(const r of list.slice()){
+    if(!r.sha)r.sha=await gitSha(r.blob);
+    if(r.sha&&(rs.has(r.sha)||seenR.has(r.sha))){await dropRec(r);list.splice(list.indexOf(r),1);dups++;continue}
+    if(r.sha)seenR.add(r.sha);
+  }
+  if(dups)say(dups+(dups===1?" duplicate photo was skipped.":" duplicate photos were skipped."),5000);
+  if(!list.length){qBar();if(qHook)qHook();return}
+  syncing=true;qErr="";list.forEach(r=>{r.err=""});qBar();
+  let done=0;const total=list.length,dirs=new Set();
+  try{
+    const byDir={};list.forEach(r=>(byDir[r.dir]=byDir[r.dir]||[]).push(r));
+    for(const dir in byDir){
+      const ex=await ls(dir,true);
+      let n=Math.max(0,...ex.map(x=>+((x.name.match(/^page-(\d+)/)||[])[1]||0)))+1;
+      for(const r of byDir[dir]){
+        if(!Q.includes(r))continue;
+        qCur=r;qProg=`Uploading saved photo ${done+1} of ${total}...`;qBar();if(qHook)qHook();
+        const b64=await blobB64(r.blob);
+        for(let tr=0;;tr++){
+          try{await put(`${dir}/page-${String(n).padStart(3,"0")}.jpg`,b64,"Add page "+n+" to "+dir);break}
+          catch(e){if(tr<8&&/sha|already exists/i.test(e.message)){n++;continue}throw e}
+        }
+        qLogAdd(dir,n,r.sha);n++;done++;dirs.add(dir);await dropRec(r);if(qHook)qHook();qBar();
+        if(done<total)await sleep(700);
+      }
+    }
+    say("Done. "+done+(done===1?" saved photo":" saved photos")+" uploaded.",4000);
+    if(done<total)say(done+" of "+total+" uploaded.");
+  }catch(e){
+    const left=Q.filter(r=>r.state==="queued").length;
+    if(qCur&&Q.includes(qCur))qCur.err=(e instanceof TypeError||!navigator.onLine)?"No internet":e.message;
+    if(e instanceof TypeError||!navigator.onLine)say("Internet went away. "+done+" uploaded, "+left+" still saved on this device. Press Upload now when internet is back.",8000);
+    else{qErr=e.message+" ("+done+" uploaded, "+left+" still saved on this device)";say("Upload paused: "+qErr,10000)}
+  }
+  syncing=false;qCur=null;qProg="";shaMap=null;if(done===total)qRetry=0;else if(!qErr)qSchedule();qBar();if(qHook)qHook();
+  const tag=((document.activeElement||{}).tagName)||"";
+  if(done&&view==="lib"&&isPhotoView()&&dirs.has(base())&&!/^(INPUT|TEXTAREA|SELECT)$/.test(tag))render();
+}
+addEventListener("online",()=>{qBar();if(qHook)qHook();if(qMode==="auto"&&nQueued())sync(false)});
+addEventListener("offline",()=>{qBar();if(qHook)qHook()});
+qReady.then(()=>{qBar();if(qMode==="auto"&&nQueued())sync(false)});
+try{if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+
+/* ---------- no duplicate photos ---------- */
+async function gitSha(bl){
+  try{
+    if(!window.crypto||!crypto.subtle)return null;
+    const b=new Uint8Array(await bl.arrayBuffer()),hd=new TextEncoder().encode("blob "+b.length+"\0"),a=new Uint8Array(hd.length+b.length);
+    a.set(hd);a.set(b,hd.length);
+    return[...new Uint8Array(await crypto.subtle.digest("SHA-1",a))].map(x=>x.toString(16).padStart(2,"0")).join("");
+  }catch(e){return null}
+}
+let shaMap=null,shaAt=0;
+async function repoShas(force){
+  if(!force&&shaMap&&Date.now()-shaAt<6e4)return shaMap;
+  const m=new Map();
+  try{
+    const r=await fetch(`https://api.github.com/repos/${S.owner}/${S.repo}/git/trees/${encodeURIComponent(S.branch||"main")}?recursive=1`,{cache:"no-store",headers:{Authorization:"Bearer "+S.token,Accept:"application/vnd.github+json"}});
+    if(r.ok){const d=await r.json();(d.tree||[]).forEach(x=>{if(x.type==="blob"&&/^books\/.+\.(jpe?g|png|webp)$/i.test(x.path))m.set(x.sha,x.path)});shaMap=m;shaAt=Date.now()}
+  }catch(e){}
+  return m;
+}
+
+/* ---------- uploads manager ---------- */
+try{qLog=JSON.parse(localStorage.getItem("bfo-qlog")||"[]")}catch(e){}
+function qLogAdd(dir,n,sha){qLog.unshift({name:"page-"+String(n).padStart(3,"0")+".jpg",dir:dir,sha:sha||null,t:Date.now()});qLog=qLog.slice(0,200);try{localStorage.setItem("bfo-qlog",JSON.stringify(qLog))}catch(e){}}
+function qSchedule(){clearTimeout(qRetryT);qRetryAt=0;if(qMode!=="auto"||qErr||!nQueued())return;const w=[8,16,32,60][Math.min(qRetry,3)];qRetry++;qRetryAt=Date.now()+w*1000;qRetryT=setTimeout(()=>{qRetryAt=0;sync(false)},w*1000)}
+async function upPage(v){
+  await qReady;
+  const box=h("div");v.append(box);
+  const tk=setInterval(()=>{if(view!=="up"){clearInterval(tk);if(qHook===draw)qHook=null;return}if(qRetryAt)draw()},1000);
+  const lab=d=>d.split("/").slice(-3).map(nm).join(" / ");
+  const sm=(n,l)=>h("div",{class:"tile"},h("b",null,String(n)),h("span",null,l));
+  function draw(){
+    const wait=Q.filter(r=>r.state==="queued"||r.state==="draft").sort((a,b)=>a.seq-b.seq);
+    const failed=wait.filter(r=>r.state==="queued"&&r.err&&r!==qCur).length;
+    const nq=nQueued(),nd=wait.length-nq,off=!navigator.onLine;
+    const mode=(m,t)=>h("button",{class:"g",type:"button",onclick:()=>{qMode=m;try{localStorage.setItem("bfo-qmode",m)}catch(e){}clearTimeout(qRetryT);qRetryAt=0;qRetry=0;if(m==="auto"&&nq&&!off)sync(false);qBar();draw()}},(qMode===m?"\u25cf ":"\u25cb ")+t);
+    const status=(off?"Offline":"Online")+" \u00b7 "+(syncing?"Uploading":"Idle")+(qRetryAt?" \u00b7 Trying again in "+Math.max(0,Math.ceil((qRetryAt-Date.now())/1000))+" seconds":"")+(qErr?" \u00b7 Paused: "+qErr:"");
+    const rowOf=r=>{
+      r.url=r.url||URL.createObjectURL(r.blob);
+      const bd=r===qCur&&syncing?"Uploading":r.state==="draft"?"Not queued":r.err?"Failed":"Waiting";
+      return h("div",{class:"row"},h("img",{src:r.url,alt:"",style:"width:46px;height:46px;object-fit:cover;border-radius:8px"}),h("div",{class:"tx"},h("b",null,lab(r.dir)),bd==="Failed"?h("small",null,r.err):null),h("span",{class:"st"+(bd==="Failed"?" warn":"")},bd),h("button",{class:"g",type:"button","aria-label":"Remove photo",onclick:async()=>{if(confirm("Remove this photo from the queue? It will not be uploaded.")){await dropRec(r);qBar();draw()}}},"\u00d7"));
+    };
+    box.replaceChildren(
+      h("section",{class:"pn"},h("h2",null,"Upload mode"),
+        h("div",{class:"row",style:"border:0;gap:8px;flex-wrap:wrap"},mode("auto","Automatic"),mode("manual","Manual")),
+        h("p",{class:"mut"},qMode==="auto"?"Photos upload by themselves when internet is available, and are retried after a network error.":"Nothing uploads until you press Upload all now."),
+        h("p",null,status),
+        h("div",{class:"row",style:"border:0;gap:8px;flex-wrap:wrap"},
+          h("button",{class:"g",type:"button",disabled:off||syncing||!nq,onclick:()=>sync(true)},"Upload all now"),
+          nd?h("button",{class:"g",type:"button",onclick:async()=>{for(const r of Q.filter(x=>x.state==="draft")){r.state="queued";if(r.id>0)try{await qSet(r)}catch(e){}}qBar();draw();if(qMode==="auto"&&navigator.onLine)sync(false)}},"Add unsent photos to queue"):null)),
+      h("div",{class:"tiles"},sm(nq-failed,"Waiting"),sm(failed,"Failed"),sm(nd,"Not queued"),sm(qLog.length,"Uploaded")),
+      h("section",{class:"pn"},h("h2",null,"Not uploaded yet"),h("div",{class:"rows"},wait.length?wait.map(rowOf):h("div",{class:"empty"},"Everything is uploaded."))),
+      h("section",{class:"pn"},h("div",{class:"row",style:"border:0;padding:0"},h("h2",{style:"flex:1;margin:0"},"Uploaded"),qLog.length?h("button",{class:"g",type:"button",onclick:()=>{qLog=[];try{localStorage.removeItem("bfo-qlog")}catch(e){}draw()}},"Clear list"):null),
+        h("div",{class:"rows"},qLog.length?qLog.slice(0,60).map(x=>h("div",{class:"row"},h("div",{class:"tx"},h("b",null,x.name),h("small",null,lab(x.dir)+" \u00b7 "+new Date(x.t).toLocaleString())),h("span",{class:"st ok"},"Uploaded"))):h("div",{class:"empty"},"No uploads recorded on this device yet."))));
+  }
+  qHook=draw;draw();
+}
+
+/* ---------- store: files and patches ---------- */
+async function storePage(v){
+  const dir="store",TXT=/\.(patch|diff|txt|md|js|json|html|css|py|sh|csv)$/i;
+  const sel=new Set();let items=[],q="",busy=false;
+  const pn=h("section",{class:"pn"},h("h2",null,"Store"),h("p",{class:"sub"},"Keep your files and patches here. They are saved in the store folder of your repository."));
+  const info=h("small",{class:"mut"}),act=h("div",{class:"bt",style:"margin:8px 0"}),list=h("div",{class:"rows"});
+  const inp=h("input",{type:"file",multiple:true,hidden:true});
+  const find=h("input",{type:"search",placeholder:"Search files","aria-label":"Search files",style:"width:100%;padding:10px;margin-top:8px;border-radius:10px;border:1px solid rgba(128,128,128,.4);background:transparent;color:inherit;font:inherit",oninput:e=>{q=e.target.value.toLowerCase();draw()}});
+  function draw(){
+    const a=items.filter(x=>!q||x.name.toLowerCase().includes(q));
+    info.textContent=items.length+(items.length===1?" file":" files")+(items.length?" \u00b7 "+fmt(items.reduce((t,x)=>t+(x.size||0),0)):"");
+    act.replaceChildren();
+    if(sel.size)act.append(h("b",null,sel.size+" selected"),h("button",{class:"dg",type:"button",onclick:delSel},ic("trash"),"Delete selected"),h("button",{class:"g",type:"button",onclick:()=>{sel.clear();draw()}},"Clear"));
+    list.replaceChildren();
+    if(!a.length){list.append(h("div",{class:"empty"},items.length?"No file matches your search.":"No files yet. Press Add files."));return}
+    a.forEach(it=>{
+      const cb=h("input",{type:"checkbox","aria-label":"Select "+it.name,style:"width:20px;height:20px;flex:none"});
+      cb.checked=sel.has(it.path);cb.onchange=()=>{if(cb.checked)sel.add(it.path);else sel.delete(it.path);draw()};
+      list.append(h("div",{class:"row"},cb,
+        h("div",{class:"tx"},h("b",null,it.name),h("small",null,it.size?fmt(it.size):"")),
+        TXT.test(it.name)&&(!it.size||it.size<3e5)?h("button",{class:"g",type:"button",onclick:async()=>{try{const r=await gh(it.path,{},true);if(!r.ok)throw new Error("Could not load "+it.name);await navigator.clipboard.writeText(await r.text());say("Copied.",2000)}catch(e){say("Could not copy. Use Download instead.",3500)}}},"Copy"):null,
+        h("button",{class:"g",type:"button",onclick:()=>dlFile(it)},ic("down"),"Download"),
+        h("button",{class:"dg",type:"button","aria-label":"Delete "+it.name,onclick:()=>delOne(it)},ic("trash"))));
+    });
+  }
+  async function load(){
+    list.replaceChildren(h("small",{class:"mut"},"Loading..."));
+    try{items=(await ls(dir)).filter(x=>x.type==="file"&&x.name!==".gitkeep").sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}))}
+    catch(e){list.replaceChildren(h("div",{class:"empty"},navigator.onLine?e.message:"No internet, so files cannot be shown."));return}
+    for(const k of [...sel])if(!items.some(x=>x.path===k))sel.delete(k);
+    draw();
+  }
+  async function delOne(it){
+    if(busy||!confirm("Delete "+it.name+"?"))return;
+    busy=true;try{say("Deleting...");await del(it.path,it.sha);say("Deleted.",2000)}catch(e){say(e.message)}
+    busy=false;sel.delete(it.path);load();
+  }
+  async function delSel(){
+    const a=items.filter(x=>sel.has(x.path));
+    if(busy||!a.length||!confirm("Delete "+a.length+" selected file(s)? GitHub keeps the history, so they can be recovered later if needed."))return;
+    busy=true;try{say("Deleting...");await commitTree(a.map(x=>({path:x.path,sha:null})),"Delete "+a.length+" files from store");say("Deleted.",2500)}catch(e){say(e.message)}
+    busy=false;sel.clear();load();
+  }
+  inp.onchange=async()=>{
+    const fs=[...inp.files];inp.value="";if(!fs.length||busy)return;
+    if(!navigator.onLine){say("No internet. Files can be added only when you are online.",4000);return}
+    busy=true;let ok=0,sk=0;
+    for(const f of fs){
+      if(f.size>50e6){say(f.name+" is bigger than 50 MB, so it was skipped.",5000);continue}
+      try{
+        const name=f.name.replace(/[\/\\?#%]+/g,"").trim()||"file";
+        say("Uploading "+name+"...");
+        const sh=await gitSha(f),same=sh&&items.find(x=>x.sha===sh);
+        if(same){sk++;continue}
+        if(sh&&/\.(jpe?g|png|webp)$/i.test(name)&&(await repoShas()).has(sh)){sk++;continue}
+        const cur=(await ls(dir,true)).find(x=>x.name===name);
+        if(cur&&!confirm(name+" already exists. Replace it?"))continue;
+        await put(dir+"/"+name,await blobB64(f),"Add file "+name,cur&&cur.sha);ok++;
+      }catch(e){say(e.message,6000)}
+    }
+    busy=false;if(ok||sk)say((ok?ok+(ok===1?" file":" files")+" saved. ":"")+(sk?sk+(sk===1?" duplicate was skipped.":" duplicates were skipped."):""),5000);
+    load();
+  };
+  pn.append(h("div",{class:"bt"},h("button",{class:"p",type:"button",onclick:()=>inp.click()},ic("up"),"Add files"),inp),h("div",{style:"margin-top:10px"},info),find,act,list);
+  v.append(pn);
+  load();
+}
+
+/* ---------- orbit repo link ---------- */
+function orbitLink(){
+  if(!/^https:\/\//.test(S.orbitRepo||""))return null;
+  return h("a",{class:"g",href:S.orbitRepo,target:"_blank",rel:"noopener"},ic("lib"),"Orbit repo");
+}
+
+/* ---------- download ---------- */
+function dl(name,text,type){
+  const a=h("a",{href:URL.createObjectURL(new Blob([text],{type:type||"text/javascript"})),download:name});
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+async function dlRemote(it,name){
+  try{say("Preparing download...");const r=await gh(it.path,{},true);if(!r.ok)throw new Error("Could not load "+it.name);dl(name,await r.text());say("Downloaded "+name,3000)}
+  catch(e){say(e.message)}
+}
+
+/* ---------- shell ---------- */
+const NAV=[["dash","Dashboard","dash"],["lib","Library","lib"],["up","Uploads","file"],["store","Store","file"],["chat","Chatbot","chat"],["ref","Reference & Incomplete Files","file"],["auto","Auto AI","spark"],["keys","API keys","key"]];
+function chrome(){
+  const n=$("nav");n.replaceChildren();
+  NAV.forEach(x=>{
+    const id=x[0];
+    const b=h("button",{class:"ni"+(view===id?" on":""),"aria-current":view===id?"page":null,onclick:()=>{if(id==="lib")P=[];nav(id)}},ic(x[2]),h("span",null,x[1]));
+    if(id==="keys"&&S.keys.length)b.append(h("em",{class:"cnt",title:"Keys ready"},String(S.keys.filter(k=>keyState(k)==="ok").length)));
+    if(id==="up"&&nQueued())b.append(h("em",{class:"cnt",title:"Photos waiting"},String(nQueued())));
+    n.append(b);
+  });
+  $("gear").className="ico gear"+(view==="set"?" on":"");
+  $("conn").textContent=ready()?S.owner+"/"+S.repo:"GitHub not connected";
+  $("ptitle").textContent=TITLES[view];
+  qBar();
+}
+function nav(v){view=v;document.body.classList.remove("nav-open");window.scrollTo(0,0);render()}
+$("gear").append(ic("gear"));$("burger").append(ic("menu",22));
+$("gear").onclick=()=>nav("set");
+$("burger").onclick=()=>document.body.classList.toggle("nav-open");
+$("scrim").onclick=()=>document.body.classList.remove("nav-open");
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.body.classList.remove("nav-open")});
+
+async function render(){
+  const my=++rid;
+  const v=h("div");$("v").replaceChildren(v);
+  chrome();
+  try{
+    if(view==="keys")return keysPage(v);
+    if(view==="set")return settingsPage(v);
+    if(view==="chat")return chatPage(v);
+    if(view==="ref")return refPage(v);
+    if(!ready())return connectPrompt(v);
+    if(view==="up")return await upPage(v);
+    if(view==="store")return await storePage(v);
+    if(view==="dash")return await dashPage(v);
+    if(view==="auto")return await autoPage(v);
+    return await libPage(v);
+  }catch(e){if(my===rid)say(e.message)}
+}
+function connectPrompt(v){
+  v.append(h("div",{class:"pn"},h("h2",null,"Connect your GitHub repository"),h("p",{class:"sub"},"Books and generated files are stored in your private repo. Add the repo details once to get started."),h("button",{class:"p",onclick:()=>nav("set")},"Open settings")));
+}
+
+/* ---------- dashboard ---------- */
+const chName=d=>d.path.split("/").slice(1);
+function chapterRow(d){
+  const n=chName(d);
+  if(d.un)return h("div",{class:"row"},h("div",{class:"tx"},h("b",null,nm(n[1])+" (not sorted)"),h("small",null,n.slice(2).map(nm).join(" / "))),h("span",{class:"st warn"},d.pages+(d.pages===1?" page":" pages")),h("button",{class:"g",onclick:()=>{P=n;nav("lib")}},"Open"));
+  return h("div",{class:"row"},h("div",{class:"tx"},h("b",null,nm(n[5])),h("small",null,n.slice(0,5).map(nm).join(" / "))),h("span",{class:"st"},d.pages+(d.pages===1?" page":" pages")),h("button",{class:"g",onclick:()=>{P=n;nav("lib")}},"Open"));
+}
+async function dashPage(v){
+  const box=h("div");v.append(box);
+  box.append(h("p",{class:"mut"},"Loading..."));
+  let t;
+  try{t=await tree()}
+  catch(e){box.replaceChildren(h("div",{class:"empty"},navigator.onLine?e.message:"No internet. The overview needs internet. You can still add photos from Library; they upload automatically later."));return}
+  const dirs={},uns={};
+  const get=d=>dirs[d]||(dirs[d]={path:d,pages:0,orbit:false});
+  (t.tree||[]).forEach(n=>{
+    if(n.type!=="blob"||n.path.indexOf("books/")!==0)return;
+    const p=n.path.split("/"),name=p[p.length-1];
+    if(p.length===7&&/^all$/i.test(p[5])&&/\.(jpe?g|png|webp)$/i.test(name)){const k=p.slice(0,6).join("/"),o=uns[k]=uns[k]||{path:k,pages:0,orbit:false,un:true};o.pages++}
+    if(p.length===8&&p[6]!=="_documents"){
+      const o=get(p.slice(0,7).join("/"));
+      if(/\.(jpe?g|png|webp)$/i.test(name))o.pages++;else if(name==="orbit-chapter.js")o.orbit=true;
+    }
+  });
+  const ch=Object.values(dirs).filter(d=>d.pages>0);
+  const done=ch.filter(d=>d.orbit),wait=ch.filter(d=>!d.orbit);
+  const pages=ch.reduce((a,d)=>a+d.pages,0),un=Object.values(uns),unPages=un.reduce((a,d)=>a+d.pages,0),cls=new Set([...ch,...un].map(d=>d.path.split("/").slice(0,4).join("/")));
+  const keysOk=S.keys.filter(k=>keyState(k)==="ok").length;
+  const list=h("div");const show=(t,a)=>{list.replaceChildren(h("section",{class:"pn"},h("h2",null,t),h("div",{class:"rows"},a.length?a.map(chapterRow):h("div",{class:"empty"},"Nothing here yet."))));list.scrollIntoView({behavior:"smooth"})};const tile=(n,l,f)=>h("button",{class:"tile",type:"button",style:"text-align:left;cursor:pointer;font:inherit;color:inherit",onclick:f},h("b",null,String(n)),h("span",null,l));
+  const pct=ch.length?Math.round(done.length/ch.length*100):0;
+  const pp=h("section",{class:"pn"},h("h2",null,"Chapter progress"),
+    h("p",{class:"sub"},ch.length?`${done.length} of ${ch.length} chapters have an Orbit file (${pct}%).`:"No chapters with photos yet. Open the Library, pick a chapter and add its pages."),
+    ch.length?h("div",{class:"bar",role:"img","aria-label":pct+"% of chapters done"},h("i",{style:"width:"+pct+"%"})):null);
+  if(wait.length){
+    pp.append(h("h2",{style:"margin:18px 0 4px;font-size:14px"},"Waiting for Orbit content"));
+    const rs=h("div",{class:"rows"});wait.slice(0,8).forEach(d=>rs.append(chapterRow(d)));pp.append(rs);
+    if(wait.length>8)pp.append(h("p",{class:"sub",style:"margin:8px 0 0"},"and "+(wait.length-8)+" more"));
+  }
+  if(un.length){
+    pp.append(h("h2",{style:"margin:18px 0 4px;font-size:14px"},"Photos not sorted into chapters yet"));
+    const rs=h("div",{class:"rows"});un.forEach(d=>rs.append(chapterRow(d)));pp.append(rs);
+  }
+  const foot=h("section",{class:"pn"},h("div",{class:"row",style:"border:0;padding:0"},
+    h("div",{class:"tx"},h("b",null,"API keys"),h("small",null,S.keys.length?keysOk+" of "+S.keys.length+" ready":"No key yet")),
+    h("button",{class:"g",onclick:()=>nav("keys")},S.keys.length?"Manage keys":"Add key"),orbitLink()));
+  box.replaceChildren(
+    h("div",{class:"tiles"},tile(cls.size,"Classes with photos",()=>show("Folders with photos",[...un,...ch])),tile(ch.length,"Chapters with photos",()=>show("Chapters with photos",ch)),tile(pages+unPages,"Page photos",()=>show("Open a folder, then press Select photos to delete",[...un,...ch])),tile(done.length,"Orbit files made",()=>show("Chapters with an Orbit file",done)),unPages?tile(unPages,"Unsorted pages",()=>show("Pages not sorted into chapters yet. Open one and use Sort with AI",un)):null),
+    list,pp,foot,
+    ...(t.truncated?[h("p",{class:"mut"},"The repository is large, so these counts may be incomplete.")]:[]));
+}
+
+/* ---------- Auto AI: the 24x7 chapter maker on GitHub Actions (auto/run.mjs) ---------- */
+const AUTO_ST={working:["Working","ok"],idle:["Idle","ok"],"waiting-next-run":["Continues next run","ok"],"waiting-limit":["Waiting for Gemini limit","warn"],paused:["Paused","warn"],error:["Stopped with error","bad"]};
+const ago=t=>{if(!t)return"never";const s=Math.round((Date.now()-Date.parse(t))/1000);if(s<90)return"just now";if(s<5400)return Math.round(s/60)+" min ago";if(s<172800)return Math.round(s/3600)+" h ago";return Math.round(s/86400)+" days ago"};
+const b64u8=c=>new TextDecoder().decode(Uint8Array.from(atob(String(c).replace(/\n/g,"")),x=>x.charCodeAt(0)));
+async function ghJson(p){const r=await gh(p);if(r.status===404)return{data:null,sha:null};if(!r.ok)throw new Error("GitHub error "+r.status+" - check Settings");const d=await r.json();return{data:JSON.parse(b64u8(d.content)),sha:d.sha}}
+let autoT=0;
+async function autoPage(v){
+  const my=rid;clearTimeout(autoT);
+  const box=h("div");v.append(box);box.append(h("p",{class:"mut"},"Loading..."));
+  let pr,se;
+  try{[pr,se]=await Promise.all([ghJson("auto/progress.json"),ghJson("auto/settings.json")])}
+  catch(e){box.replaceChildren(h("div",{class:"empty"},navigator.onLine?e.message:"No internet. Auto AI progress needs internet."));return}
+  if(my!==rid)return;
+  const P=pr.data,ST=se.data;
+  const wf="https://github.com/"+S.owner+"/"+S.repo+"/actions/workflows/orbit-auto.yml";
+  const saveSet=async(change,msg)=>{const cur=await ghJson("auto/settings.json");const o={...(cur.data||{}),...change};await put("auto/settings.json",u8b64(JSON.stringify(o,null,2)+"\n"),msg,cur.sha);say("Saved. Auto AI uses it from its next run.",4000);render()};
+  const startNow=async()=>{
+    say("Starting...");
+    const r=await fetch("https://api.github.com/repos/"+S.owner+"/"+S.repo+"/actions/workflows/orbit-auto.yml/dispatches",{method:"POST",headers:{Authorization:"Bearer "+S.token,Accept:"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify({ref:S.branch||"main"})}).catch(()=>null);
+    if(r&&r.status===204){say("Started. The first update shows here in 1 to 2 minutes.",6000);return}
+    say("This GitHub token cannot start runs. Opening the Actions page: press Run workflow there.",7000);window.open(wf,"_blank","noopener");
+  };
+  const lib=d=>()=>{P_open(d)};
+  const row=(d,sub,pill)=>h("div",{class:"row"},h("div",{class:"tx"},h("b",null,nm(/^all$/i.test(d.split("/").pop())?d.split("/").slice(2,5).join(" / ")+" / All photos":d.split("/").slice(5).join(" / "))),h("small",null,sub||d.split("/").slice(2,5).map(nm).join(" / "))),pill||null,h("button",{class:"g",onclick:lib(d)},"Open"));
+  if(!ST){
+    box.replaceChildren(h("section",{class:"pn"},h("h2",null,"Auto AI is not set up in this repo yet"),h("p",{class:"sub"},"Copy the auto folder and .github/workflows/orbit-auto.yml into this repo, then add the GEMINI_API_KEYS secret. The steps are in auto/README.md.")));return;
+  }
+  const s=AUTO_ST[(P&&P.state)||"idle"]||[P&&P.state,""];
+  const T=(P&&P.totals)||{};
+  const pct=T.chapters?Math.round((T.done||0)/T.chapters*100):0;
+  const head=h("section",{class:"pn"},
+    h("div",{class:"row",style:"border:0;padding:0"},h("div",{class:"tx"},h("b",null,"Auto AI"),h("small",null,P?"Last update "+ago(P.updatedAt):"No run yet")),h("span",{class:"st "+(ST.paused?"warn":s[1])},ST.paused&&(!P||P.state!=="paused")?"Pausing":s[0])),
+    h("p",{style:"margin:12px 0 0"},P?P.message:"Not started yet. It starts by itself within 30 minutes after setup, or press Start now."),
+    P&&P.current?h("p",{class:"sub",style:"margin:6px 0 0"},(P.current.sorting?"Sorting: ":"Working on: ")+nm(P.current.dir.split("/").slice(3).join(" / "))+" ("+P.current.pages+" pages), started "+ago(P.current.startedAt)):null,
+    T.chapters?h("div",{style:"margin-top:14px"},h("div",{class:"bar",role:"img","aria-label":pct+"% done"},h("i",{style:"width:"+pct+"%"})),h("p",{class:"sub",style:"margin:6px 0 0"},(T.done||0)+" of "+T.chapters+" chapters done ("+pct+"%)")):null,
+    h("div",{style:"display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"},
+      h("button",{class:ST.paused?"p":"g",onclick:()=>saveSet({paused:!ST.paused},ST.paused?"Auto AI: resume":"Auto AI: pause")},ST.paused?"Resume":"Pause"),
+      h("button",{class:"g",onclick:startNow},"Start now"),
+      h("a",{class:"g",href:wf,target:"_blank",rel:"noopener"},"Run history")));
+  const tiles=h("div",{class:"tiles"},
+    h("div",{class:"tile"},h("b",null,String(T.done||0)),h("span",null,"Chapters done")),
+    h("div",{class:"tile"},h("b",null,String(Math.max(0,(T.pending||0)-(T.failed||0)-(T.waitingForPhotos||0)))),h("span",null,"In the queue")),
+    h("div",{class:"tile"},h("b",null,String(T.waitingForPhotos||0)),h("span",null,"Waiting for photos to finish")),
+    h("div",{class:"tile"},h("b",null,String(T.failed||0)),h("span",null,"Need you")),
+    h("div",{class:"tile"},h("b",null,String(T.unsortedPhotos||0)),h("span",null,"Photos in All to sort")),
+    h("div",{class:"tile"},h("b",null,String(T.unsurePhotos||0)),h("span",null,"Unclear photos left in All")));
+  const parts=[head,tiles];
+  if(P&&P.next&&P.next.length)parts.push(h("section",{class:"pn"},h("h2",null,"Next in the queue"),h("div",{class:"rows"},...P.next.map(d=>row(d)))));
+  const rec=((P&&P.recent)||[]).slice(0,10);
+  if(rec.length)parts.push(h("section",{class:"pn"},h("h2",null,"Recently made"),h("p",{class:"sub"},"Check each new file against the book before you use it in Orbit."),h("div",{class:"rows"},...rec.map(r=>r.result==="sorted"
+    ?row(r.dir,ago(r.at)+" - "+r.moved+" photos into "+r.chapters+" chapter folder(s)"+(r.unsure?", "+r.unsure+" unclear left in All":""),h("span",{class:"st ok"},"Sorted"))
+    :r.result==="done"
+    ?row(r.dir,ago(r.at)+" - "+r.questions+" questions, "+r.words+" words"+(r.reviewed?", checked twice":"")+(r.check?" - check: "+r.check:""),h("span",{class:"st "+(r.check?"warn":"ok")},r.check?"Check":"Done"))
+    :row(r.dir,ago(r.at)+" - try "+r.try+": "+r.error,h("span",{class:"st bad"},"Failed"))))));
+  const F=Object.entries({...((P&&P.failed)||{}),...((P&&P.sortFailed)||{})}).filter(x=>x[1].count>=(ST.maxTriesPerChapter||3));
+  if(F.length)parts.push(h("section",{class:"pn"},h("h2",null,"Could not make"),h("p",{class:"sub"},"These failed "+(ST.maxTriesPerChapter||3)+" times. Fix the photos (blurred, missing, too many) or add a notes.txt in the folder, then try again. Adding new photos to a chapter also starts it again."),
+    h("div",{class:"rows"},...F.map(x=>row(x[0],x[1].lastError))),
+    h("button",{class:"p",style:"margin-top:12px",onclick:()=>saveSet({retry:(+ST.retry||0)+1},"Auto AI: try failed chapters again")},"Try failed chapters again")));
+  if(P&&P.waiting&&P.waiting.length)parts.push(h("section",{class:"pn"},h("h2",null,"Waiting for photos to finish"),h("p",{class:"sub"},"Photos were added to these in the last "+(ST.quietHours||2)+" hours. Auto AI starts them when no new photo comes for that long, so a half-uploaded chapter is never made."),h("div",{class:"rows"},...P.waiting.map(d=>row(d)))));
+  const ex=h("textarea",{class:"in",rows:5,placeholder:"Example: For Hindi chapters, also put the meaning of every stanza in simple English in context."});ex.value=ST.extraInstructions||"";
+  const model=h("input",{class:"in",value:(ST.models||[]).join(", ")});
+  const rv=h("input",{type:"checkbox"});rv.checked=ST.reviewPass!==false;
+  const so=h("input",{type:"checkbox"});so.checked=ST.autoSort!==false;
+  parts.push(h("section",{class:"pn"},h("h2",null,"Instructions for Auto AI"),
+    h("p",{class:"sub"},"Write in English. Used for every chapter from the next run. For one chapter only, put a notes.txt file in that chapter folder. The full Orbit rules it follows are in auto/reference.md."),
+    ex,
+    h("div",{style:"margin-top:12px"},h("span",{class:"f"},"Models, in order (the next one is used when one is not available)"),model),
+    h("div",{class:"chk",style:"margin-top:12px"},h("label",{class:"sw"},rv,h("span")),h("span",null,"Second check: Gemini compares its file with the photos again and fixes it (uses 2 requests per chapter)")),
+    h("div",{class:"chk",style:"margin-top:12px"},h("label",{class:"sw"},so,h("span")),h("span",null,"Sort photos in All folders into chapter folders automatically (unclear pages stay in All)")),
+    h("button",{class:"p",style:"margin-top:12px",onclick:()=>saveSet({extraInstructions:ex.value.trim(),models:model.value.split(",").map(x=>x.trim()).filter(Boolean),reviewPass:rv.checked,autoSort:so.checked},"Auto AI: update instructions")},"Save")));
+  box.replaceChildren(...parts);
+  autoT=setTimeout(()=>{if(view==="auto"&&my===rid&&!document.activeElement.closest("textarea,input"))render()},60000);
+}
+function P_open(d){P=d.split("/").slice(1);nav("lib")}
+
+/* ---------- reference & incomplete files ---------- */
+const RFK="bfo-refs";
+let RF=[];try{RF=JSON.parse(localStorage.getItem(RFK)||"[]")}catch(e){RF=[]}
+if(!Array.isArray(RF))RF=[];
+const saveRF=()=>{try{localStorage.setItem(RFK,JSON.stringify(RF.filter(r=>!r.mem).map(r=>({id:r.id,name:r.name,text:r.text,use:r.use,force:r.force||""}))));return true}catch(e){return false}};
+const readText=f=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result));fr.onerror=()=>rej(new Error("Could not read "+f.name));fr.readAsText(f)});
+const fmt=n=>n>1e6?(n/1e6).toFixed(1)+" MB":Math.max(1,Math.round(n/1e3))+" KB";
+const BLOB_RE=/data:[a-z0-9.+\-\/]+;base64,[A-Za-z0-9+\/=]{400,}/gi;
+/* big embedded audio/images are swapped for short placeholders so the AI only reads the real code */
+function packBlobs(text,tag){
+  const blobs=[];let cut=false;
+  const out=text.replace(BLOB_RE,(m,off)=>{if(off+m.length>=text.length)cut=true;blobs.push(m);return"__"+tag+"_"+blobs.length+"__"});
+  return{text:out,blobs:blobs,cut:cut};
+}
+const unpackBlobs=(t,blobs)=>t.replace(/__BLOB_(\d+)__/g,(m,n)=>blobs[+n-1]||m);
+function trimOverlap(a,b){
+  const max=Math.min(600,a.length,b.length);
+  for(let n=max;n>=30;n--)if(a.endsWith(b.slice(0,n)))return b.slice(n);
+  return b;
+}
+function looksDone(name,text){
+  const ext=(name.split(".").pop()||"").toLowerCase();
+  if(ext==="html"||ext==="htm")return/<\/html>\s*$/i.test(text);
+  if(ext==="svg")return/<\/svg>\s*$/i.test(text);
+  if(ext==="json"){try{JSON.parse(text);return true}catch(e){return false}}
+  return null;
+}
+const mimeOf=n=>/\.html?$/i.test(n)?"text/html":/\.json$/i.test(n)?"application/json":/\.js$/i.test(n)?"text/javascript":"text/plain";
+const REF_SYS="You finish files that another AI left incomplete, usually because it ran out of space. Be exact and conservative: keep every existing line, name, id and style unchanged, and match the existing code style, indentation and language (Assamese, Bengali, Hindi and English text stay in their own script). Large embedded data is replaced by placeholders such as __BLOB_1__: copy them exactly and never change, remove or invent one. Reference files only show the style and structure to follow; do not copy their content unless asked. Output raw file text only: no markdown fences, no explanations, no remarks about what you did.";
+async function completeFile(inc,refs,extra,mode,onMsg){
+  const src=inc.pack.text;
+  let total=src.length;refs.forEach(r=>{total+=r.text.length});
+  if(total>3000000)throw new Error("These files are too big for one request, even without embedded audio and images ("+fmt(total)+"). Turn off a reference file or split the incomplete file.");
+  const rule=mode==="end"
+    ?"The file below stopped before it was finished. Write ONLY the missing part that comes after its last character. Start exactly where it stops, even in the middle of a word, tag, string or code line, and do not repeat any existing text. Finish every open tag, bracket, string, function and section so the finished file is complete and works. If the file is already complete, answer with the single word DONE."
+    :"The file below is unfinished or has gaps (a cut-off ending, TODO notes, placeholder comments, '...' or missing sections). Return the COMPLETE finished file from the first line to the last. Keep everything that already works exactly as it is and only add or repair what is missing or broken.";
+  const parts=[{text:rule+(extra?"\n\nExtra instructions from the user (follow them unless they conflict with the rules):\n"+extra:"")}];
+  refs.forEach(r=>parts.push({text:"--- REFERENCE FILE: "+r.name+" (style and structure only) ---\n"+r.text+"\n--- END OF REFERENCE FILE ---"}));
+  parts.push({text:"--- INCOMPLETE FILE: "+inc.name+" ---\n"+src+"\n--- END OF INCOMPLETE FILE (this marker is not part of the file) ---"});
+  const base0={role:"user",parts:parts};
+  let acc="",fenced=false,finish="",turns=[base0];
+  for(let round=0;round<5;round++){
+    if(round>0&&!confirm("The AI ran out of space before the end of the file. Get the next part? This uses another request."))break;
+    onMsg(round?"Getting the next part ("+(round+1)+")...":"Gemini is working. This can take a few minutes...");
+    const res=await gemRun({contents:turns,system:REF_SYS},{temperature:0.2});
+    finish=res.finish;
+    let t=res.text;
+    if(round===0&&/^\s*```[a-z]*\r?\n/i.test(t)){fenced=true;t=t.replace(/^\s*```[a-z]*\r?\n/i,"")}
+    if(fenced&&finish!=="MAX_TOKENS")t=t.replace(/\r?\n?```\s*$/,"");
+    if(round===0&&mode==="end"&&t.trim()==="DONE")return{done:true,added:"",full:src,partial:false};
+    acc+=round?trimOverlap(acc,t):t;
+    if(finish!=="MAX_TOKENS"||!acc)break;
+    turns=[base0,{role:"model",parts:[{text:acc}]},{role:"user",parts:[{text:"You were cut off. Continue exactly where you stopped, with no repetition and the same rules."}]}];
+  }
+  if(!acc.trim())throw new Error("The AI returned nothing. Try again, or add a short instruction.");
+  const full=mode==="end"?src+trimOverlap(src,acc):acc;
+  return{done:false,added:acc,full:full,partial:finish==="MAX_TOKENS"};
+}
+/* ---------- one upload: the AI sorts reference vs incomplete ---------- */
+const MARK_RE=/\bTODO\b|\bFIXME\b|\/\/\s*\.\.\.|<!--\s*\.\.\.|rest of (the )?(code|file)|remaining (code|steps|sections)|to be (added|continued)/i;
+/* returns "complete" | "cut_off" | "gaps" when it is certain from the file alone, else null */
+function localStatus(name,text){
+  const d=looksDone(name,text);
+  if(d===false)return"cut_off";
+  if(d===true&&!MARK_RE.test(text))return"complete";
+  return null;
+}
+async function classifyFiles(list){
+  const ex=r=>{const t=r.text;return t.length<=3200?t:t.slice(0,1600)+"\n[... middle of file hidden ...]\n"+t.slice(-1600)};
+  const parts=[{text:"Decide for each file below whether it is finished. Files come from another AI that may have run out of space. Answer with JSON only: an array of {\"name\":string,\"status\":string}. status must be one of: \"complete\" (finished, ends properly), \"cut_off\" (stops abruptly: unclosed tag, string, bracket or function, or a half-written last line), \"gaps\" (ends properly but has TODO notes, placeholders or missing sections). Only the start and end of long files are shown. Placeholders like __REF_1__ are embedded media and are normal."}];
+  list.forEach(r=>parts.push({text:"--- FILE: "+r.name+" ---\n"+ex(r)+"\n--- END OF FILE ---"}));
+  const res=await gemRun(parts,{temperature:0,responseMimeType:"application/json"});
+  let arr;try{arr=JSON.parse(res.text.replace(/^\s*```[a-z]*\s*|\s*```\s*$/gi,""))}catch(e){throw new Error("The AI answer could not be read. Try again, or choose \"Treat as reference / incomplete\" on the file.")}
+  if(!Array.isArray(arr))arr=[];
+  const out={};
+  list.forEach(r=>{const m=arr.find(x=>x&&x.name===r.name);const st=m&&String(m.status);out[r.id]=st==="cut_off"||st==="gaps"?st:"complete"});
+  return out;
+}
+let refOuts=[],refBusy=false,refDraw=null,refDet={};
+function refPage(v){
+  const filesBox=h("div"),outBox=h("div");
+  const frf=h("input",{type:"file",multiple:true,hidden:true});
+  const instr=h("textarea",{class:"in",rows:3,placeholder:"Optional. For example: finish the remaining steps and keep the subtitle style of the finished files."});
+  const run=h("button",{class:"p",type:"button"},ic("spark"),"Check and complete with AI");
+  const DL={complete:["Finished: used as reference","ok"],cut_off:["Unfinished: will be completed","warn"],gaps:["Has gaps: will be completed","warn"]};
+
+  function drawFiles(){
+    filesBox.replaceChildren();
+    if(!RF.length){filesBox.append(h("div",{class:"empty"},"No files yet. Add every file together: finished ones and unfinished ones."));return}
+    const rs=h("div",{class:"rows"});
+    RF.forEach((r,i)=>{
+      const cb=h("input",{type:"checkbox","aria-label":"Use "+r.name});cb.checked=!!r.use;
+      cb.onchange=()=>{r.use=cb.checked;saveRF()};
+      const sel=h("select",{class:"in",style:"width:auto;max-width:170px","aria-label":"How to treat "+r.name},
+        h("option",{value:""},"Auto detect"),h("option",{value:"ref"},"Treat as reference"),h("option",{value:"inc"},"Treat as incomplete"));
+      sel.value=r.force||"";sel.onchange=()=>{r.force=sel.value;delete refDet[r.id];saveRF();drawFiles()};
+      const d=refDet[r.id],dl=d&&DL[d];
+      rs.append(h("div",{class:"row",style:"flex-wrap:wrap"},h("label",{class:"sw",title:"Use this file"},cb,h("span")),
+        h("div",{class:"tx"},h("b",null,r.name),h("small",null,fmt(r.text.length)+(r.mem?", this session only":"")+(r.raw?"":", reference only after reload"))),
+        dl?h("span",{class:"st "+dl[1]},dl[0]):null,sel,
+        h("button",{class:"dg",type:"button","aria-label":"Remove "+r.name,onclick:()=>{if(!confirm("Remove "+r.name+"?"))return;RF.splice(i,1);delete refDet[r.id];saveRF();drawFiles()}},ic("trash"))));
+    });
+    filesBox.append(rs);
+  }
+  function drawOut(){
+    outBox.replaceChildren();
+    refOuts.forEach(o=>{
+      if(o.done){outBox.append(h("section",{class:"pn"},h("h2",null,o.name+": nothing to add"),h("p",{class:"sub",style:"margin:0"},"The AI thinks this file is already complete. If something is still missing, choose \"Treat as incomplete\" and describe it in the instructions.")));return}
+      const final=unpackBlobs(o.full,o.blobs);
+      const ok=looksDone(o.name,final);
+      const kept=new Set((o.full.match(/__BLOB_\d+__/g)||[])).size;
+      const b=h("section",{class:"pn"},h("h2",null,"Completed: "+o.name),
+        h("div",{class:"bt",style:"margin-bottom:10px"},
+          ok===true?h("span",{class:"st ok"},"Looks complete"):ok===false?h("span",{class:"st warn"},"May still be unfinished"):h("span",{class:"st"},"Check the file"),
+          h("span",{class:"mut"},(o.mode==="end"?"Cut-off file, end added":"Gaps filled, whole file returned")+" | "+fmt(final.length))));
+      if(o.partial)b.append(h("p",{class:"note"},"The AI stopped before the end because it ran out of space. Press \"Run again on this result\" to continue."));
+      if(o.blobs.length&&kept<o.blobs.length)b.append(h("p",{class:"note"},(o.blobs.length-kept)+" embedded audio or image item(s) were dropped by the AI. Use the cut-off route (remove gaps wording from the instructions) to keep all of them."));
+      b.append(h("span",{class:"f"},o.mode==="end"?"What the AI added":"Completed text (embedded audio and images are hidden here but kept in the download)"));
+      const ta=h("textarea",{class:"ed",readOnly:true,spellcheck:"false"});ta.value=o.added;b.append(ta);
+      const pv=h("iframe",{class:"pv",sandbox:"allow-scripts",title:"Preview"});
+      const outName=o.name.replace(/(\.[^.]+)?$/,m=>"-completed"+(m||""));
+      b.append(h("div",{class:"bt"},
+        h("button",{class:"p",type:"button",onclick:()=>dl(outName,final,mimeOf(o.name))},ic("down"),"Download"),
+        h("button",{class:"g",type:"button",onclick:async()=>{try{await navigator.clipboard.writeText(final);say("Copied.",2000)}catch(e){say("Could not copy. Use Download instead.",3000)}}},"Copy"),
+        /\.html?$/i.test(o.name)?h("button",{class:"g",type:"button",onclick:()=>{if(pv.parentNode){pv.remove();return}pv.srcdoc=final;b.append(pv)}},"Preview"):null,
+        h("button",{class:"g",type:"button",onclick:()=>{
+          const r=RF.find(x=>x.id===o.id);
+          if(r){r.raw=final;r.text=packBlobs(final,"REF").text;r.force="inc";delete refDet[r.id];saveRF()}
+          refOuts=refOuts.filter(x=>x!==o);redraw();window.scrollTo(0,0)}},"Run again on this result")));
+      outBox.append(b);
+    });
+  }
+  function redraw(){drawFiles();drawOut();run.disabled=refBusy}
+  refDraw=redraw;
+
+  frf.onchange=async()=>{
+    const fs=[...frf.files];frf.value="";
+    for(const f of fs){
+      try{
+        const txt=await readText(f);
+        if(txt.indexOf("\u0000")>=0)throw new Error(f.name+" is not a text file. Add HTML, JS, JSON or other text files.");
+        const r={id:"r"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:f.name,raw:txt,text:packBlobs(txt,"REF").text,use:true,force:""};
+        RF.push(r);
+        if(!saveRF()){r.mem=true;say(f.name+" is too big to keep on this device. It is used until you close this page.",5000)}
+      }catch(e){say(e.message,4000)}
+    }
+    refOuts=[];redraw();
+  };
+
+  run.onclick=async()=>{
+    if(refBusy)return;
+    const used=RF.filter(r=>r.use);
+    if(!used.length){say("Add files first.",3000);return}
+    refBusy=true;run.disabled=true;refOuts=[];refDet={};
+    try{
+      /* 1. sort the files: certain cases locally, the rest by one AI call */
+      const need=[];
+      used.forEach(r=>{
+        const ls0=localStatus(r.name,r.raw||r.text);
+        if(r.force==="ref")refDet[r.id]="complete";
+        else if(r.force==="inc")refDet[r.id]=ls0&&ls0!=="complete"?ls0:(looksDone(r.name,r.raw||r.text)===false?"cut_off":"gaps");
+        else if(ls0)refDet[r.id]=ls0;
+        else need.push(r);
+      });
+      if(need.length){say("Gemini is checking which files are unfinished...");Object.assign(refDet,await classifyFiles(need))}
+      redraw();
+      const incs=used.filter(r=>refDet[r.id]!=="complete"),refs=used.filter(r=>refDet[r.id]==="complete");
+      if(!incs.length){say("All files look finished, so there is nothing to complete. Use \"Treat as incomplete\" on a file to force it.",8000);refBusy=false;redraw();return}
+      /* 2. finish every unfinished file, with the finished ones as reference */
+      const skipped=[];
+      for(const r of incs){
+        if(!r.raw){skipped.push(r.name);continue}
+        const mode=refDet[r.id]==="cut_off"?"end":"fill";
+        const pack=packBlobs(r.raw,"BLOB");
+        const o=await completeFile({name:r.name,text:r.raw,pack:pack},refs,instr.value.trim(),mode,say);
+        refOuts.push({...o,id:r.id,name:r.name,mode:mode,blobs:pack.blobs});drawOut();
+      }
+      say(skipped.length?"Done. Add "+skipped.join(", ")+" again to complete it (it was saved before reload as reference only).":"Done.",skipped.length?8000:2500);
+    }catch(e){say(e.message,9000)}
+    refBusy=false;
+    if(refDraw)refDraw();
+  };
+
+  v.append(
+    h("section",{class:"pn"},h("h2",null,"1. Add files"),
+      h("p",{class:"sub"},"Add all files in one go: finished files, patches Claude made, and any file that may be unfinished. You do not need to sort them. The AI finds which ones are incomplete and uses the finished ones as reference. Files stay on this device. Large embedded audio and images are kept aside and put back afterwards."),
+      filesBox,h("div",{class:"bt",style:"margin-top:12px"},h("button",{class:"p",type:"button",onclick:()=>frf.click()},ic("up"),"Add files"),frf)),
+    h("section",{class:"pn"},h("h2",null,"2. Complete"),
+      h("label",{class:"fl"},h("span",{class:"f"},"Extra instructions (optional)"),instr),
+      h("div",{class:"bt",style:"margin-top:14px"},run,h("button",{class:"g",type:"button",onclick:()=>nav("keys")},ic("key"),"API keys"))),
+    outBox);
+  redraw();
+}
+
+/* ---------- API keys page ---------- */
+function keysPage(v){
+  const again=()=>{v.replaceChildren();keysPage(v)};
+  const modSels=[];
+  const onlyCb=h("input",{type:"checkbox","aria-label":"Show only pinned models"});onlyCb.checked=!!S.onlyPinned;
+  onlyCb.onchange=()=>{S.onlyPinned=onlyCb.checked;save();modSels.forEach(x=>{fillModels(x.sel,x.k);x.setPb()})};
+  const modeSel=h("select",{class:"in"});fillMode(modeSel);
+  modeSel.onchange=()=>{setMode(modeSel.value);say("Saved.",1500)};
+  v.append(h("section",{class:"pn"},h("h2",null,"Gemini API keys"),
+    h("p",{class:"sub",html:'Keys are used from top to bottom. If one fails or reaches its limit, you are asked before the next one is used. Create keys in <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--a)">Google AI Studio</a>.'}),
+    h("label",{class:"fl"},h("span",{class:"f"},"Which keys to use"),modeSel),
+    h("div",{class:"chk",style:"margin-top:14px"},h("label",{class:"sw",title:"Show only pinned models"},onlyCb,h("span")),h("span",null,"Show only pinned models in the model lists")),
+    h("div",{class:"bt",style:"margin-top:14px"},h("button",{class:"p",onclick:()=>{S.keys.push(newKey("Gemini key "+(S.keys.length+1)));save();again()}},ic("plus"),"Add API key"))));
+  if(!S.keys.length)v.append(h("div",{class:"empty"},"No API keys yet. Add one to start making Orbit content."));
+  S.keys.forEach((k,i)=>{
+    const c=h("section",{class:"kc"+(k.enabled?"":" off")});
+    const hold=h("span");const setPill=()=>hold.replaceChildren(pill(k));setPill();
+    const saved=()=>{save();chrome();say("Saved.",1500)};
+    const lab=h("input",{class:"in",value:k.label,"aria-label":"Key name"});
+    lab.onchange=()=>{k.label=lab.value.trim()||"Gemini key "+(i+1);lab.value=k.label;saved();fillMode(modeSel)};
+    const cb=h("input",{type:"checkbox","aria-label":"Use this key"});cb.checked=k.enabled;
+    cb.onchange=()=>{k.enabled=cb.checked;c.classList.toggle("off",!k.enabled);setPill();saved()};
+    c.append(h("div",{class:"kh"},lab,hold,h("label",{class:"sw",title:"Use this key"},cb,h("span"))));
+    const kin=h("input",{class:"in",type:"password",value:k.key,autocomplete:"off",spellcheck:"false","aria-label":"API key"});
+    kin.onchange=()=>{k.key=kin.value.trim();k.st.bad=false;k.st.err="";setPill();saved()};
+    const sh=h("button",{class:"g",type:"button",onclick:()=>{kin.type=kin.type==="password"?"text":"password";sh.textContent=kin.type==="password"?"Show":"Hide"}},"Show");
+    const mod=h("select",{class:"in","aria-label":"Model"});fillModels(mod,k);
+    const pb=h("button",{class:"g",type:"button"});
+    const setPb=()=>{const on=(S.pins||[]).includes(k.model);pb.replaceChildren(ic("pin"),on?"Unpin":"Pin");pb.title=on?"Remove this model from the pinned list":"Pin this model to the top of the list";pb.setAttribute("aria-pressed",on?"true":"false")};
+    setPb();modSels.push({sel:mod,k:k,setPb:setPb});
+    pb.onclick=()=>{
+      S.pins=S.pins||[];const j=S.pins.indexOf(k.model);
+      if(j>=0)S.pins.splice(j,1);else S.pins.push(k.model);
+      save();modSels.forEach(x=>{fillModels(x.sel,x.k);x.setPb()});
+      say(j>=0?"Unpinned.":"Pinned. It now shows at the top of every model list.",2500);
+    };
+    mod.onchange=()=>{k.model=mod.value;k.st.modelBad="";saved();fillMode(modeSel);setPill();setPb()};
+    const rf=h("button",{class:"g",type:"button",onclick:async()=>{
+      const src=S.keys.find(okKey)||(k.key?k:null);if(!src){say("Add a working API key first.",3000);return}
+      rf.disabled=true;say("Loading models...");
+      try{await loadModels(src,true);modSels.forEach(x=>{fillModels(x.sel,x.k);x.setPb()});say("Model list updated.",2500)}catch(e){say(e.message,6000)}
+      rf.disabled=false;
+    }},"Refresh list");
+    const tmp=h("input",{class:"in",type:"number",min:0,max:2,step:0.1,value:k.temp});
+    tmp.onchange=()=>{k.temp=Math.min(2,Math.max(0,+tmp.value||0));tmp.value=k.temp;saved()};
+    const mt=h("input",{class:"in",type:"number",min:256,max:65536,step:256,value:k.maxTokens});
+    mt.onchange=()=>{k.maxTokens=Math.min(65536,Math.max(256,Math.round(+mt.value||32000)));mt.value=k.maxTokens;saved()};
+    c.append(h("div",{class:"fg"},
+      h("div",{class:"full"},h("span",{class:"f"},"API key"),h("div",{class:"pw"},kin,sh)),
+      h("div",null,h("span",{class:"f"},"Model"),h("div",{class:"pw"},mod,pb,rf)),
+      h("details",{class:"dt full"},h("summary",null,"Advanced"),h("div",{class:"fg",style:"margin-top:10px"},
+        h("label",{class:"fl"},h("span",{class:"f"},"Temperature (0 is the most exact)"),tmp),
+        h("label",{class:"fl"},h("span",{class:"f"},"Max output tokens"),mt)))));
+    const info=h("div",{class:"info"},(k.st.modelBad&&k.st.modelBad===k.model?"This model is no longer available. Pick another model. ":"")+usedToday(k)+" requests today. "+(k.st.err?"Last error: "+k.st.err+".":k.st.last?"Last success at "+k.st.last+".":"Not used yet."));
+    const test=h("button",{class:"g",type:"button",onclick:async()=>{
+      if(!k.key){say("Paste the key first.",3000);return}
+      test.disabled=true;say("Testing "+k.label+"...");
+      try{k.st.bad=false;k.st.cool=0;k.st.modelBad="";await callKey(k,[{text:"Reply with the single word OK."}],{maxOutputTokens:64});say(k.label+" works.",3500)}
+      catch(e){say(e.message,7000)}
+      chrome();again();
+    }},"Test key");
+    const up=h("button",{class:"g",type:"button","aria-label":"Move up",title:"Move up",disabled:i===0,onclick:()=>{S.keys.splice(i-1,0,S.keys.splice(i,1)[0]);save();again()}},ic("caretu"));
+    const dn=h("button",{class:"g",type:"button","aria-label":"Move down",title:"Move down",disabled:i===S.keys.length-1,onclick:()=>{S.keys.splice(i+1,0,S.keys.splice(i,1)[0]);save();again()}},ic("caretd"));
+    const rm=h("button",{class:"dg",type:"button",onclick:()=>{
+      if(!confirm("Delete "+k.label+"?"))return;
+      S.keys.splice(i,1);if(S.pick===k.id){S.rotate="auto";S.pick=""}save();chrome();again();
+    }},ic("trash"),"Delete");
+    c.append(h("div",{class:"kf"},info,test,up,dn,rm));
+    v.append(c);
+  });
+}
+
+/* ---------- chatbot ---------- */
+const CHAT_SYS="You are the assistant inside BooksForOrbit, a private tool a teacher uses to turn textbook page photos into study content for the Orbit learning app (classes 1 to 12; Assamese, English and Hindi books). Help with explaining chapters, writing questions and answers, translating between Assamese, English and Hindi, reading text from photos, and planning Orbit content. Reply in the language the user writes in; Hinglish is fine. Be accurate and concise. If a photo is unclear or you are not sure, say so instead of guessing.";
+if(!Array.isArray(S.chat))S.chat=[];
+let chatBusy=false,chatErr="",chatImgs=[],chatDraw=null;
+const chatDefault=()=>CHAT_SYS+(S.orbitRepo?" The Orbit app code lives at "+S.orbitRepo+", but you cannot open it, so never claim to have read it.":"");
+const chatSystem=()=>(S.chatSys&&S.chatSys.trim())||chatDefault();
+function buildHist(list){
+  const hist=[];
+  list.slice(-20).forEach(m=>{const role=m.r==="user"?"user":"model",l=hist[hist.length-1];if(l&&l.role===role)l.parts[0].text+="\n"+m.t;else hist.push({role:role,parts:[{text:m.t}]})});
+  while(hist.length&&hist[0].role!=="user")hist.shift();
+  return hist;
+}
+const GCHAT="You are preparing one chapter of a school textbook for the Orbit study app. The editor's instructions and the earlier chat are your source. Photos of book pages may be attached; read them too. Make the chapter content in Orbit's format and return only JSON.\nOnly use facts, words and exercise questions that appear in the instructions, the chat or the photos. Never invent exercise questions: if none were given, return sections as an empty list.\n"+GORBIT.slice(GORBIT.indexOf("Rules:"));
+async function chatChapter(text,clear){
+  if(chatBusy)return;
+  const imgs=chatImgs.slice();
+  if(!text&&!imgs.length&&!S.chat.length){say("Write the chapter instructions in the message box first.",3500);return}
+  const no=parseInt(prompt("Chapter number in the course?","1"),10);
+  if(!no)return;
+  const pre=(prompt("Question id prefix. It must not clash with other chapters.","ch"+no+"-")||"").trim();
+  if(!pre)return;
+  chatImgs.splice(0);if(clear)clear();
+  chatBusy=true;chatErr="";
+  const label="Make chapter "+no+(text?": "+text:"")+(imgs.length?"\n["+imgs.length+(imgs.length>1?" photos":" photo")+" attached]":"");
+  const prior=buildHist(S.chat);
+  S.chat.push({r:"user",t:label});S.chat=S.chat.slice(-40);save();
+  if(chatDraw)chatDraw();
+  try{
+    const parts=[{text:GCHAT},{text:"Chapter number: "+no+"\nEditor's instructions: "+(text||"(none: use the earlier chat and the photos)")}];
+    for(const im of imgs){parts.push({inline_data:{mime_type:"image/jpeg",data:await shrink(im.f)}});URL.revokeObjectURL(im.url)}
+    if(prior.length&&prior[prior.length-1].role==="user"){const l=prior.pop();parts.unshift({text:l.parts[0].text})}
+    const res=await gemRun({contents:[...prior,{role:"user",parts:parts}]},{responseMimeType:"application/json",responseSchema:ORBIT_SCHEMA},300000);
+    let o;try{o=JSON.parse(res.text)}catch(e){throw new Error("Gemini's answer was cut off or not valid. Try again with fewer photos, or raise Max output tokens for this key.")}
+    if(!o.title)throw new Error("Gemini returned no chapter. Try again.");
+    const file=orbitJs(o,no,pre);
+    const nq=(o.sections||[]).reduce((a,x)=>a+(x.questions||[]).length,0);
+    S.chat.push({r:"model",t:"Chapter ready: "+o.title+"\n"+(o.words||[]).length+" words and "+nq+" exercise questions. Check them against the book before you use the file.",k:res.key.label,file:file,fname:"orbit-chapter-"+no+".js"});
+    S.chat.filter(m=>m.file).slice(0,-2).forEach(m=>{delete m.file});
+    S.chat=S.chat.slice(-40);save();say("");
+  }catch(e){chatErr=e.message;say("")}
+  chatBusy=false;if(chatDraw)chatDraw();
+}
+function chapterBox(m){
+  const ta=h("textarea",{class:"ed",readOnly:true,spellcheck:"false",style:"min-height:200px"});ta.value=m.file;
+  const sv=h("button",{type:"button",class:"g",onclick:async()=>{
+    const title=(m.t.split("\n")[0]||"").replace(/^Chapter ready:\s*/,"");
+    const path="chat-chapters/"+(slug(title)||"chapter")+"-"+stamp()+".js";
+    if(!confirm("Save this file to your GitHub repo as "+path+"?"))return;
+    try{say("Saving...");await put(path,u8b64(m.file),"Add chapter from chat: "+title);say("Saved to "+path,4000)}catch(e){say(e.message,5000)}
+  }},"Save to GitHub");
+  return h("div",{style:"margin-top:10px;white-space:normal"},
+    h("details",{class:"dt"},h("summary",null,"View file"),ta),
+    h("div",{class:"bt"},
+      h("button",{type:"button",class:"p",onclick:()=>dl(m.fname||"orbit-chapter.js",m.file)},ic("down"),"Download"),
+      h("button",{type:"button",class:"g",onclick:async()=>{try{await navigator.clipboard.writeText(m.file);say("Copied.",2000)}catch(e){say("Open View file and copy the text from there.",3000)}}},"Copy"),
+      ready()?sv:null));
+}
+async function chatSend(text){
+  const imgs=chatImgs.splice(0);
+  chatBusy=true;chatErr="";
+  const label=text+(imgs.length?(text?"\n":"")+"["+imgs.length+(imgs.length>1?" photos":" photo")+" attached]":"");
+  S.chat.push({r:"user",t:label});S.chat=S.chat.slice(-40);save();
+  if(chatDraw)chatDraw();
+  try{
+    const parts=[];if(text)parts.push({text:text});
+    for(const im of imgs){parts.push({inline_data:{mime_type:"image/jpeg",data:await shrink(im.f)}});URL.revokeObjectURL(im.url)}
+    if(!parts.length)parts.push({text:"(empty message)"});
+    const hist=buildHist(S.chat.slice(0,-1));
+    if(hist.length&&hist[hist.length-1].role==="user"){const l=hist.pop();parts.unshift({text:l.parts[0].text})}
+    const res=await gemRun({contents:[...hist,{role:"user",parts:parts}],system:chatSystem()},{temperature:0.7,maxOutputTokens:8192},60000);
+    S.chat.push({r:"model",t:res.text.trim()||"Gemini sent an empty answer. Try rephrasing your message.",k:res.key.label});
+    S.chat=S.chat.slice(-40);save();say("");
+  }catch(e){chatErr=e.message;say("")}
+  chatBusy=false;if(chatDraw)chatDraw();
+}
+function chatPage(v){
+  if(!S.keys.some(k=>k.enabled&&k.key)){
+    v.append(h("section",{class:"pn"},h("h2",null,"Add an API key to use the chatbot"),h("p",{class:"sub"},"The chatbot uses the same Gemini keys as the chapter maker."),h("button",{class:"p",onclick:()=>nav("keys")},ic("key"),"Open API keys")));
+    return;
+  }
+  const msgs=h("div",{class:"msgs",role:"log","aria-live":"polite"});
+  const ta=h("textarea",{class:"in",rows:1,placeholder:"Ask something, or write chapter instructions and press Make chapter","aria-label":"Message"});
+  const pg=h("div",{class:"pg",style:"margin:0 0 10px"});
+  const cam=h("input",{type:"file",accept:"image/*",capture:"environment",hidden:true});
+  const gal=h("input",{type:"file",accept:"image/*",multiple:true,hidden:true});
+  const send=h("button",{class:"p",type:"button"},ic("send"),"Send");
+  const drawImgs=()=>pg.replaceChildren(...chatImgs.map((p,i)=>h("div",{class:"th"},h("img",{src:p.url,alt:"Attached photo "+(i+1)}),h("button",{type:"button","aria-label":"Remove photo "+(i+1),onclick:()=>{URL.revokeObjectURL(p.url);chatImgs.splice(i,1);drawImgs()}},"x"))));
+  const take=inp=>{const fs=[...inp.files];inp.value="";fs.slice(0,Math.max(0,12-chatImgs.length)).forEach(f=>chatImgs.push({f:f,url:URL.createObjectURL(f)}));drawImgs()};
+  cam.onchange=()=>take(cam);gal.onchange=()=>take(gal);
+  function draw(){
+    msgs.replaceChildren();
+    if(!S.chat.length&&!chatBusy){
+      msgs.append(h("p",{class:"sub"},"Ask anything. To make an Orbit chapter, write your instructions (attach book page photos if you have them) and press Make chapter. Nothing is saved to GitHub unless you press Save."));
+      const ch=h("div",{class:"chips"});
+      ["Explain this chapter in simple words","Write 10 quiz questions with answers","Translate this to Assamese"].forEach(t=>ch.append(h("button",{class:"g",type:"button",onclick:()=>{ta.value=t;ta.focus()}},t)));
+      msgs.append(ch);
+    }
+    S.chat.forEach(m=>{
+      if(m.r==="user")msgs.append(h("div",{class:"bub u"},m.t));
+      else msgs.append(h("div",{class:"bub m"},h("div",null,m.t),m.file?chapterBox(m):null,h("div",{class:"bf"},h("small",null,m.k?"Answered by "+m.k:""),h("button",{type:"button",onclick:async()=>{try{await navigator.clipboard.writeText(m.t);say("Copied.",1500)}catch(e){say("Select and copy manually.",2500)}}},"Copy"))));
+    });
+    if(chatBusy)msgs.append(h("div",{class:"bub m mut"},"Thinking..."));
+    if(chatErr)msgs.append(h("div",{class:"bub e",role:"alert"},chatErr));
+    send.disabled=chatBusy;
+    const last=msgs.lastElementChild;if(last&&S.chat.length)last.scrollIntoView({block:"nearest"});
+  }
+  chatDraw=draw;
+  const go=()=>{const t=ta.value.trim();if(chatBusy||(!t&&!chatImgs.length))return;ta.value="";ta.style.height="";chatSend(t);drawImgs()};
+  send.onclick=go;
+  ta.oninput=()=>{ta.style.height="auto";ta.style.height=Math.min(160,ta.scrollHeight)+"px"};
+  ta.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&matchMedia("(pointer:fine)").matches){e.preventDefault();go()}};
+  const sys=h("textarea",{class:"in",rows:6,"aria-label":"Chatbot instructions"});sys.value=chatSystem();
+  sys.onchange=()=>{const t=sys.value.trim();S.chatSys=t===chatDefault()?"":t;save();say("Saved.",1500)};
+  const reset=h("button",{class:"g",type:"button",onclick:()=>{S.chatSys="";save();sys.value=chatSystem();say("Instructions reset.",1800)}},"Reset instructions");
+  const mkc=h("button",{class:"p",type:"button",title:"Make an Orbit chapter file from your instructions, this chat and attached photos",onclick:()=>chatChapter(ta.value.trim(),()=>{ta.value="";ta.style.height="";drawImgs()})},ic("spark"),"Make chapter");
+  const fresh=h("button",{class:"g",type:"button",onclick:()=>{if(S.chat.length&&!confirm("Start a new chat? The current conversation will be cleared."))return;S.chat=[];chatErr="";save();draw()}},ic("plus"),"New chat");
+  v.append(h("section",{class:"pn"},
+    h("div",{class:"row",style:"border:0;padding:0 0 12px"},h("div",{class:"tx"},h("h2",{style:"margin:0"},"Chatbot"),h("small",null,S.rotate==="one"?"Using one selected key":"Asks before switching to another key")),h("div",{class:"bt"},mkc,fresh)),
+    h("details",{class:"dt"},h("summary",null,"Chatbot instructions"),h("div",{style:"margin-top:10px"},sys,h("div",{class:"bt",style:"margin-top:8px"},reset))),
+    msgs,
+    h("div",{class:"comp"},pg,h("div",{class:"crow"},
+      h("button",{class:"g",type:"button","aria-label":"Take photo",title:"Take photo",onclick:()=>cam.click()},ic("cam")),
+      h("button",{class:"g",type:"button","aria-label":"Attach from gallery",title:"Attach from gallery",onclick:()=>gal.click()},ic("img")),
+      ta,send),cam,gal)));
+  drawImgs();draw();
+}
+
+/* ---------- settings page ---------- */
+function settingsPage(v){
+  const fl=(t,i)=>h("label",{class:"fl"},h("span",{class:"f"},t),i);
+  const o=h("input",{class:"in",value:S.owner||"",autocomplete:"off"});
+  const r=h("input",{class:"in",value:S.repo||"booksfororbit",autocomplete:"off"});
+  const br=h("input",{class:"in",value:S.branch||"main",autocomplete:"off"});
+  const tk=h("input",{class:"in",type:"password",value:S.token||"",autocomplete:"off",spellcheck:"false"});
+  const conn=h("button",{class:"p",onclick:async()=>{
+    S.owner=o.value.trim();S.repo=r.value.trim();S.branch=br.value.trim()||"main";S.token=tk.value.trim();save();
+    try{
+      say("Checking the repository...");
+      const res=await fetch(`https://api.github.com/repos/${S.owner}/${S.repo}`,{headers:{Authorization:"Bearer "+S.token}});
+      if(!res.ok){say("Could not open the repo ("+res.status+"). Check username, repo name and token.");chrome();return}
+      say("Connected.",2500);nav("dash");
+    }catch(e){say("Network error. Check your connection.")}
+  }},"Save and connect");
+  v.append(h("section",{class:"pn"},h("h2",null,"GitHub connection"),h("p",{class:"sub"},"Books and generated files are saved in this private repository."),
+    h("div",{class:"fg"},fl("GitHub username",o),fl("Repository name (private)",r),fl("Branch",br),fl("Fine-grained token (this repo only, Contents: read and write)",tk)),
+    h("div",{class:"bt",style:"margin-top:14px"},conn)));
+  const hc=h("input",{type:"checkbox","aria-label":"Keep every generated version"});hc.checked=S.history!==false;
+  hc.onchange=()=>{S.history=hc.checked;save();say("Saved.",1500)};
+  const ex=h("textarea",{class:"in",rows:3,placeholder:"Optional. For example: keep the words list to 30 terms."});ex.value=S.extra||"";
+  ex.onchange=()=>{S.extra=ex.value.trim();save();say("Saved.",1500)};
+  const orp=h("input",{class:"in",type:"text",value:S.orbitRepo||"",placeholder:"https://github.com/owner/orbit-firebase",autocomplete:"off"});
+  orp.onchange=()=>{S.orbitRepo=orp.value.trim().replace(/\.git$/,"");orp.value=S.orbitRepo;save();say("Saved.",1500)};
+  v.append(h("section",{class:"pn"},h("h2",null,"Saving generated content"),h("p",{class:"sub"},"The newest file is always saved as orbit-chapter.js in the chapter folder."),
+    h("div",{class:"chk"},h("label",{class:"sw"},hc,h("span")),h("div",null,h("b",null,"Keep every generated version"),h("div",{class:"sub",style:"margin:0"},"Copies are saved in a history folder inside the chapter, so you can restore an older one."))),
+    h("div",{style:"margin-top:14px"},fl("Default extra instructions for Gemini",ex)),
+    h("div",{style:"margin-top:14px"},fl("Orbit app repository link (added to generated files and shown as a shortcut)",orp))));
+  v.append(h("section",{class:"pn"},h("h2",null,"This device"),h("p",{class:"sub"},"The GitHub token and API keys stay only in this browser. Photos you read are sent to Google Gemini. If you lose the device, revoke the token on GitHub and the keys in Google AI Studio."),
+    h("button",{class:"dg",onclick:()=>{if(!confirm("Remove the token, API keys and all settings from this browser?"))return;try{localStorage.removeItem("bfo")}catch(e){}location.reload()}},ic("trash"),"Remove all saved settings")));
+}
+
+/* ---------- library ---------- */
+function go(n){P=P.slice(0,n);render()}
+function crumb(v){
+  const c=h("nav",{class:"crumb","aria-label":"Breadcrumb"});
+  c.append(h("a",{href:"#",onclick:e=>{e.preventDefault();go(0)}},"Library"));
+  P.forEach((x,i)=>{c.append(" / ");if(i<P.length-1)c.append(h("a",{href:"#",onclick:e=>{e.preventDefault();go(i+1)}},nm(x)));else c.append(h("b",null,nm(x)))});
+  v.append(c);
+}
+function cards(v,items,fn){
+  const g=h("div",{class:"grid"});
+  items.forEach(x=>g.append(h("button",{class:"card",onclick:()=>fn(x)},nm(x))));
+  v.append(g);return g;
+}
+const FRESH={};
+/* folder names already on GitHub under a path (falls back to the saved copy offline) */
+async function listDirs(path){
+  let a=[];try{a=(await ls(path)).filter(x=>x.type==="dir").map(x=>x.name)}catch(e){}
+  return a.concat(FRESH[path]||[]);
+}
+/* built-in names first, then anything the admin added (sorted) */
+function mergeNames(def,extra){
+  const seen=new Set(def.map(slug)),out=[...def];
+  [...new Set(extra)].filter(n=>!seen.has(slug(n))&&n!==".gitkeep").sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).forEach(n=>{seen.add(slug(n));out.push(n)});
+  return out;
+}
+/* parent: GitHub folder to create in. enter=false stays on the list so several can be added. list: names already shown. */
+async function addFolder(kind,parent,enter,list){
+  parent=parent||base();
+  const n=prompt("New "+kind+" name");
+  if(!n||!slug(n))return;
+  if(list&&list.some(x=>slug(x)===slug(n))){say("This "+kind+" already exists.",3000);return}
+  try{
+    say("Creating...");await put(parent+"/"+slug(n)+"/.gitkeep","","Add "+kind+" "+n);say("");
+    (FRESH[parent]=FRESH[parent]||[]).push(slug(n));
+    if(enter!==false)P.push(n.trim());render();
+  }catch(e){
+    if(e instanceof TypeError||!navigator.onLine){
+      /* offline: the folder is created on GitHub together with the first photo */
+      const cur=(S.lsc&&S.lsc[parent])||[];
+      if(!cur.some(x=>x.name===slug(n)))cacheLs(parent,[...cur,{name:slug(n),path:parent+"/"+slug(n),sha:"",type:"dir"}]);
+      (FRESH[parent]=FRESH[parent]||[]).push(slug(n));
+      say("No internet. The "+kind+" is saved here and will be created when the first photo uploads.",5000);
+      if(enter!==false)P.push(n.trim());render();
+    }else say(e.message);
+  }
+}
+/* cards + a dashed "+ Add" card */
+function listWithAdd(v,names,kind,parent,onPick,enter){
+  const g=cards(v,names,onPick);
+  g.append(h("button",{class:"card add",onclick:()=>addFolder(kind,parent,enter,names)},"+ Add "+kind));
+  return g;
+}
+async function libPage(v){
+  crumb(v);
+  const L=P.length;
+  if(L===0){
+    const gs=Object.keys(G);
+    const dirs=await Promise.all(gs.map(g=>listDirs("books/"+g)));
+    gs.forEach((g,i)=>{
+      v.append(h("h3",{class:"sec"},g));
+      listWithAdd(v,mergeNames(G[g],dirs[i]),g==="Boards"?"board":"school","books/"+g,o=>{P=[g,o];render()},false);
+    });
+  }
+  else if(L===1){
+    v.append(h("h3",{class:"sec"},P[0]));
+    listWithAdd(v,mergeNames(G[P[0]]||[],await listDirs(base())),P[0]==="Boards"?"board":"school","books/"+slug(P[0]),o=>{P=[P[0],o];render()},false);
+  }
+  else if(L===2){
+    v.append(h("h3",{class:"sec"},"Class"));
+    listWithAdd(v,mergeNames(CLASSES,await listDirs(base())),"class",base(),c=>{P.push(c);render()},false);
+  }
+  else if(L===3){
+    v.append(h("h3",{class:"sec"},"Medium"));
+    listWithAdd(v,mergeNames(MED,await listDirs(base())),"medium",base(),m=>{P.push(m);render()},false);
+  }
+  else if(L===4||L===5){
+    if(L===5&&P[4]==="All"){await photos(v);return}
+    const kind=L===4?"subject":"chapter";
+    v.append(h("h3",{class:"sec"},kind==="subject"?"Subjects":"Chapters"));
+    if(L===4)v.append(h("p",{class:"sub"},"All: put photos of any subjects here. The AI finds the subject and chapter of each page and sorts them for you."));
+    let d=[];try{d=(await ls(base())).filter(x=>x.type==="dir"&&x.name[0]!=="_").map(x=>x.name)}catch(e){if(navigator.onLine)say(e.message)}
+    d=d.filter(x=>x!=="All");
+    const g=cards(v,L===4?["All",...d]:d,n=>{P.push(n);render()});
+    g.append(h("button",{class:"card add",onclick:()=>addFolder(kind,null,true,L===4?["All",...d]:d)},"+ Add "+kind));
+    if(!d.length)v.append(h("div",{class:"empty",style:"margin-top:12px"},"Empty. Add the first "+kind+"."));
+    if(L===5)v.append(filesPanel(base()));
+  }else if(L===6)await photos(v);
+}
+
+/* ---------- files kept per subject (patch, PDF, documents) ---------- */
+function filesPanel(dir){
+  const docs=dir+"/_documents";
+  const pn=h("section",{class:"pn"},h("h2",null,"Files (patch, PDF, documents)"),
+    h("p",{class:"sub"},"Keep patches, PDFs and any other documents for this folder here. They are saved in its _documents folder."));
+  const list=h("div",{class:"rows"}),inp=h("input",{type:"file",multiple:true,hidden:true});
+  async function load(){
+    list.replaceChildren(h("small",{class:"mut"},"Loading..."));
+    let a=[];
+    try{a=(await ls(docs)).filter(x=>x.type==="file"&&x.name!==".gitkeep")}
+    catch(e){list.replaceChildren(h("div",{class:"empty"},navigator.onLine?e.message:"No internet, so files cannot be shown."));return}
+    list.replaceChildren();
+    if(!a.length){list.append(h("div",{class:"empty"},"No files yet."));return}
+    a.forEach(it=>list.append(h("div",{class:"row"},
+      h("div",{class:"tx"},h("b",null,it.name),h("small",null,it.size?fmt(it.size):"")),
+      h("button",{class:"g",type:"button",onclick:()=>dlFile(it)},ic("down"),"Download"),
+      h("button",{class:"dg",type:"button","aria-label":"Delete "+it.name,onclick:async()=>{
+        if(!confirm("Delete "+it.name+"?"))return;
+        try{say("Deleting...");await del(it.path,it.sha);say("Deleted.",2000);load()}catch(e){say(e.message)}
+      }},ic("trash")))));
+  }
+  inp.onchange=async()=>{
+    const fs=[...inp.files];inp.value="";if(!fs.length)return;
+    if(!navigator.onLine){say("No internet. Files can be added only when you are online.",4000);return}
+    let ok=0;
+    for(const f of fs){
+      if(f.size>50e6){say(f.name+" is bigger than 50 MB, so it was skipped.",5000);continue}
+      try{
+        const name=f.name.replace(/[\/\\?#%]+/g,"").trim()||"file";
+        say("Uploading "+name+"...");
+        const cur=(await ls(docs,true)).find(x=>x.name===name);
+        if(cur&&!confirm(name+" already exists. Replace it?"))continue;
+        await put(docs+"/"+name,await blobB64(f),"Add file "+name,cur&&cur.sha);ok++;
+      }catch(e){say(e.message,6000)}
+    }
+    if(ok)say(ok+(ok===1?" file":" files")+" saved.",3000);
+    load();
+  };
+  pn.append(list,h("div",{class:"bt",style:"margin-top:12px"},h("button",{class:"p",type:"button",onclick:()=>inp.click()},ic("up"),"Add files"),inp));
+  load();
+  return pn;
+}
+
+/* ---------- AI sort: find subject and chapter of mixed photos ---------- */
+const SORT_SCHEMA={type:"ARRAY",items:{type:"OBJECT",properties:{photo:{type:"INTEGER"},subject:{type:"STRING"},chapter_no:{type:"INTEGER"},chapter_title:{type:"STRING"},confident:{type:"BOOLEAN"}},required:["photo","subject","chapter_no","chapter_title","confident"]}};
+const cleanName=t=>String(t||"").replace(/[\/\\?#%:*"<>|]+/g," ").replace(/\s+/g," ").trim().replace(/\.+$/,"");
+const chapName=(no,title)=>no>0?("Chapter "+no+(title?" "+title.slice(0,40).trim():"")):(title.slice(0,50).trim()||"Unknown chapter");
+async function detectPlan(items,known){
+  const res=[];let last=null;known=[...known];
+  for(let i=0;i<items.length;i+=20){
+    const chunk=items.slice(i,i+20);
+    const parts=[{text:"Each photo below is one page of a school textbook or workbook (Assam, India; the text may be Assamese, Bengali, English or Hindi). For every photo give: subject = the subject of the book in English (for example Mathematics, General Science, Social Science, English, Assamese, Hindi). "+(known.length?"Reuse one of these existing subject names exactly when it fits: "+known.join(", ")+". ":"")+"chapter_no = the chapter number as printed on the page or its running header (0 if not visible); chapter_title = the chapter title as printed, in the book's own language (empty if not visible). A page with no heading that clearly continues the previous photo belongs to the same chapter, so repeat its subject and chapter. "+(last?"The photo just before this batch was subject \""+last.subject+"\", chapter "+last.no+" \""+last.title+"\". ":"")+"Set confident to false for covers, blurry, unreadable or unrelated pages. Return one entry per photo, with photo = its number."}];
+    for(let k=0;k<chunk.length;k++){
+      say("Loading photo "+(i+k+1)+" of "+items.length+"...");
+      const r=await gh(chunk[k].path,{},true);if(!r.ok)throw new Error("Could not load "+chunk[k].name);
+      let b64;try{b64=await blobB64(await shrinkTo(await r.blob(),1100,.6))}catch(e){b64=await blobB64(await (await gh(chunk[k].path,{},true)).blob())}
+      parts.push({text:"--- Photo "+(k+1)+" ---"});parts.push({inline_data:{mime_type:"image/jpeg",data:b64}});
+    }
+    const out=await gemRun(parts,{responseMimeType:"application/json",responseSchema:SORT_SCHEMA});
+    let arr;try{arr=JSON.parse(out.text)}catch(e){throw new Error("Gemini's answer could not be read. Try again.")}
+    if(!Array.isArray(arr))arr=[];
+    chunk.forEach((it,k)=>{
+      const m=arr.find(x=>x&&+x.photo===k+1)||{};
+      const subject=cleanName(m.subject),no=+m.chapter_no||0,title=cleanName(m.chapter_title);
+      const r={it:it,subject:subject,no:no,title:title,ok:!!subject&&m.confident!==false};
+      res.push(r);
+      if(r.ok){last=r;if(!known.some(x=>x.toLowerCase()===subject.toLowerCase()))known.push(subject)}
+    });
+  }
+  return res;
+}
+
+async function photos(v){
+  const mixed=P.length===5;
+  const dir=base();
+  await qReady;
+  let all=[],items=[];
+  try{all=await ls(dir)}catch(e){if(!(e instanceof TypeError)&&navigator.onLine){say(e.message);return}}
+  items=all.filter(x=>/\.(jpe?g|png|webp)$/i.test(x.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+  const hasOrbit=all.some(x=>x.name==="orbit-chapter.js");
+  v.append(h("section",{class:"pn"},h("div",{class:"row",style:"border:0;padding:0"},
+    h("div",{class:"tx"},h("b",{style:"font-size:17px;white-space:normal"},mixed?"All subjects (mixed photos)":nm(P[5])),h("small",null,items.length+(items.length===1?" page photo":" page photos"))),
+    mixed?null:h("span",{class:"st "+(hasOrbit?"ok":"")},hasOrbit?"Orbit file ready":"No Orbit file yet"),items.length?h("button",{class:"g",type:"button",onclick:()=>{selecting=true;drawPages();pagesPn.scrollIntoView({behavior:"smooth"})}},"Select photos"):null)));
+
+  /* add pages: camera + gallery. Every photo is saved on this device at once. */
+  const addp=h("section",{class:"pn"},h("h2",null,"Add pages"),h("p",{class:"sub"},(mixed?"Add pages of any subject, in any order. ":"")+"Take photos or pick them from the gallery. Pages are numbered in the order you add them. Photos upload only when you press Upload. Without internet they stay on this device."));
+  const cam=h("input",{type:"file",accept:"image/*",capture:"environment",hidden:true});
+  const gal=h("input",{type:"file",accept:"image/*",multiple:true,hidden:true});
+  const pg=h("div",{class:"pg"}),actions=h("div",{class:"bt",style:"margin-top:12px"});
+  const urlOf=r=>r.url||(r.url=URL.createObjectURL(r.blob));
+  async function doUp(btn){
+    btn.disabled=true;
+    for(const r of Q.filter(x=>x.dir===dir&&x.state==="draft")){r.state="queued";if(r.id>0)try{await qSet(r)}catch(e){}}
+    qBar();draw();
+    if(navigator.onLine&&qMode==="auto"){await sync(true);if(view==="lib"&&isPhotoView()&&base()===dir&&!Q.some(r=>r.dir===dir&&r.state==="queued"))render()}
+    else say("Saved on this device. Press Upload now when internet is back.",5000);
+  }
+  function draw(){
+    const mine=Q.filter(r=>r.dir===dir).sort((a,b)=>a.seq-b.seq);
+    const ds=mine.filter(r=>r.state==="draft"),qd=mine.length-ds.length;
+    pg.replaceChildren(...mine.map((r,i)=>h("div",{class:"th"+(r.state==="queued"?" wait":"")},
+      h("img",{src:urlOf(r),alt:"New page "+(i+1)}),
+      h("button",{type:"button","aria-label":"Remove photo "+(i+1),onclick:async()=>{await dropRec(r);draw();qBar()}},"x"),
+      r.state==="queued"?h("span",{class:"tg"},"Waiting"):null)));
+    actions.replaceChildren();
+    if(ds.length){
+      const w=ds.length+(ds.length===1?" photo":" photos");
+      actions.append(h("button",{class:"p",onclick:e=>doUp(e.currentTarget)},ic("up"),navigator.onLine?"Upload "+w:"Save "+w+" for later"),
+        h("button",{class:"g",onclick:async()=>{if(ds.length>1&&!confirm("Remove all "+ds.length+" photos that are not uploaded yet?"))return;for(const r of ds)await dropRec(r);draw()}},"Clear"));
+    }
+    if(qd)actions.append(h("small",{class:"mut"},qd+(qd===1?" photo is":" photos are")+" saved on this device. Use the Upload now button when internet is available."));
+  }
+  qHook=draw;
+  const take=async(inp,sort)=>{
+    const fs=[...inp.files];inp.value="";if(!fs.length)return;
+    if(sort)fs.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+    let n=0,dup=0,i=0;
+    const seen=new Set([...Q.map(r=>r.sha),...qLog.map(x=>x.sha)].filter(Boolean)),repo=await repoShas(true);
+    for(const f of fs){
+      say("Preparing photo "+(++i)+" of "+fs.length+"...");
+      let bl;try{bl=await shrinkBlob(f)}catch(e){bl=f}
+      const sh=await gitSha(bl);
+      if(sh&&(seen.has(sh)||repo.has(sh))){dup++;continue}
+      if(sh)seen.add(sh);
+      await qNew(dir,bl,sh);n++;
+      if(n%10===0)draw();
+    }
+    draw();say(n+(n===1?" photo":" photos")+" added"+(dup?". "+dup+(dup===1?" duplicate was skipped":" duplicates were skipped"):"")+". Check the count below, then press Upload.",6000);
+  };
+  cam.onchange=()=>take(cam,false);gal.onchange=()=>take(gal,true);
+  addp.append(h("div",{class:"bt"},
+    h("button",{class:"p",type:"button",onclick:()=>cam.click()},ic("cam"),"Take photo"),
+    h("button",{class:"g",type:"button",onclick:()=>gal.click()},ic("img"),"Choose from gallery"),cam,gal),pg,actions);
+  v.append(addp);draw();
+
+  v.append(filesPanel(dir));
+
+  if(!items.length){v.append(h("div",{class:"empty"},navigator.onLine?"No photos yet. Add the pages above.":"No internet, so saved pages cannot be shown. New photos are kept on this device until you upload them."));return}
+
+  if(mixed){
+    /* sort with AI */
+    const sp=h("section",{class:"pn"},h("h2",null,"Sort with AI"),
+      h("p",{class:"sub"},"Gemini reads the pages in this folder, finds the subject and chapter of each one and shows you a plan. Nothing moves until you press Move into folders."));
+    const plan=h("div"),go=h("button",{class:"p",type:"button"},ic("spark"),"Detect subjects and chapters");
+    const parent="books/"+P.slice(0,4).map(slug).join("/");
+    go.onclick=async()=>{
+      const calls=Math.ceil(items.length/20);
+      if(!confirm("Gemini will read "+items.length+" photos in "+calls+(calls===1?" request":" requests")+". Continue?"))return;
+      go.disabled=true;plan.replaceChildren();
+      try{
+        const known=(await listDirs(parent)).filter(x=>x!=="All"&&x[0]!=="_");
+        const res=await detectPlan(items,known);say("");
+        const groups=new Map(),unsure=[];
+        res.forEach(r=>{
+          if(!r.ok){unsure.push(r);return}
+          const key=r.subject.toLowerCase()+"|"+(r.no>0?r.no:"t:"+r.title.toLowerCase());
+          if(!groups.has(key))groups.set(key,{subject:r.subject,no:r.no,title:r.title,list:[]});
+          const g=groups.get(key);if(!g.title&&r.title)g.title=r.title;g.list.push(r.it);
+        });
+        const rows=[...groups.values()].map(g=>({g:g,use:true,sub:g.subject,ch:chapName(g.no,g.title),def:chapName(g.no,g.title)}));
+        plan.append(h("h3",{class:"sec"},"Plan"));
+        if(!rows.length)plan.append(h("div",{class:"empty"},"The AI could not tell the subject of any page. Try clearer photos."));
+        rows.forEach(r=>{
+          const cb=h("input",{type:"checkbox","aria-label":"Move this group"});cb.checked=true;cb.onchange=()=>{r.use=cb.checked};
+          const si=h("input",{class:"in",value:r.sub});si.oninput=()=>{r.sub=si.value};
+          const ci=h("input",{class:"in",value:r.ch});ci.oninput=()=>{r.ch=ci.value};
+          plan.append(h("div",{class:"sg"},h("div",{class:"fg"},
+            h("label",{class:"fl"},h("span",{class:"f"},"Subject"),si),
+            h("label",{class:"fl"},h("span",{class:"f"},"Chapter folder"),ci)),
+            h("div",{class:"chk",style:"margin-top:10px"},h("label",{class:"sw"},cb,h("span")),h("span",{class:"mut"},"Move "+r.g.list.length+(r.g.list.length===1?" page":" pages")))));
+        });
+        if(unsure.length)plan.append(h("p",{class:"note"},unsure.length+(unsure.length===1?" page is":" pages are")+" not clear enough ("+unsure.slice(0,6).map(x=>x.it.name).join(", ")+(unsure.length>6?", ...":"")+"). They stay in All."));
+        const mv=h("button",{class:"p",type:"button"},"Move into folders");
+        mv.onclick=async()=>{
+          const use=rows.filter(r=>r.use&&cleanName(r.sub)&&cleanName(r.ch));
+          if(!use.length){say("Nothing to move.",3000);return}
+          const n=use.reduce((a,r)=>a+r.g.list.length,0);
+          if(!confirm("Move "+n+" photos into "+use.length+(use.length===1?" chapter folder?":" chapter folders?")))return;
+          mv.disabled=true;
+          try{
+            const changes=[],cnt={};
+            for(const r of use){
+              const sp0=parent+"/"+slug(cleanName(r.sub));
+              let name=cleanName(r.ch);
+              if(r.ch===r.def&&r.g.no>0){
+                const ex=(await listDirs(sp0)).find(d=>((d.match(/\d+/)||[])[0])===String(r.g.no)&&d[0]!=="_");
+                if(ex)name=ex;
+              }
+              const dest=sp0+"/"+slug(name);
+              if(cnt[dest]===undefined){const ex=await ls(dest,true);cnt[dest]=Math.max(0,...ex.map(x=>+((x.name.match(/^page-(\d+)/)||[])[1]||0)))}
+              for(const it of r.g.list){
+                const ext=(it.name.match(/\.(jpe?g|png|webp)$/i)||[".jpg"])[0].toLowerCase();
+                cnt[dest]++;
+                changes.push({path:dest+"/page-"+String(cnt[dest]).padStart(3,"0")+ext,sha:it.sha},{path:it.path,sha:null});
+              }
+            }
+            say("Moving "+n+" photos...");
+            await commitTree(changes,"Sort "+n+" photos from All into subject folders");
+            say("Done. "+n+" photos moved.",4000);render();
+          }catch(e){say(e.message,8000);mv.disabled=false}
+        };
+        plan.append(h("div",{class:"bt",style:"margin-top:12px"},mv,h("button",{class:"g",type:"button",onclick:()=>plan.replaceChildren()},"Cancel")));
+      }catch(e){say(e.message,9000)}
+      go.disabled=false;
+    };
+    sp.append(h("div",{class:"bt"},go,h("button",{class:"g",type:"button",onclick:()=>nav("keys")},ic("key"),"Manage keys")),plan);
+    v.append(sp);
+  }else{
+  /* make Orbit content */
+  const ed=h("div");
+  const dlName=n=>slug(P[5])+"-"+n;
+  const openFile=async(title,t,ro)=>{
+    try{
+      say("Loading...");
+      const r=await gh(t.path,{},true);const txt=await r.text();say("");
+      ed.replaceChildren();const b=h("section",{class:"pn"});
+      b.append(h("h2",null,title));
+      const ta=h("textarea",{class:"ed",spellcheck:"false"});ta.value=txt;if(ro)ta.readOnly=true;b.append(ta);
+      const bar=h("div",{class:"bt"});
+      if(!ro)bar.append(h("button",{class:"p",onclick:async()=>{
+        try{say("Saving...");const cur=await ls(dir);const c=cur.find(x=>x.path===t.path);
+          await put(t.path,u8b64(ta.value),"Edit "+t.name,c&&c.sha);say("Saved.",2500);render()}catch(e){say(e.message)}
+      }},"Save changes"));
+      bar.append(h("button",{class:"g",onclick:()=>dl(dlName(t.name),ta.value)},ic("down"),"Download"),h("button",{class:"g",onclick:async()=>{try{await navigator.clipboard.writeText(ta.value);say("Copied.",2000)}catch(e){ta.select();say("Select and copy manually.")}}},"Copy"),h("button",{class:"g",onclick:()=>ed.replaceChildren()},"Close"));
+      b.append(bar);ed.append(b);b.scrollIntoView({behavior:"smooth"});
+    }catch(e){say(e.message)}
+  };
+  const cls=(P[2].match(/\d+/)||[""])[0];
+  const ini=nm(P[4]).split(/\s+/).map(w=>w[0]).join("").toLowerCase().replace(/[^a-z]/g,"")||"q";
+  const dn=+((P[5].match(/\d+/)||[1])[0]);
+  const ino=h("input",{class:"in",type:"text",value:dn});
+  const ipre=h("input",{class:"in",type:"text",value:ini+cls+"c"+dn+"-"});
+  ino.oninput=()=>{const n=+ino.value||1;ipre.value=ini+cls+"c"+n+"-"};
+  const ksel=h("select",{class:"in"});fillMode(ksel);ksel.onchange=()=>setMode(ksel.value);
+  const extra=h("textarea",{class:"in",rows:3,placeholder:"Optional. For example: keep the words list to 30 terms."});extra.value=S.extra||"";
+  const mk=h("button",{class:"p",onclick:async()=>{
+    const n=+ino.value;if(!n){say("Type the chapter number.");return}
+    if(hasOrbit&&!confirm("Replace the current orbit-chapter.js?"+(S.history!==false?" The old file stays in Saved versions.":"")))return;
+    mk.disabled=true;
+    try{const k=await makeOrbit(items,all,dir,n,ipre.value.trim(),extra.value.trim());say("orbit-chapter.js saved using "+k.label+".",5000);render()}
+    catch(e){say(e.message);mk.disabled=false}
+  }},ic("spark"),hasOrbit?"Make again":"Make Orbit chapter");
+  const gp=h("section",{class:"pn"},h("h2",null,"Make Orbit content"),
+    h("p",{class:"sub"},"Gemini reads all page photos and saves orbit-chapter.js in this chapter's folder."),
+    h("label",{class:"fl",style:"max-width:260px"},h("span",{class:"f"},"Chapter number"),ino),
+    h("details",{class:"dt",style:"margin-top:12px"},h("summary",null,"More options"),
+      h("div",{class:"fg",style:"margin-top:10px"},
+        h("label",{class:"fl"},h("span",{class:"f"},"Question id prefix (must not clash with other courses)"),ipre),
+        h("label",{class:"fl"},h("span",{class:"f"},"API key to use"),ksel),
+        h("label",{class:"fl full"},h("span",{class:"f"},"Extra instructions"),extra))),
+    h("div",{class:"bt",style:"margin-top:14px"},mk));
+  const of=all.find(x=>x.name==="orbit-chapter.js");
+  if(of)gp.querySelector(".bt").append(h("button",{class:"g",onclick:()=>openFile("orbit-chapter.js",of)},"Open Orbit file"),h("button",{class:"g",onclick:()=>dlRemote(of,dlName(of.name))},ic("down"),"Download"));
+  gp.querySelector(".bt").append(h("button",{class:"g",onclick:()=>nav("keys")},ic("key"),"Manage keys"));
+  const ol2=orbitLink();if(ol2)gp.querySelector(".bt").append(ol2);
+  v.append(gp,ed);
+
+  /* saved versions */
+  const vp=h("details",{class:"pn dt"},h("summary",null,"Saved versions"),h("p",{class:"sub",style:"margin-top:8px"},"Restore an earlier version to make it the current orbit-chapter.js."));
+  const vl=h("div",{class:"rows"});vp.append(vl);v.append(vp);
+  (async()=>{
+    let hl=[];
+    try{hl=(await ls(dir+"/history")).filter(x=>/^orbit-chapter-.*\.js$/.test(x.name))}catch(e){}
+    if(!hl.length){vl.append(h("div",{class:"empty"},S.history===false?"Version history is off. Turn it on in Settings.":"No saved versions yet. They appear after you make Orbit content."));return}
+    hl.sort((a,b)=>b.name.localeCompare(a.name));
+    hl.slice(0,12).forEach(it=>{
+      const m=it.name.match(/(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})(\d{2})/);
+      const lab=m?`${m[3]}-${m[2]}-${m[1]} ${m[4]}:${m[5]}`:"Earlier version";
+      vl.append(h("div",{class:"row"},h("div",{class:"tx"},h("b",null,lab),h("small",null,it.name)),
+        h("button",{class:"g",onclick:()=>openFile("Version "+lab,it,true)},"View"),
+        h("button",{class:"g",title:"Download","aria-label":"Download "+lab,onclick:()=>dlRemote(it,dlName(it.name))},ic("down")),
+        h("button",{class:"g",onclick:async()=>{
+          if(!confirm("Make "+lab+" the current orbit-chapter.js?"))return;
+          try{
+            say("Restoring...");
+            const r=await gh(it.path,{},true);if(!r.ok)throw new Error("Could not load that version.");
+            const txt=await r.text();const cur=await ls(dir);const c=cur.find(x=>x.name==="orbit-chapter.js");
+            await put(dir+"/orbit-chapter.js",u8b64(txt),"Restore Orbit chapter version "+it.name,c&&c.sha);
+            say("Restored.",3000);render();
+          }catch(e){say(e.message)}
+        }},"Restore")));
+    });
+  })();
+
+
+  }
+
+  /* page photos: select and delete */
+  const sel=new Set(),urlCache={},imgEls={};let selecting=false;
+  const pagesPn=h("section",{class:"pn"});v.append(pagesPn);
+  function drawPages(){
+    pagesPn.replaceChildren(h("h2",null,"Pages ("+items.length+")"));
+    const tb=h("div",{class:"bt",style:"margin-bottom:12px"});
+    if(!selecting)tb.append(h("button",{class:"g",type:"button",onclick:()=>{selecting=true;drawPages()}},"Select"));
+    else{
+      const allOn=sel.size===items.length;
+      tb.append(
+        h("button",{class:"g",type:"button",onclick:()=>{if(allOn)sel.clear();else items.forEach(it=>sel.add(it.path));drawPages()}},allOn?"Unselect all":"Select all"),
+        h("button",{class:"dg",type:"button",disabled:!sel.size,onclick:async()=>{
+          if(!sel.size)return;
+          if(!confirm("Delete "+sel.size+(sel.size===1?" photo":" photos")+" from GitHub? This cannot be undone."))return;
+          try{say("Deleting "+sel.size+" photos...");await commitTree([...sel].map(p=>({path:p,sha:null})),"Delete "+sel.size+" page photos from "+dir);say("Deleted.",3000);render()}
+          catch(e){say(e.message,8000)}
+        }},ic("trash"),"Delete selected ("+sel.size+")"),
+        h("button",{class:"g",type:"button",onclick:()=>{selecting=false;sel.clear();drawPages()}},"Done"));
+    }
+    pagesPn.append(tb);
+    const g=h("div",{class:"grid"});pagesPn.append(g);
+    for(const it of items){
+      const im=h("img",{alt:it.name});imgEls[it.path]=im;if(urlCache[it.path])im.src=urlCache[it.path];
+      const on=sel.has(it.path);
+      g.append(h("div",{class:"ph"+(selecting?" selm":"")+(on?" sel":""),onclick:selecting?()=>{if(sel.has(it.path))sel.delete(it.path);else sel.add(it.path);drawPages()}:null},im,
+        selecting?h("span",{class:"ck","aria-hidden":"true"},on?"\u2713":""):h("button",{"aria-label":"Delete "+it.name,onclick:async()=>{
+          if(!confirm("Delete "+it.name+"?"))return;
+          try{await del(it.path,it.sha);render()}catch(e){say(e.message)}
+        }},"x"),h("span",null,it.name)));
+    }
+  }
+  drawPages();
+  let qi=0;
+  const worker=async()=>{
+    while(qi<items.length){
+      const it=items[qi++];
+      try{const r=await gh(it.path,{},true);if(r.ok)urlCache[it.path]=URL.createObjectURL(await r.blob())}catch(e){}
+      const im=imgEls[it.path];if(im&&urlCache[it.path])im.src=urlCache[it.path];
+    }
+  };
+  await Promise.all([worker(),worker(),worker(),worker()]);
+}
+render();
+</script></body></html>
