@@ -1,12 +1,7 @@
 {
  "state": "working",
  "message": "Sorting 155 photos of Adarsha Jatiya Bidyalay / Class 3 / English Medium into chapter folders.",
- "current": {
-  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/All",
-  "pages": 155,
-  "startedAt": "2026-12-05T12:29:54.545Z",
-  "sorting": true
- },
+ "current": null,
  "totals": {
   "chapters": 7,
   "done": 7,
@@ -14,12 +9,19 @@
   "failed": 0,
   "waitingForPhotos": 0,
   "otherFolders": 12,
-  "unsortedPhotos": 155,
+  "unsortedPhotos": 169,
   "unsurePhotos": 5
  },
  "next": [],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/All",
+   "at": "2026-12-05T12:31:50.235Z",
+   "result": "failed",
+   "error": "Sorting: Gemini sort answer could not be read",
+   "try": 1
+  },
   {
    "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/All",
    "at": "2026-12-05T11:32:27.200Z",
@@ -122,5 +124,5 @@
   "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/All/page-029.jpg",
   "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/All/page-030.jpg"
  ],
- "updatedAt": "2026-12-05T12:29:54.545Z"
+ "updatedAt": "2026-12-05T12:31:50.249Z"
 }
