@@ -1,6 +1,6 @@
 {
- "state": "working",
- "message": "Sorted 153 photos into 58 chapter folder(s); 2 unclear page(s) stay in All.",
+ "state": "waiting-next-run",
+ "message": "51 chapter(s) left. Continues in the next run (every 30 minutes).",
  "current": null,
  "totals": {
   "chapters": 58,
@@ -151,7 +151,7 @@
  "failed": {},
  "runs": {
   "lastStart": "2026-12-05T14:52:09.494Z",
-  "lastEnd": "2026-12-05T14:03:53.928Z",
+  "lastEnd": "2026-12-05T15:33:26.418Z",
   "madeLastRun": 0
  },
  "remake": [],
@@ -164,6 +164,6 @@
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/All/page-093.jpg",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/All/page-113.jpg"
  ],
- "updatedAt": "2026-12-05T15:33:24.290Z",
+ "updatedAt": "2026-12-05T15:33:26.418Z",
  "sortFailed": {}
 }
