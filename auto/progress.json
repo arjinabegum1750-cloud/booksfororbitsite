@@ -1,6 +1,6 @@
 {
- "state": "working",
- "message": "Finished Assamese / Chapter-7-থকত-ছানী-কোন.",
+ "state": "waiting-next-run",
+ "message": "44 chapter(s) left. Continues in the next run (every 30 minutes).",
  "current": null,
  "totals": {
   "chapters": 88,
@@ -661,8 +661,8 @@
  },
  "runs": {
   "lastStart": "2026-12-05T20:50:57.804Z",
-  "lastEnd": "2026-12-05T20:42:26.481Z",
-  "madeLastRun": 11
+  "lastEnd": "2026-12-05T21:32:13.527Z",
+  "madeLastRun": 7
  },
  "remake": [],
  "sortUnsure": [
@@ -682,6 +682,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T21:31:41.273Z",
+ "updatedAt": "2026-12-05T21:32:13.527Z",
  "sortFailed": {}
 }
