@@ -1,6 +1,6 @@
 {
- "state": "working",
- "message": "Finished social science / Chapter-2-মহাত্মা-গান্ধী-আৰু-ভাৰতৰ-স্বাধীনতা-সংগ্ৰ.",
+ "state": "waiting-next-run",
+ "message": "71 chapter(s) left. Continues in the next run (every 30 minutes).",
  "current": null,
  "totals": {
   "chapters": 88,
@@ -299,8 +299,8 @@
  "failed": {},
  "runs": {
   "lastStart": "2026-12-05T17:48:44.047Z",
-  "lastEnd": "2026-12-05T17:36:32.831Z",
-  "madeLastRun": 1
+  "lastEnd": "2026-12-05T18:29:42.102Z",
+  "madeLastRun": 9
  },
  "remake": [],
  "sortUnsure": [
@@ -320,6 +320,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T18:29:09.493Z",
+ "updatedAt": "2026-12-05T18:29:42.102Z",
  "sortFailed": {}
 }
