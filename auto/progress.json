@@ -1,23 +1,19 @@
 {
  "state": "working",
- "message": "Making General Science / Chapter-12-শব্দ (Class 9, SEBA). 57 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-12-শব্দ",
-  "pages": 11,
-  "startedAt": "2026-12-05T20:13:39.149Z"
- },
+ "message": "Finished General Science / Chapter-12-শব্দ.",
+ "current": null,
  "totals": {
   "chapters": 88,
-  "done": 30,
-  "pending": 58,
+  "done": 31,
+  "pending": 57,
   "failed": 0,
-  "waitingForPhotos": 1,
+  "waitingForPhotos": 0,
   "otherFolders": 26,
   "unsortedPhotos": 0,
   "unsurePhotos": 12
  },
  "next": [
-  "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-12-শব্দ",
+  "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-8-NERVOUS-SYSTEM",
   "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-13-আমি-অসুস্থ-হওঁ-কিয়",
   "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-14-প্ৰাকৃতিক-সম্পদ",
   "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-15-খাদ্য-সম্পদৰ-উৎকৰ্ষ-সাধন",
@@ -26,10 +22,21 @@
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-1-অ'-ফুল-অ'-ফুল",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-2-বাঘৰ-বিয়া"
  ],
- "waiting": [
-  "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-8-NERVOUS-SYSTEM"
- ],
+ "waiting": [],
  "recent": [
+  {
+   "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-12-শব্দ",
+   "at": "2026-12-05T20:16:45.328Z",
+   "result": "done",
+   "title": "শব্দ",
+   "words": 22,
+   "questions": 39,
+   "unclear": 0,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 186,
+   "check": ""
+  },
   {
    "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-11-কাৰ্য-আৰু-শক্তি",
    "at": "2026-12-05T20:13:05.597Z",
@@ -506,6 +513,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T20:13:39.149Z",
+ "updatedAt": "2026-12-05T20:16:46.255Z",
  "sortFailed": {}
 }
