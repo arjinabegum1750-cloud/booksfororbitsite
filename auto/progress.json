@@ -1,6 +1,6 @@
 {
  "state": "working",
- "message": "Sorting photos of SEBA / Class 9 / Assamese Medium / All: 50 of 172 checked, 47 moved into chapter folders so far.",
+ "message": "Sorting photos of SEBA / Class 9 / Assamese Medium / All: 60 of 172 checked, 55 moved into chapter folders so far.",
  "current": {
   "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/All",
   "pages": 172,
@@ -8,14 +8,14 @@
   "sorting": true
  },
  "totals": {
-  "chapters": 75,
+  "chapters": 76,
   "done": 7,
-  "pending": 68,
+  "pending": 69,
   "failed": 0,
   "waitingForPhotos": 0,
   "otherFolders": 25,
-  "unsortedPhotos": 122,
-  "unsurePhotos": 13
+  "unsortedPhotos": 112,
+  "unsurePhotos": 15
  },
  "next": [
   "books/Boards/SEBA/Class-10/Assamese-Medium/English/Chapter-1-A-Letter-to-God",
@@ -181,8 +181,10 @@
   "books/Boards/SEBA/Class-10/Assamese-Medium/All/page-030.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-001.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-002.jpg",
-  "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-003.jpg"
+  "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-003.jpg",
+  "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
+  "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T17:04:38.103Z",
+ "updatedAt": "2026-12-05T17:06:45.692Z",
  "sortFailed": {}
 }
