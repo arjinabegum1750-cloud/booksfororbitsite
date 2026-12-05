@@ -1,15 +1,11 @@
 {
  "state": "working",
- "message": "Making General Science / Chapter-2 (Class 9, SEBA). 67 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-2",
-  "pages": 6,
-  "startedAt": "2026-12-05T19:10:31.457Z"
- },
+ "message": "Finished General Science / Chapter-2.",
+ "current": null,
  "totals": {
   "chapters": 88,
-  "done": 20,
-  "pending": 68,
+  "done": 21,
+  "pending": 67,
   "failed": 0,
   "waitingForPhotos": 1,
   "otherFolders": 26,
@@ -17,19 +13,32 @@
   "unsurePhotos": 12
  },
  "next": [
-  "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-2",
   "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-3-অণু-আৰু-পৰমাণু",
   "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-4-পৰমাণুৰ-গঠন",
   "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-5-জীৱৰ-মৌলিক-একক",
   "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-6-কলা",
   "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-7-জীৱৰ-বিচিত্ৰতা",
   "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-8-গতি",
-  "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-9-বল-আৰু-গতিবিষয়ক-সূত্ৰসমূহ"
+  "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-9-বল-আৰু-গতিবিষয়ক-সূত্ৰসমূহ",
+  "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-10-মহাকৰ্ষণ"
  ],
  "waiting": [
   "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-8-NERVOUS-SYSTEM"
  ],
  "recent": [
+  {
+   "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-2",
+   "at": "2026-12-05T19:17:44.241Z",
+   "result": "done",
+   "title": "আমাৰ চাৰিওকাষৰ পদাৰ্থবোৰ বিশুদ্ধনে?",
+   "words": 29,
+   "questions": 21,
+   "unclear": 0,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 433,
+   "check": ""
+  },
   {
    "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-1-আমাৰ-চাৰিওকাষৰ-বস্তুবোৰ",
    "at": "2026-12-05T19:09:57.887Z",
@@ -376,6 +385,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T19:10:31.457Z",
+ "updatedAt": "2026-12-05T19:17:45.181Z",
  "sortFailed": {}
 }
