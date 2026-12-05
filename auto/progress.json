@@ -1,15 +1,11 @@
 {
  "state": "working",
- "message": "Making English / Chapter-1-Robinson-Crusoe (Class 6, Halimon Nessa Academy). 4 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/English/Chapter-1-Robinson-Crusoe",
-  "pages": 4,
-  "startedAt": "2026-12-05T11:02:08.805Z"
- },
+ "message": "Finished English / Chapter-1-Robinson-Crusoe.",
+ "current": null,
  "totals": {
   "chapters": 7,
-  "done": 3,
-  "pending": 4,
+  "done": 4,
+  "pending": 3,
   "failed": 0,
   "waitingForPhotos": 0,
   "otherFolders": 12,
@@ -17,13 +13,25 @@
   "unsurePhotos": 5
  },
  "next": [
-  "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/English/Chapter-1-Robinson-Crusoe",
   "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/General-Science/Chapter-1-জীৱজগত",
   "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/Hindi/Chapter-1-तब-याद-तुम्हारी-आती-है",
   "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/Mathematics/Chapter-1-সংখ্যা"
  ],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/English/Chapter-1-Robinson-Crusoe",
+   "at": "2026-12-05T11:04:51.584Z",
+   "result": "done",
+   "title": "Robinson Crusoe",
+   "words": 22,
+   "questions": 5,
+   "unclear": 0,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 163,
+   "check": ""
+  },
   {
    "dir": "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/Assamese/Chapter-1-বিহু-আদৰণি",
    "at": "2026-12-05T11:01:36.840Z",
@@ -67,5 +75,5 @@
   "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/All/page-029.jpg",
   "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/All/page-030.jpg"
  ],
- "updatedAt": "2026-12-05T11:02:08.805Z"
+ "updatedAt": "2026-12-05T11:04:51.601Z"
 }
