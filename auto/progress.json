@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished social science / Chapter-3-অসমত-ব্ৰিটিছ-বিৰোধী-জাগৰণ-আৰু-কৃষক-বিদ্ৰ.",
- "current": null,
+ "message": "Making social science / Chapter-4-ভাৰতৰ-স্বাধীনতা-আন্দোলন-আৰু-অসমত-জাতীয়-জ (Class 10, SEBA). 70 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/social-science/Chapter-4-ভাৰতৰ-স্বাধীনতা-আন্দোলন-আৰু-অসমত-জাতীয়-জ",
+  "pages": 19,
+  "startedAt": "2026-12-05T18:58:42.005Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 17,
@@ -333,6 +337,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T18:58:09.455Z",
+ "updatedAt": "2026-12-05T18:58:42.005Z",
  "sortFailed": {}
 }
