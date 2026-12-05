@@ -1,12 +1,7 @@
 {
  "state": "working",
  "message": "Sorting 155 photos of Adarsha Jatiya Bidyalay / Class 3 / English Medium into chapter folders.",
- "current": {
-  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/All",
-  "pages": 155,
-  "startedAt": "2026-12-05T10:51:41.202Z",
-  "sorting": true
- },
+ "current": null,
  "totals": {
   "chapters": 7,
   "done": 2,
@@ -25,7 +20,15 @@
   "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/Mathematics/Chapter-1-সংখ্যা"
  ],
  "waiting": [],
- "recent": [],
+ "recent": [
+  {
+   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/All",
+   "at": "2026-12-05T10:54:51.784Z",
+   "result": "failed",
+   "error": "Sorting: Gemini sort answer could not be read",
+   "try": 1
+  }
+ ],
  "failed": {},
  "runs": {
   "lastStart": "2026-12-05T10:51:41.189Z",
@@ -34,5 +37,5 @@
  },
  "remake": [],
  "sortUnsure": [],
- "updatedAt": "2026-12-05T10:51:41.202Z"
+ "updatedAt": "2026-12-05T10:54:51.816Z"
 }
