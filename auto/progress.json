@@ -1,6 +1,6 @@
 {
  "state": "working",
- "message": "Sorting photos of SEBA / Class 10 / Assamese Medium / All: 40 of 188 checked, 37 moved into chapter folders so far.",
+ "message": "Sorting photos of SEBA / Class 10 / Assamese Medium / All: 50 of 188 checked, 47 moved into chapter folders so far.",
  "current": {
   "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/All",
   "pages": 188,
@@ -13,8 +13,8 @@
   "pending": 61,
   "failed": 0,
   "waitingForPhotos": 0,
-  "otherFolders": 21,
-  "unsortedPhotos": 320,
+  "otherFolders": 24,
+  "unsortedPhotos": 310,
   "unsurePhotos": 10
  },
  "next": [
@@ -172,6 +172,6 @@
   "books/Boards/SEBA/Class-10/Assamese-Medium/All/page-029.jpg",
   "books/Boards/SEBA/Class-10/Assamese-Medium/All/page-030.jpg"
  ],
- "updatedAt": "2026-12-05T15:57:49.405Z",
+ "updatedAt": "2026-12-05T15:59:43.092Z",
  "sortFailed": {}
 }
