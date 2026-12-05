@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished General Science / Chapter-15-খাদ্য-সম্পদৰ-উৎকৰ্ষ-সাধন.",
- "current": null,
+ "message": "Making Social Science / Chapter-1-ভাৰতৰ-ৰাজনৈতিক-দল (Class 9, SEBA). 53 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/Social-Science/Chapter-1-ভাৰতৰ-ৰাজনৈতিক-দল",
+  "pages": 24,
+  "startedAt": "2026-12-05T20:34:35.605Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 35,
@@ -565,6 +569,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T20:34:02.915Z",
+ "updatedAt": "2026-12-05T20:34:35.605Z",
  "sortFailed": {}
 }
