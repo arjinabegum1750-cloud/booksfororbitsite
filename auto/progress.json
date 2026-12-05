@@ -1,15 +1,11 @@
 {
  "state": "working",
- "message": "Making English / Chapter-7-The-Gender (Class 3, Adarsha Jatiya Bidyalay). 32 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-7-The-Gender",
-  "pages": 2,
-  "startedAt": "2026-12-05T23:52:13.603Z"
- },
+ "message": "Finished English / Chapter-7-The-Gender.",
+ "current": null,
  "totals": {
   "chapters": 88,
-  "done": 55,
-  "pending": 33,
+  "done": 56,
+  "pending": 32,
   "failed": 1,
   "waitingForPhotos": 0,
   "otherFolders": 26,
@@ -17,17 +13,30 @@
   "unsurePhotos": 12
  },
  "next": [
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-7-The-Gender",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-8-The-Verbs",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-1-Parts-of-the-Body-and-Their-Functions",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-2-Human-Beings-and-other-livings-Things",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-3-Food-and-its-Type",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-5-Clean-Air",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-6-Homes-of-Animals",
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-7-My-Home"
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-7-My-Home",
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-1-Living-and-Non-living-things"
  ],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-7-The-Gender",
+   "at": "2026-12-05T23:53:29.308Z",
+   "result": "done",
+   "title": "The Gender",
+   "words": 25,
+   "questions": 4,
+   "unclear": 0,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 76,
+   "check": ""
+  },
   {
    "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-6-The-Pronouns",
    "at": "2026-12-05T23:51:41.100Z",
@@ -737,13 +746,6 @@
    "result": "failed",
    "error": "Sorting: Gemini sort answer could not be read",
    "try": 1
-  },
-  {
-   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/All",
-   "at": "2026-12-05T11:32:27.200Z",
-   "result": "failed",
-   "error": "Sorting: Gemini sort answer could not be read",
-   "try": 1
   }
  ],
  "failed": {
@@ -776,6 +778,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T23:52:13.603Z",
+ "updatedAt": "2026-12-05T23:53:29.810Z",
  "sortFailed": {}
 }
