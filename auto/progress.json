@@ -1,6 +1,6 @@
 {
- "state": "working",
- "message": "Finished English / Chapter-1-A-Letter-to-God.",
+ "state": "waiting-next-run",
+ "message": "82 chapter(s) left. Continues in the next run (every 30 minutes).",
  "current": null,
  "totals": {
   "chapters": 90,
@@ -180,8 +180,8 @@
  "failed": {},
  "runs": {
   "lastStart": "2026-12-05T16:51:10.876Z",
-  "lastEnd": "2026-12-05T15:33:26.418Z",
-  "madeLastRun": 0
+  "lastEnd": "2026-12-05T17:36:32.831Z",
+  "madeLastRun": 1
  },
  "remake": [],
  "sortUnsure": [
@@ -201,6 +201,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T17:36:00.315Z",
+ "updatedAt": "2026-12-05T17:36:32.831Z",
  "sortFailed": {}
 }
