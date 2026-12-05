@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished General Science / Chapter-3-Safety-and-first-aid.",
- "current": null,
+ "message": "Making General Science / Chapter-4-Rocks-and-Minerals (Class 10, SEBA). 77 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-4-Rocks-and-Minerals",
+  "pages": 10,
+  "startedAt": "2026-12-05T18:12:12.977Z"
+ },
  "totals": {
   "chapters": 90,
   "done": 13,
@@ -266,6 +270,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T18:11:38.875Z",
+ "updatedAt": "2026-12-05T18:12:12.977Z",
  "sortFailed": {}
 }
