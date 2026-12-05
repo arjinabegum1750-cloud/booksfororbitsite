@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished General Science / Chapter-7-জীৱৰ-বিচিত্ৰতা.",
- "current": null,
+ "message": "Making General Science / Chapter-8-গতি (Class 9, SEBA). 61 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-8-গতি",
+  "pages": 9,
+  "startedAt": "2026-12-05T20:00:27.841Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 26,
@@ -450,6 +454,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T19:59:55.243Z",
+ "updatedAt": "2026-12-05T20:00:27.841Z",
  "sortFailed": {}
 }
