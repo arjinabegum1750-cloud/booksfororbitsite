@@ -1,12 +1,7 @@
 {
- "state": "working",
- "message": "Sorting 155 photos of Adarsha Jatiya Bidyalay / Class 3 / English Medium into chapter folders.",
- "current": {
-  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/All",
-  "pages": 155,
-  "startedAt": "2026-12-05T09:28:35.838Z",
-  "sorting": true
- },
+ "state": "waiting-limit",
+ "message": "Gemini limit reached for now (No Gemini key. Add the GEMINI_API_KEYS secret in GitHub (see auto/README.md).). It tries again in the next run.",
+ "current": null,
  "totals": {},
  "next": [],
  "waiting": [],
@@ -14,10 +9,10 @@
  "failed": {},
  "runs": {
   "lastStart": "2026-12-05T09:28:35.827Z",
-  "lastEnd": "2026-12-05T07:00:02.179Z",
+  "lastEnd": "2026-12-05T09:28:37.090Z",
   "madeLastRun": 0
  },
  "remake": [],
  "sortUnsure": [],
- "updatedAt": "2026-12-05T09:28:35.838Z"
+ "updatedAt": "2026-12-05T09:28:37.090Z"
 }
