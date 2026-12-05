@@ -1,0 +1,81 @@
+{
+ "type": "OBJECT",
+ "properties": {
+  "title": {
+   "type": "STRING"
+  },
+  "kind": {
+   "type": "STRING"
+  },
+  "words": {
+   "type": "ARRAY",
+   "items": {
+    "type": "OBJECT",
+    "properties": {
+     "term": {
+      "type": "STRING"
+     },
+     "meaning": {
+      "type": "STRING"
+     }
+    },
+    "required": [
+     "term",
+     "meaning"
+    ]
+   }
+  },
+  "context": {
+   "type": "STRING"
+  },
+  "sections": {
+   "type": "ARRAY",
+   "items": {
+    "type": "OBJECT",
+    "properties": {
+     "title": {
+      "type": "STRING"
+     },
+     "questions": {
+      "type": "ARRAY",
+      "items": {
+       "type": "OBJECT",
+       "properties": {
+        "no": {
+         "type": "INTEGER"
+        },
+        "label": {
+         "type": "STRING"
+        },
+        "text": {
+         "type": "STRING"
+        },
+        "parts": {
+         "type": "ARRAY",
+         "items": {
+          "type": "STRING"
+         }
+        }
+       },
+       "required": [
+        "no",
+        "text"
+       ]
+      }
+     }
+    },
+    "required": [
+     "title",
+     "questions"
+    ]
+   }
+  }
+ },
+ "required": [
+  "title",
+  "kind",
+  "words",
+  "context",
+  "sections"
+ ]
+}

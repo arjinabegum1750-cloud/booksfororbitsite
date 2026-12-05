@@ -1,0 +1,18 @@
+{
+  "paused": false,
+  "models": [
+    "gemini-2.5-flash",
+    "gemini-flash-latest"
+  ],
+  "reviewPass": true,
+  "quietHours": 2,
+  "maxMinutesPerRun": 40,
+  "pauseBetweenChaptersSeconds": 30,
+  "maxTriesPerChapter": 3,
+  "maxOutputTokens": 32000,
+  "folderPattern": "^Chapter-\\d+",
+  "extraInstructions": "",
+  "retry": 0,
+  "autoSort": true,
+  "sortBatch": 20
+}

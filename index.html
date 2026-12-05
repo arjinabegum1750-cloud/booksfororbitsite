@@ -215,7 +215,7 @@ if(S.orbitRepo===undefined)S.orbitRepo="https://github.com/aminulislamsikandar-l
 
 const ready=()=>!!(S.token&&S.owner&&S.repo);
 let view=ready()?"dash":"set",P=[],rid=0;
-const TITLES={up:"Uploads",store:"Store",dash:"Dashboard",lib:"Library",chat:"Chatbot",ref:"Reference & Incomplete Files",keys:"API keys",set:"Settings"};
+const TITLES={up:"Uploads",store:"Store",dash:"Dashboard",lib:"Library",chat:"Chatbot",ref:"Reference & Incomplete Files",auto:"Auto AI",keys:"API keys",set:"Settings"};
 let stT;
 const say=(m,ms)=>{const e=$("st");clearTimeout(stT);e.textContent=m;e.style.display=m?"block":"none";if(m&&ms)stT=setTimeout(()=>{e.style.display="none"},ms)};
 const slug=s=>s.trim().replace(/[\/\\?#%]+/g,"").replace(/\s+/g,"-");
@@ -737,7 +737,7 @@ async function dlRemote(it,name){
 }
 
 /* ---------- shell ---------- */
-const NAV=[["dash","Dashboard","dash"],["lib","Library","lib"],["up","Uploads","file"],["store","Store","file"],["chat","Chatbot","chat"],["ref","Reference & Incomplete Files","file"],["keys","API keys","key"]];
+const NAV=[["dash","Dashboard","dash"],["lib","Library","lib"],["up","Uploads","file"],["store","Store","file"],["chat","Chatbot","chat"],["ref","Reference & Incomplete Files","file"],["auto","Auto AI","spark"],["keys","API keys","key"]];
 function chrome(){
   const n=$("nav");n.replaceChildren();
   NAV.forEach(x=>{
@@ -772,6 +772,7 @@ async function render(){
     if(view==="up")return await upPage(v);
     if(view==="store")return await storePage(v);
     if(view==="dash")return await dashPage(v);
+    if(view==="auto")return await autoPage(v);
     return await libPage(v);
   }catch(e){if(my===rid)say(e.message)}
 }
@@ -829,6 +830,81 @@ async function dashPage(v){
     list,pp,foot,
     ...(t.truncated?[h("p",{class:"mut"},"The repository is large, so these counts may be incomplete.")]:[]));
 }
+
+/* ---------- Auto AI: the 24x7 chapter maker on GitHub Actions (auto/run.mjs) ---------- */
+const AUTO_ST={working:["Working","ok"],idle:["Idle","ok"],"waiting-next-run":["Continues next run","ok"],"waiting-limit":["Waiting for Gemini limit","warn"],paused:["Paused","warn"],error:["Stopped with error","bad"]};
+const ago=t=>{if(!t)return"never";const s=Math.round((Date.now()-Date.parse(t))/1000);if(s<90)return"just now";if(s<5400)return Math.round(s/60)+" min ago";if(s<172800)return Math.round(s/3600)+" h ago";return Math.round(s/86400)+" days ago"};
+const b64u8=c=>new TextDecoder().decode(Uint8Array.from(atob(String(c).replace(/\n/g,"")),x=>x.charCodeAt(0)));
+async function ghJson(p){const r=await gh(p);if(r.status===404)return{data:null,sha:null};if(!r.ok)throw new Error("GitHub error "+r.status+" - check Settings");const d=await r.json();return{data:JSON.parse(b64u8(d.content)),sha:d.sha}}
+let autoT=0;
+async function autoPage(v){
+  const my=rid;clearTimeout(autoT);
+  const box=h("div");v.append(box);box.append(h("p",{class:"mut"},"Loading..."));
+  let pr,se;
+  try{[pr,se]=await Promise.all([ghJson("auto/progress.json"),ghJson("auto/settings.json")])}
+  catch(e){box.replaceChildren(h("div",{class:"empty"},navigator.onLine?e.message:"No internet. Auto AI progress needs internet."));return}
+  if(my!==rid)return;
+  const P=pr.data,ST=se.data;
+  const wf="https://github.com/"+S.owner+"/"+S.repo+"/actions/workflows/orbit-auto.yml";
+  const saveSet=async(change,msg)=>{const cur=await ghJson("auto/settings.json");const o={...(cur.data||{}),...change};await put("auto/settings.json",u8b64(JSON.stringify(o,null,2)+"\n"),msg,cur.sha);say("Saved. Auto AI uses it from its next run.",4000);render()};
+  const startNow=async()=>{
+    say("Starting...");
+    const r=await fetch("https://api.github.com/repos/"+S.owner+"/"+S.repo+"/actions/workflows/orbit-auto.yml/dispatches",{method:"POST",headers:{Authorization:"Bearer "+S.token,Accept:"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify({ref:S.branch||"main"})}).catch(()=>null);
+    if(r&&r.status===204){say("Started. The first update shows here in 1 to 2 minutes.",6000);return}
+    say("This GitHub token cannot start runs. Opening the Actions page: press Run workflow there.",7000);window.open(wf,"_blank","noopener");
+  };
+  const lib=d=>()=>{P_open(d)};
+  const row=(d,sub,pill)=>h("div",{class:"row"},h("div",{class:"tx"},h("b",null,nm(/^all$/i.test(d.split("/").pop())?d.split("/").slice(2,5).join(" / ")+" / All photos":d.split("/").slice(5).join(" / "))),h("small",null,sub||d.split("/").slice(2,5).map(nm).join(" / "))),pill||null,h("button",{class:"g",onclick:lib(d)},"Open"));
+  if(!ST){
+    box.replaceChildren(h("section",{class:"pn"},h("h2",null,"Auto AI is not set up in this repo yet"),h("p",{class:"sub"},"Copy the auto folder and .github/workflows/orbit-auto.yml into this repo, then add the GEMINI_API_KEYS secret. The steps are in auto/README.md.")));return;
+  }
+  const s=AUTO_ST[(P&&P.state)||"idle"]||[P&&P.state,""];
+  const T=(P&&P.totals)||{};
+  const pct=T.chapters?Math.round((T.done||0)/T.chapters*100):0;
+  const head=h("section",{class:"pn"},
+    h("div",{class:"row",style:"border:0;padding:0"},h("div",{class:"tx"},h("b",null,"Auto AI"),h("small",null,P?"Last update "+ago(P.updatedAt):"No run yet")),h("span",{class:"st "+(ST.paused?"warn":s[1])},ST.paused&&(!P||P.state!=="paused")?"Pausing":s[0])),
+    h("p",{style:"margin:12px 0 0"},P?P.message:"Not started yet. It starts by itself within 30 minutes after setup, or press Start now."),
+    P&&P.current?h("p",{class:"sub",style:"margin:6px 0 0"},(P.current.sorting?"Sorting: ":"Working on: ")+nm(P.current.dir.split("/").slice(3).join(" / "))+" ("+P.current.pages+" pages), started "+ago(P.current.startedAt)):null,
+    T.chapters?h("div",{style:"margin-top:14px"},h("div",{class:"bar",role:"img","aria-label":pct+"% done"},h("i",{style:"width:"+pct+"%"})),h("p",{class:"sub",style:"margin:6px 0 0"},(T.done||0)+" of "+T.chapters+" chapters done ("+pct+"%)")):null,
+    h("div",{style:"display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"},
+      h("button",{class:ST.paused?"p":"g",onclick:()=>saveSet({paused:!ST.paused},ST.paused?"Auto AI: resume":"Auto AI: pause")},ST.paused?"Resume":"Pause"),
+      h("button",{class:"g",onclick:startNow},"Start now"),
+      h("a",{class:"g",href:wf,target:"_blank",rel:"noopener"},"Run history")));
+  const tiles=h("div",{class:"tiles"},
+    h("div",{class:"tile"},h("b",null,String(T.done||0)),h("span",null,"Chapters done")),
+    h("div",{class:"tile"},h("b",null,String(Math.max(0,(T.pending||0)-(T.failed||0)-(T.waitingForPhotos||0)))),h("span",null,"In the queue")),
+    h("div",{class:"tile"},h("b",null,String(T.waitingForPhotos||0)),h("span",null,"Waiting for photos to finish")),
+    h("div",{class:"tile"},h("b",null,String(T.failed||0)),h("span",null,"Need you")),
+    h("div",{class:"tile"},h("b",null,String(T.unsortedPhotos||0)),h("span",null,"Photos in All to sort")),
+    h("div",{class:"tile"},h("b",null,String(T.unsurePhotos||0)),h("span",null,"Unclear photos left in All")));
+  const parts=[head,tiles];
+  if(P&&P.next&&P.next.length)parts.push(h("section",{class:"pn"},h("h2",null,"Next in the queue"),h("div",{class:"rows"},...P.next.map(d=>row(d)))));
+  const rec=((P&&P.recent)||[]).slice(0,10);
+  if(rec.length)parts.push(h("section",{class:"pn"},h("h2",null,"Recently made"),h("p",{class:"sub"},"Check each new file against the book before you use it in Orbit."),h("div",{class:"rows"},...rec.map(r=>r.result==="sorted"
+    ?row(r.dir,ago(r.at)+" - "+r.moved+" photos into "+r.chapters+" chapter folder(s)"+(r.unsure?", "+r.unsure+" unclear left in All":""),h("span",{class:"st ok"},"Sorted"))
+    :r.result==="done"
+    ?row(r.dir,ago(r.at)+" - "+r.questions+" questions, "+r.words+" words"+(r.reviewed?", checked twice":"")+(r.check?" - check: "+r.check:""),h("span",{class:"st "+(r.check?"warn":"ok")},r.check?"Check":"Done"))
+    :row(r.dir,ago(r.at)+" - try "+r.try+": "+r.error,h("span",{class:"st bad"},"Failed"))))));
+  const F=Object.entries((P&&P.failed)||{}).filter(x=>x[1].count>=(ST.maxTriesPerChapter||3));
+  if(F.length)parts.push(h("section",{class:"pn"},h("h2",null,"Could not make"),h("p",{class:"sub"},"These failed "+(ST.maxTriesPerChapter||3)+" times. Fix the photos (blurred, missing, too many) or add a notes.txt in the folder, then try again. Adding new photos to a chapter also starts it again."),
+    h("div",{class:"rows"},...F.map(x=>row(x[0],x[1].lastError))),
+    h("button",{class:"p",style:"margin-top:12px",onclick:()=>saveSet({retry:(+ST.retry||0)+1},"Auto AI: try failed chapters again")},"Try failed chapters again")));
+  if(P&&P.waiting&&P.waiting.length)parts.push(h("section",{class:"pn"},h("h2",null,"Waiting for photos to finish"),h("p",{class:"sub"},"Photos were added to these in the last "+(ST.quietHours||2)+" hours. Auto AI starts them when no new photo comes for that long, so a half-uploaded chapter is never made."),h("div",{class:"rows"},...P.waiting.map(d=>row(d)))));
+  const ex=h("textarea",{class:"in",rows:5,placeholder:"Example: For Hindi chapters, also put the meaning of every stanza in simple English in context."});ex.value=ST.extraInstructions||"";
+  const model=h("input",{class:"in",value:(ST.models||[]).join(", ")});
+  const rv=h("input",{type:"checkbox"});rv.checked=ST.reviewPass!==false;
+  const so=h("input",{type:"checkbox"});so.checked=ST.autoSort!==false;
+  parts.push(h("section",{class:"pn"},h("h2",null,"Instructions for Auto AI"),
+    h("p",{class:"sub"},"Write in English. Used for every chapter from the next run. For one chapter only, put a notes.txt file in that chapter folder. The full Orbit rules it follows are in auto/reference.md."),
+    ex,
+    h("div",{style:"margin-top:12px"},h("span",{class:"f"},"Models, in order (the next one is used when one is not available)"),model),
+    h("div",{class:"chk",style:"margin-top:12px"},h("label",{class:"sw"},rv,h("span")),h("span",null,"Second check: Gemini compares its file with the photos again and fixes it (uses 2 requests per chapter)")),
+    h("div",{class:"chk",style:"margin-top:12px"},h("label",{class:"sw"},so,h("span")),h("span",null,"Sort photos in All folders into chapter folders automatically (unclear pages stay in All)")),
+    h("button",{class:"p",style:"margin-top:12px",onclick:()=>saveSet({extraInstructions:ex.value.trim(),models:model.value.split(",").map(x=>x.trim()).filter(Boolean),reviewPass:rv.checked,autoSort:so.checked},"Auto AI: update instructions")},"Save")));
+  box.replaceChildren(...parts);
+  autoT=setTimeout(()=>{if(view==="auto"&&my===rid&&!document.activeElement.closest("textarea,input"))render()},60000);
+}
+function P_open(d){P=d.split("/").slice(1);nav("lib")}
 
 /* ---------- reference & incomplete files ---------- */
 const RFK="bfo-refs";
