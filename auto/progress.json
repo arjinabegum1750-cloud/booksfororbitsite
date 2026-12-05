@@ -1,15 +1,11 @@
 {
  "state": "working",
- "message": "Making General Science / Chapter-3-Safety-and-first-aid (Class 10, SEBA). 78 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-3-Safety-and-first-aid",
-  "pages": 8,
-  "startedAt": "2026-12-05T18:06:00.029Z"
- },
+ "message": "Finished General Science / Chapter-3-Safety-and-first-aid.",
+ "current": null,
  "totals": {
   "chapters": 90,
-  "done": 12,
-  "pending": 78,
+  "done": 13,
+  "pending": 77,
   "failed": 0,
   "waitingForPhotos": 0,
   "otherFolders": 26,
@@ -17,17 +13,30 @@
   "unsurePhotos": 15
  },
  "next": [
-  "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-3-Safety-and-first-aid",
   "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-4-Rocks-and-Minerals",
   "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-5-ANIMAL-LIFE-1",
   "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-6-ANIMAL-LIFE-II",
   "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-7-Skeletal-and-Muscular-System",
   "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-8-NERVOUS-SYSTEM",
   "books/Boards/SEBA/Class-10/Assamese-Medium/social-science/Chapter-2-মহাত্মা-গান্ধী-আৰু-ভাৰতৰ-স্বাধীনতা-সংগ্ৰ",
-  "books/Boards/SEBA/Class-10/Assamese-Medium/social-science/Chapter-3-অসমত-ব্ৰিটিছ-বিৰোধী-জাগৰণ-আৰু-কৃষক-বিদ্ৰ"
+  "books/Boards/SEBA/Class-10/Assamese-Medium/social-science/Chapter-3-অসমত-ব্ৰিটিছ-বিৰোধী-জাগৰণ-আৰু-কৃষক-বিদ্ৰ",
+  "books/Boards/SEBA/Class-10/Assamese-Medium/social-science/Chapter-4-ভাৰতৰ-স্বাধীনতা-আন্দোলন-আৰু-অসমত-জাতীয়-জ"
  ],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-3-Safety-and-first-aid",
+   "at": "2026-12-05T18:11:37.784Z",
+   "result": "done",
+   "title": "ধাতু আৰু অধাতু (METALS AND NON-METALS)",
+   "words": 24,
+   "questions": 28,
+   "unclear": 0,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 338,
+   "check": ""
+  },
   {
    "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-2",
    "at": "2026-12-05T18:05:26.216Z",
@@ -257,6 +266,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T18:06:00.029Z",
+ "updatedAt": "2026-12-05T18:11:38.875Z",
  "sortFailed": {}
 }
