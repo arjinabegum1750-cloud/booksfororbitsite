@@ -1,7 +1,11 @@
 {
- "state": "waiting-next-run",
- "message": "62 chapter(s) left. Continues in the next run (every 30 minutes).",
- "current": null,
+ "state": "working",
+ "message": "Making General Science / Chapter-7-জীৱৰ-বিচিত্ৰতা (Class 9, SEBA). 62 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-7-জীৱৰ-বিচিত্ৰতা",
+  "pages": 7,
+  "startedAt": "2026-12-05T19:56:59.781Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 25,
@@ -415,7 +419,7 @@
  ],
  "failed": {},
  "runs": {
-  "lastStart": "2026-12-05T18:53:27.199Z",
+  "lastStart": "2026-12-05T19:56:58.905Z",
   "lastEnd": "2026-12-05T19:38:17.870Z",
   "madeLastRun": 9
  },
@@ -437,6 +441,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T19:38:17.870Z",
+ "updatedAt": "2026-12-05T19:56:59.781Z",
  "sortFailed": {}
 }
