@@ -1,15 +1,11 @@
 {
  "state": "working",
- "message": "Making General Science / Chapter-7-জীৱৰ-বিচিত্ৰতা (Class 9, SEBA). 62 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-7-জীৱৰ-বিচিত্ৰতা",
-  "pages": 7,
-  "startedAt": "2026-12-05T19:56:59.781Z"
- },
+ "message": "Finished General Science / Chapter-7-জীৱৰ-বিচিত্ৰতা.",
+ "current": null,
  "totals": {
   "chapters": 88,
-  "done": 25,
-  "pending": 63,
+  "done": 26,
+  "pending": 62,
   "failed": 0,
   "waitingForPhotos": 1,
   "otherFolders": 26,
@@ -17,19 +13,32 @@
   "unsurePhotos": 12
  },
  "next": [
-  "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-7-জীৱৰ-বিচিত্ৰতা",
   "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-8-গতি",
   "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-9-বল-আৰু-গতিবিষয়ক-সূত্ৰসমূহ",
   "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-10-মহাকৰ্ষণ",
   "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-11-কাৰ্য-আৰু-শক্তি",
   "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-12-শব্দ",
   "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-13-আমি-অসুস্থ-হওঁ-কিয়",
-  "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-14-প্ৰাকৃতিক-সম্পদ"
+  "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-14-প্ৰাকৃতিক-সম্পদ",
+  "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-15-খাদ্য-সম্পদৰ-উৎকৰ্ষ-সাধন"
  ],
  "waiting": [
   "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-8-NERVOUS-SYSTEM"
  ],
  "recent": [
+  {
+   "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-7-জীৱৰ-বিচিত্ৰতা",
+   "at": "2026-12-05T19:59:54.342Z",
+   "result": "done",
+   "title": "জীৱৰ বিচিত্ৰতা",
+   "words": 28,
+   "questions": 20,
+   "unclear": 0,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 175,
+   "check": ""
+  },
   {
    "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-6-কলা",
    "at": "2026-12-05T19:37:44.285Z",
@@ -441,6 +450,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T19:56:59.781Z",
+ "updatedAt": "2026-12-05T19:59:55.243Z",
  "sortFailed": {}
 }
