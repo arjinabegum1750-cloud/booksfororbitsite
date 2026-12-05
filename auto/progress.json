@@ -1,7 +1,12 @@
 {
  "state": "working",
- "message": "Sorting 155 photos of Adarsha Jatiya Bidyalay / Class 3 / English Medium into chapter folders.",
- "current": null,
+ "message": "Sorting 5 photos of Halimon Nessa Academy / Class 6 / Assamese Medium into chapter folders.",
+ "current": {
+  "dir": "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/All",
+  "pages": 5,
+  "startedAt": "2026-12-05T10:54:53.208Z",
+  "sorting": true
+ },
  "totals": {
   "chapters": 7,
   "done": 2,
@@ -37,5 +42,5 @@
  },
  "remake": [],
  "sortUnsure": [],
- "updatedAt": "2026-12-05T10:54:51.816Z"
+ "updatedAt": "2026-12-05T10:54:53.208Z"
 }
