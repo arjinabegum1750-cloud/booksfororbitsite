@@ -1,6 +1,6 @@
 {
  "state": "working",
- "message": "Sorting photos of Adarsha Jatiya Bidyalay / Class 3 / English Medium / All: 110 of 155 checked, 109 moved into chapter folders so far.",
+ "message": "Sorting photos of Adarsha Jatiya Bidyalay / Class 3 / English Medium / All: 120 of 155 checked, 118 moved into chapter folders so far.",
  "current": {
   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/All",
   "pages": 155,
@@ -8,14 +8,14 @@
   "sorting": true
  },
  "totals": {
-  "chapters": 41,
+  "chapters": 44,
   "done": 7,
-  "pending": 34,
+  "pending": 37,
   "failed": 0,
   "waitingForPhotos": 0,
   "otherFolders": 18,
-  "unsortedPhotos": 405,
-  "unsurePhotos": 6
+  "unsortedPhotos": 395,
+  "unsurePhotos": 7
  },
  "next": [
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-1-অ'-ফুল-অ'-ফুল",
@@ -24,8 +24,8 @@
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-4-লৃগাঙৰ-আনন্দ",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-5-মাহবোৰৰ-গীত",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-6-শহা-আৰু-হাতী",
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-1-The-Sentence",
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-2-Framing-Questions"
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Assamese/Chapter-7-থকত-ছানী-কোন",
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-1-Computer-System"
  ],
  "waiting": [],
  "recent": [
@@ -158,8 +158,9 @@
   "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/All/page-025.jpg",
   "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/All/page-029.jpg",
   "books/Schools/Halimon-Nessa-Academy/Class-6/Assamese-Medium/All/page-030.jpg",
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/All/page-093.jpg"
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/All/page-093.jpg",
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/All/page-113.jpg"
  ],
- "updatedAt": "2026-12-05T15:23:19.485Z",
+ "updatedAt": "2026-12-05T15:24:45.659Z",
  "sortFailed": {}
 }
