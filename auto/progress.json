@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished General Science / Chapter-12-শব্দ.",
- "current": null,
+ "message": "Making General Science / Chapter-8-NERVOUS-SYSTEM (Class 10, SEBA). 57 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-8-NERVOUS-SYSTEM",
+  "pages": 2,
+  "startedAt": "2026-12-05T20:17:18.838Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 31,
@@ -513,6 +517,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T20:16:46.255Z",
+ "updatedAt": "2026-12-05T20:17:18.838Z",
  "sortFailed": {}
 }
