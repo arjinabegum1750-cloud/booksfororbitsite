@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished Computer Science / Chapter-5-Working-with-CALCULATOR.",
- "current": null,
+ "message": "Making Computer Science / Chapter-6-Introduction-to-MS-WORD (Class 3, Adarsha Jatiya Bidyalay). 39 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Computer-Science/Chapter-6-Introduction-to-MS-WORD",
+  "pages": 4,
+  "startedAt": "2026-12-05T22:15:29.898Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 48,
@@ -754,6 +758,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T22:14:57.732Z",
+ "updatedAt": "2026-12-05T22:15:29.898Z",
  "sortFailed": {}
 }
