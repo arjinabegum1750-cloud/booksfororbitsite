@@ -1,15 +1,11 @@
 {
  "state": "working",
- "message": "Making General Knowledge / Chapter-7-Land-Animals (Class 3, Adarsha Jatiya Bidyalay). 19 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-7-Land-Animals",
-  "pages": 1,
-  "startedAt": "2026-12-06T06:10:08.091Z"
- },
+ "message": "Finished General Knowledge / Chapter-7-Land-Animals.",
+ "current": null,
  "totals": {
   "chapters": 88,
-  "done": 68,
-  "pending": 20,
+  "done": 69,
+  "pending": 19,
   "failed": 1,
   "waitingForPhotos": 0,
   "otherFolders": 26,
@@ -17,17 +13,30 @@
   "unsurePhotos": 12
  },
  "next": [
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-7-Land-Animals",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-8-Night-Animals",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-10-Similar-but-different",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-12-Useful-Animals",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-13-Types-of-Plants",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-1-सबसे-सीखें",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-2-अनुशासन",
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-3-मैं-और-मेरा-देश"
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-3-मैं-और-मेरा-देश",
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-4-आइज़क-न्यूटन-की-देन"
  ],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-7-Land-Animals",
+   "at": "2026-12-06T06:11:59.847Z",
+   "result": "done",
+   "title": "7. Land Animals",
+   "words": 24,
+   "questions": 1,
+   "unclear": 0,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 112,
+   "check": ""
+  },
   {
    "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-5-Birds",
    "at": "2026-12-06T06:09:36.520Z",
@@ -776,19 +785,6 @@
    "reviewed": true,
    "seconds": 276,
    "check": ""
-  },
-  {
-   "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-3-Safety-and-first-aid",
-   "at": "2026-12-05T18:11:37.784Z",
-   "result": "done",
-   "title": "ধাতু আৰু অধাতু (METALS AND NON-METALS)",
-   "words": 24,
-   "questions": 28,
-   "unclear": 0,
-   "model": "gemini-flash-latest",
-   "reviewed": true,
-   "seconds": 338,
-   "check": ""
   }
  ],
  "failed": {
@@ -821,6 +817,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T06:10:08.091Z",
+ "updatedAt": "2026-12-06T06:12:00.071Z",
  "sortFailed": {}
 }
