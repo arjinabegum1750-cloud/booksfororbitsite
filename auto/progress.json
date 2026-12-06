@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished General Knowledge / Chapter-8-Night-Animals.",
- "current": null,
+ "message": "Making General Knowledge / Chapter-10-Similar-but-different (Class 3, Adarsha Jatiya Bidyalay). 17 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-10-Similar-but-different",
+  "pages": 1,
+  "startedAt": "2026-12-06T06:15:02.918Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 70,
@@ -817,6 +821,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T06:14:31.504Z",
+ "updatedAt": "2026-12-06T06:15:02.918Z",
  "sortFailed": {}
 }
