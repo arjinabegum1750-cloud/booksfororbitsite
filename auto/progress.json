@@ -1,15 +1,11 @@
 {
  "state": "working",
- "message": "Making Hindi / Chapter-2-अनुशासन (Class 3, Adarsha Jatiya Bidyalay). 13 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-2-अनुशासन",
-  "pages": 4,
-  "startedAt": "2026-12-06T08:29:41.679Z"
- },
+ "message": "Finished Hindi / Chapter-2-अनुशासन.",
+ "current": null,
  "totals": {
   "chapters": 88,
-  "done": 74,
-  "pending": 14,
+  "done": 75,
+  "pending": 13,
   "failed": 1,
   "waitingForPhotos": 0,
   "otherFolders": 26,
@@ -17,17 +13,30 @@
   "unsurePhotos": 12
  },
  "next": [
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-2-अनुशासन",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-3-मैं-और-मेरा-देश",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-4-आइज़क-न्यूटन-की-देन",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-5-पेड़ों-का-दुःख",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-6-फ़्लोरेंस-नाइटिंगेल",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-7-मेरी-डायरी",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-1-REVISION",
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-2-NUMBERS"
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-2-NUMBERS",
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-3-ROMAN-NUMERALS"
  ],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-2-अनुशासन",
+   "at": "2026-12-06T08:34:03.645Z",
+   "result": "done",
+   "title": "अनुशासन",
+   "words": 32,
+   "questions": 12,
+   "unclear": 0,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 262,
+   "check": ""
+  },
   {
    "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-1-सबसे-सीखें",
    "at": "2026-12-06T06:25:56.204Z",
@@ -776,19 +785,6 @@
    "reviewed": true,
    "seconds": 183,
    "check": ""
-  },
-  {
-   "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/social-science/Chapter-4-ভাৰতৰ-স্বাধীনতা-আন্দোলন-আৰু-অসমত-জাতীয়-জ",
-   "at": "2026-12-05T19:01:20.659Z",
-   "result": "done",
-   "title": "ভাৰতৰ স্বাধীনতা আন্দোলন আৰু অসমত জাতীয় জাগৰণ",
-   "words": 20,
-   "questions": 36,
-   "unclear": 0,
-   "model": "gemini-flash-latest",
-   "reviewed": true,
-   "seconds": 159,
-   "check": ""
   }
  ],
  "failed": {
@@ -821,6 +817,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T08:29:41.679Z",
+ "updatedAt": "2026-12-06T08:34:03.871Z",
  "sortFailed": {}
 }
