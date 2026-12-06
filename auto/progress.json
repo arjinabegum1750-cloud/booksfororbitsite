@@ -1,15 +1,11 @@
 {
  "state": "working",
- "message": "Making Mathematics / Chapter-1-REVISION (Class 3, Adarsha Jatiya Bidyalay). 7 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-1-REVISION",
-  "pages": 2,
-  "startedAt": "2026-12-06T08:57:54.491Z"
- },
+ "message": "Finished Mathematics / Chapter-1-REVISION.",
+ "current": null,
  "totals": {
   "chapters": 88,
-  "done": 80,
-  "pending": 8,
+  "done": 81,
+  "pending": 7,
   "failed": 1,
   "waitingForPhotos": 0,
   "otherFolders": 26,
@@ -17,7 +13,6 @@
   "unsurePhotos": 12
  },
  "next": [
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-1-REVISION",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-2-NUMBERS",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-3-ROMAN-NUMERALS",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-4-ADDITION",
@@ -27,6 +22,19 @@
  ],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-1-REVISION",
+   "at": "2026-12-06T09:01:33.505Z",
+   "result": "done",
+   "title": "REVISION",
+   "words": 23,
+   "questions": 16,
+   "unclear": 0,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 219,
+   "check": ""
+  },
   {
    "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-7-मेरी-डायरी",
    "at": "2026-12-06T08:57:22.644Z",
@@ -775,19 +783,6 @@
    "reviewed": true,
    "seconds": 394,
    "check": ""
-  },
-  {
-   "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-5-জীৱৰ-মৌলিক-একক",
-   "at": "2026-12-05T19:30:36.678Z",
-   "result": "done",
-   "title": "জীৱৰ মৌলিক একক",
-   "words": 29,
-   "questions": 18,
-   "unclear": 0,
-   "model": "gemini-flash-latest",
-   "reviewed": true,
-   "seconds": 230,
-   "check": ""
   }
  ],
  "failed": {
@@ -820,6 +815,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T08:57:54.491Z",
+ "updatedAt": "2026-12-06T09:01:33.638Z",
  "sortFailed": {}
 }
