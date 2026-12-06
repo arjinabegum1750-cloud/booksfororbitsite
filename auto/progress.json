@@ -1,15 +1,11 @@
 {
  "state": "working",
- "message": "Making Environmental Studies / Chapter-1-Parts-of-the-Body-and-Their-Functions (Class 3, Adarsha Jatiya Bidyalay). 30 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-1-Parts-of-the-Body-and-Their-Functions",
-  "pages": 5,
-  "startedAt": "2026-12-06T01:08:07.629Z"
- },
+ "message": "Finished Environmental Studies / Chapter-1-Parts-of-the-Body-and-Their-Functions.",
+ "current": null,
  "totals": {
   "chapters": 88,
-  "done": 57,
-  "pending": 31,
+  "done": 58,
+  "pending": 30,
   "failed": 1,
   "waitingForPhotos": 0,
   "otherFolders": 26,
@@ -17,17 +13,30 @@
   "unsurePhotos": 12
  },
  "next": [
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-1-Parts-of-the-Body-and-Their-Functions",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-2-Human-Beings-and-other-livings-Things",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-3-Food-and-its-Type",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-5-Clean-Air",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-6-Homes-of-Animals",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-7-My-Home",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-1-Living-and-Non-living-things",
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-2-The-Nature"
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-2-The-Nature",
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-3-Respecting-the-Nature"
  ],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-1-Parts-of-the-Body-and-Their-Functions",
+   "at": "2026-12-06T01:09:46.991Z",
+   "result": "done",
+   "title": "Parts of the Body and Their Functions",
+   "words": 22,
+   "questions": 7,
+   "unclear": 0,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 99,
+   "check": ""
+  },
   {
    "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/English/Chapter-8-The-Verbs",
    "at": "2026-12-05T23:57:29.740Z",
@@ -749,13 +758,6 @@
    "result": "failed",
    "error": "Sorting: Gemini sort answer could not be read",
    "try": 1
-  },
-  {
-   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/All",
-   "at": "2026-12-05T13:33:08.032Z",
-   "result": "failed",
-   "error": "Sorting: Gemini sort answer could not be read",
-   "try": 1
   }
  ],
  "failed": {
@@ -788,6 +790,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T01:08:07.629Z",
+ "updatedAt": "2026-12-06T01:09:47.394Z",
  "sortFailed": {}
 }
