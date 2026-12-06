@@ -1,15 +1,11 @@
 {
  "state": "working",
- "message": "Making Mathematics / Chapter-5-SUBTRACTION (Class 3, Adarsha Jatiya Bidyalay). 3 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-5-SUBTRACTION",
-  "pages": 5,
-  "startedAt": "2026-12-06T09:32:45.100Z"
- },
+ "message": "Finished Mathematics / Chapter-5-SUBTRACTION.",
+ "current": null,
  "totals": {
   "chapters": 88,
-  "done": 84,
-  "pending": 4,
+  "done": 85,
+  "pending": 3,
   "failed": 1,
   "waitingForPhotos": 0,
   "otherFolders": 26,
@@ -17,12 +13,24 @@
   "unsurePhotos": 12
  },
  "next": [
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-5-SUBTRACTION",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-6-MULTIPLICATION",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-7-DIVISION"
  ],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-5-SUBTRACTION",
+   "at": "2026-12-06T09:40:14.008Z",
+   "result": "done",
+   "title": "SUBTRACTION",
+   "words": 20,
+   "questions": 89,
+   "unclear": 1,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 449,
+   "check": ""
+  },
   {
    "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-4-ADDITION",
    "at": "2026-12-06T09:32:13.245Z",
@@ -771,19 +779,6 @@
    "reviewed": true,
    "seconds": 150,
    "check": ""
-  },
-  {
-   "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-9-বল-আৰু-গতিবিষয়ক-সূত্ৰসমূহ",
-   "at": "2026-12-05T20:06:33.173Z",
-   "result": "done",
-   "title": "বল আৰু গতিবিষয়ক সূত্ৰসমূহ",
-   "words": 21,
-   "questions": 26,
-   "unclear": 0,
-   "model": "gemini-flash-latest",
-   "reviewed": true,
-   "seconds": 171,
-   "check": ""
   }
  ],
  "failed": {
@@ -816,6 +811,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T09:32:45.100Z",
+ "updatedAt": "2026-12-06T09:40:14.059Z",
  "sortFailed": {}
 }
