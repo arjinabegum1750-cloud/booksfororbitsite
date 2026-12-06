@@ -1,15 +1,11 @@
 {
  "state": "working",
- "message": "Making General Knowledge / Chapter-4-Group-of-Animals (Class 3, Adarsha Jatiya Bidyalay). 21 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-4-Group-of-Animals",
-  "pages": 1,
-  "startedAt": "2026-12-06T06:03:26.757Z"
- },
+ "message": "Finished General Knowledge / Chapter-4-Group-of-Animals.",
+ "current": null,
  "totals": {
   "chapters": 88,
-  "done": 66,
-  "pending": 22,
+  "done": 67,
+  "pending": 21,
   "failed": 1,
   "waitingForPhotos": 0,
   "otherFolders": 26,
@@ -17,17 +13,30 @@
   "unsurePhotos": 12
  },
  "next": [
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-4-Group-of-Animals",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-5-Birds",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-7-Land-Animals",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-8-Night-Animals",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-10-Similar-but-different",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-12-Useful-Animals",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-13-Types-of-Plants",
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-1-सबसे-सीखें"
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-1-सबसे-सीखें",
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-2-अनुशासन"
  ],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-4-Group-of-Animals",
+   "at": "2026-12-06T06:06:59.755Z",
+   "result": "done",
+   "title": "Group of Animals",
+   "words": 21,
+   "questions": 4,
+   "unclear": 0,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 213,
+   "check": ""
+  },
   {
    "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-3-Respecting-the-Nature",
    "at": "2026-12-06T06:02:55.168Z",
@@ -776,19 +785,6 @@
    "reviewed": true,
    "seconds": 257,
    "check": ""
-  },
-  {
-   "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-1-Plant-Reproduction",
-   "at": "2026-12-05T18:00:35.243Z",
-   "result": "done",
-   "title": "ৰাসায়নিক বিক্ৰিয়া আৰু সমীকৰণ",
-   "words": 21,
-   "questions": 28,
-   "unclear": 0,
-   "model": "gemini-flash-latest",
-   "reviewed": true,
-   "seconds": 242,
-   "check": ""
   }
  ],
  "failed": {
@@ -821,6 +817,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T06:03:26.757Z",
+ "updatedAt": "2026-12-06T06:07:00.000Z",
  "sortFailed": {}
 }
