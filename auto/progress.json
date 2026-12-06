@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished General Knowledge / Chapter-3-Respecting-the-Nature.",
- "current": null,
+ "message": "Making General Knowledge / Chapter-4-Group-of-Animals (Class 3, Adarsha Jatiya Bidyalay). 21 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-4-Group-of-Animals",
+  "pages": 1,
+  "startedAt": "2026-12-06T06:03:26.757Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 66,
@@ -817,6 +821,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T06:02:55.422Z",
+ "updatedAt": "2026-12-06T06:03:26.757Z",
  "sortFailed": {}
 }
