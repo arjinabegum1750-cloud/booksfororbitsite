@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished General Knowledge / Chapter-2-The-Nature.",
- "current": null,
+ "message": "Making General Knowledge / Chapter-3-Respecting-the-Nature (Class 3, Adarsha Jatiya Bidyalay). 22 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-3-Respecting-the-Nature",
+  "pages": 1,
+  "startedAt": "2026-12-06T04:46:51.598Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 65,
@@ -817,6 +821,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T04:46:19.812Z",
+ "updatedAt": "2026-12-06T04:46:51.598Z",
  "sortFailed": {}
 }
