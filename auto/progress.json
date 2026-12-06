@@ -1,15 +1,11 @@
 {
  "state": "working",
- "message": "Making Mathematics / Chapter-2-NUMBERS (Class 3, Adarsha Jatiya Bidyalay). 6 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-2-NUMBERS",
-  "pages": 9,
-  "startedAt": "2026-12-06T09:02:05.203Z"
- },
+ "message": "Finished Mathematics / Chapter-2-NUMBERS.",
+ "current": null,
  "totals": {
   "chapters": 88,
-  "done": 81,
-  "pending": 7,
+  "done": 82,
+  "pending": 6,
   "failed": 1,
   "waitingForPhotos": 0,
   "otherFolders": 26,
@@ -17,7 +13,6 @@
   "unsurePhotos": 12
  },
  "next": [
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-2-NUMBERS",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-3-ROMAN-NUMERALS",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-4-ADDITION",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-5-SUBTRACTION",
@@ -26,6 +21,19 @@
  ],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-2-NUMBERS",
+   "at": "2026-12-06T09:07:05.876Z",
+   "result": "done",
+   "title": "NUMBERS",
+   "words": 20,
+   "questions": 24,
+   "unclear": 0,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 301,
+   "check": ""
+  },
   {
    "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-1-REVISION",
    "at": "2026-12-06T09:01:33.505Z",
@@ -774,19 +782,6 @@
    "reviewed": true,
    "seconds": 175,
    "check": ""
-  },
-  {
-   "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-6-কলা",
-   "at": "2026-12-05T19:37:44.285Z",
-   "result": "done",
-   "title": "কলা",
-   "words": 33,
-   "questions": 28,
-   "unclear": 0,
-   "model": "gemini-flash-latest",
-   "reviewed": true,
-   "seconds": 394,
-   "check": ""
   }
  ],
  "failed": {
@@ -819,6 +814,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T09:02:05.203Z",
+ "updatedAt": "2026-12-06T09:07:05.994Z",
  "sortFailed": {}
 }
