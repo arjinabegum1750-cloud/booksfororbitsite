@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished Hindi / Chapter-4-आइज़क-न्यूटन-की-देन.",
- "current": null,
+ "message": "Making Hindi / Chapter-5-पेड़ों-का-दुःख (Class 3, Adarsha Jatiya Bidyalay). 10 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-5-पेड़ों-का-दुःख",
+  "pages": 4,
+  "startedAt": "2026-12-06T08:44:10.698Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 77,
@@ -817,6 +821,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T08:43:38.950Z",
+ "updatedAt": "2026-12-06T08:44:10.698Z",
  "sortFailed": {}
 }
