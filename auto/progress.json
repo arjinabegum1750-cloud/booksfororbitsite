@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished Mathematics / Chapter-2-NUMBERS.",
- "current": null,
+ "message": "Making Mathematics / Chapter-3-ROMAN-NUMERALS (Class 3, Adarsha Jatiya Bidyalay). 5 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-3-ROMAN-NUMERALS",
+  "pages": 2,
+  "startedAt": "2026-12-06T09:07:37.626Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 82,
@@ -814,6 +818,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T09:07:05.994Z",
+ "updatedAt": "2026-12-06T09:07:37.626Z",
  "sortFailed": {}
 }
