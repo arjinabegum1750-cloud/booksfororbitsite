@@ -1,15 +1,11 @@
 {
  "state": "working",
- "message": "Making General Knowledge / Chapter-2-The-Nature (Class 3, Adarsha Jatiya Bidyalay). 23 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-2-The-Nature",
-  "pages": 1,
-  "startedAt": "2026-12-06T04:42:57.705Z"
- },
+ "message": "Finished General Knowledge / Chapter-2-The-Nature.",
+ "current": null,
  "totals": {
   "chapters": 88,
-  "done": 64,
-  "pending": 24,
+  "done": 65,
+  "pending": 23,
   "failed": 1,
   "waitingForPhotos": 0,
   "otherFolders": 26,
@@ -17,17 +13,30 @@
   "unsurePhotos": 12
  },
  "next": [
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-2-The-Nature",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-3-Respecting-the-Nature",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-4-Group-of-Animals",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-5-Birds",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-7-Land-Animals",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-8-Night-Animals",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-10-Similar-but-different",
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-12-Useful-Animals"
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-12-Useful-Animals",
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-13-Types-of-Plants"
  ],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-2-The-Nature",
+   "at": "2026-12-06T04:46:19.539Z",
+   "result": "done",
+   "title": "The Nature",
+   "words": 22,
+   "questions": 5,
+   "unclear": 0,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 202,
+   "check": ""
+  },
   {
    "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-1-Living-and-Non-living-things",
    "at": "2026-12-06T04:42:25.707Z",
@@ -776,19 +785,6 @@
    "reviewed": true,
    "seconds": 168,
    "check": ""
-  },
-  {
-   "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/English/Chapter-2-Nelson-Mandela-Long-Walk-to-Freedom",
-   "at": "2026-12-05T17:52:37.787Z",
-   "result": "done",
-   "title": "Nelson Mandela: Long Walk to Freedom",
-   "words": 25,
-   "questions": 15,
-   "unclear": 0,
-   "model": "gemini-flash-latest",
-   "reviewed": true,
-   "seconds": 233,
-   "check": ""
   }
  ],
  "failed": {
@@ -821,6 +817,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T04:42:57.705Z",
+ "updatedAt": "2026-12-06T04:46:19.812Z",
  "sortFailed": {}
 }
