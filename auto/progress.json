@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished General Knowledge / Chapter-4-Group-of-Animals.",
- "current": null,
+ "message": "Making General Knowledge / Chapter-5-Birds (Class 3, Adarsha Jatiya Bidyalay). 20 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-5-Birds",
+  "pages": 1,
+  "startedAt": "2026-12-06T06:07:31.322Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 67,
@@ -817,6 +821,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T06:07:00.000Z",
+ "updatedAt": "2026-12-06T06:07:31.322Z",
  "sortFailed": {}
 }
