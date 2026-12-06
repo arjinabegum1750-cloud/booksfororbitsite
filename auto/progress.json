@@ -1,15 +1,11 @@
 {
  "state": "working",
- "message": "Making Hindi / Chapter-7-मेरी-डायरी (Class 3, Adarsha Jatiya Bidyalay). 8 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-7-मेरी-डायरी",
-  "pages": 1,
-  "startedAt": "2026-12-06T08:54:04.985Z"
- },
+ "message": "Finished Hindi / Chapter-7-मेरी-डायरी.",
+ "current": null,
  "totals": {
   "chapters": 88,
-  "done": 79,
-  "pending": 9,
+  "done": 80,
+  "pending": 8,
   "failed": 1,
   "waitingForPhotos": 0,
   "otherFolders": 26,
@@ -17,7 +13,6 @@
   "unsurePhotos": 12
  },
  "next": [
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-7-मेरी-डायरी",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-1-REVISION",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-2-NUMBERS",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-3-ROMAN-NUMERALS",
@@ -28,6 +23,19 @@
  ],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-7-मेरी-डायरी",
+   "at": "2026-12-06T08:57:22.644Z",
+   "result": "done",
+   "title": "मेरी डायरी",
+   "words": 31,
+   "questions": 2,
+   "unclear": 0,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 198,
+   "check": ""
+  },
   {
    "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-6-फ़्लोरेंस-नाइटिंगेल",
    "at": "2026-12-06T08:53:33.071Z",
@@ -776,19 +784,6 @@
    "reviewed": true,
    "seconds": 230,
    "check": ""
-  },
-  {
-   "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-4-পৰমাণুৰ-গঠন",
-   "at": "2026-12-05T19:26:13.050Z",
-   "result": "done",
-   "title": "পৰমাণুৰ গঠন",
-   "words": 20,
-   "questions": 34,
-   "unclear": 0,
-   "model": "gemini-flash-latest",
-   "reviewed": true,
-   "seconds": 219,
-   "check": ""
   }
  ],
  "failed": {
@@ -821,6 +816,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T08:54:04.985Z",
+ "updatedAt": "2026-12-06T08:57:22.789Z",
  "sortFailed": {}
 }
