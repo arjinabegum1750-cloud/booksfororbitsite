@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished Mathematics / Chapter-5-SUBTRACTION.",
- "current": null,
+ "message": "Making Mathematics / Chapter-6-MULTIPLICATION (Class 3, Adarsha Jatiya Bidyalay). 2 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-6-MULTIPLICATION",
+  "pages": 6,
+  "startedAt": "2026-12-06T09:40:45.863Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 85,
@@ -811,6 +815,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T09:40:14.059Z",
+ "updatedAt": "2026-12-06T09:40:45.863Z",
  "sortFailed": {}
 }
