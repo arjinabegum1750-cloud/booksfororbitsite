@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished General Knowledge / Chapter-7-Land-Animals.",
- "current": null,
+ "message": "Making General Knowledge / Chapter-8-Night-Animals (Class 3, Adarsha Jatiya Bidyalay). 18 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-8-Night-Animals",
+  "pages": 1,
+  "startedAt": "2026-12-06T06:12:31.409Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 69,
@@ -817,6 +821,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T06:12:00.071Z",
+ "updatedAt": "2026-12-06T06:12:31.409Z",
  "sortFailed": {}
 }
