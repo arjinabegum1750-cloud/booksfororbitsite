@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished Environmental Studies / Chapter-5-Clean-Air.",
- "current": null,
+ "message": "Making Environmental Studies / Chapter-6-Homes-of-Animals (Class 3, Adarsha Jatiya Bidyalay). 26 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-6-Homes-of-Animals",
+  "pages": 2,
+  "startedAt": "2026-12-06T02:38:07.494Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 61,
@@ -807,6 +811,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T02:37:35.563Z",
+ "updatedAt": "2026-12-06T02:38:07.494Z",
  "sortFailed": {}
 }
