@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished General Knowledge / Chapter-12-Useful-Animals.",
- "current": null,
+ "message": "Making General Knowledge / Chapter-13-Types-of-Plants (Class 3, Adarsha Jatiya Bidyalay). 15 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-13-Types-of-Plants",
+  "pages": 1,
+  "startedAt": "2026-12-06T06:18:45.406Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 72,
@@ -817,6 +821,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T06:18:14.098Z",
+ "updatedAt": "2026-12-06T06:18:45.406Z",
  "sortFailed": {}
 }
