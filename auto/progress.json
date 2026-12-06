@@ -1,7 +1,11 @@
 {
- "state": "waiting-limit",
- "message": "Gemini limit reached for now (key 9, gemini-flash-latest: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai). It tries again in the next run.",
- "current": null,
+ "state": "working",
+ "message": "Making Environmental Studies / Chapter-7-My-Home (Class 3, Adarsha Jatiya Bidyalay). 25 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-7-My-Home",
+  "pages": 1,
+  "startedAt": "2026-12-06T04:38:33.580Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 62,
@@ -790,7 +794,7 @@
   }
  },
  "runs": {
-  "lastStart": "2026-12-06T03:32:42.913Z",
+  "lastStart": "2026-12-06T04:38:33.294Z",
   "lastEnd": "2026-12-06T03:32:47.379Z",
   "madeLastRun": 0
  },
@@ -812,6 +816,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T03:32:47.379Z",
+ "updatedAt": "2026-12-06T04:38:33.580Z",
  "sortFailed": {}
 }
