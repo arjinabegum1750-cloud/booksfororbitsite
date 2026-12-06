@@ -1,15 +1,11 @@
 {
  "state": "working",
- "message": "Making Mathematics / Chapter-6-MULTIPLICATION (Class 3, Adarsha Jatiya Bidyalay). 2 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-6-MULTIPLICATION",
-  "pages": 6,
-  "startedAt": "2026-12-06T09:40:45.863Z"
- },
+ "message": "Finished Mathematics / Chapter-6-MULTIPLICATION.",
+ "current": null,
  "totals": {
   "chapters": 88,
-  "done": 85,
-  "pending": 3,
+  "done": 86,
+  "pending": 2,
   "failed": 1,
   "waitingForPhotos": 0,
   "otherFolders": 26,
@@ -17,11 +13,23 @@
   "unsurePhotos": 12
  },
  "next": [
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-6-MULTIPLICATION",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-7-DIVISION"
  ],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-6-MULTIPLICATION",
+   "at": "2026-12-06T09:48:52.072Z",
+   "result": "done",
+   "title": "MULTIPLICATION",
+   "words": 22,
+   "questions": 130,
+   "unclear": 0,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 486,
+   "check": ""
+  },
   {
    "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-5-SUBTRACTION",
    "at": "2026-12-06T09:40:14.008Z",
@@ -770,19 +778,6 @@
    "reviewed": true,
    "seconds": 175,
    "check": ""
-  },
-  {
-   "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-10-মহাকৰ্ষণ",
-   "at": "2026-12-05T20:09:36.716Z",
-   "result": "done",
-   "title": "মহাকৰ্ষণ",
-   "words": 25,
-   "questions": 33,
-   "unclear": 0,
-   "model": "gemini-flash-latest",
-   "reviewed": true,
-   "seconds": 150,
-   "check": ""
   }
  ],
  "failed": {
@@ -815,6 +810,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T09:40:45.863Z",
+ "updatedAt": "2026-12-06T09:48:52.109Z",
  "sortFailed": {}
 }
