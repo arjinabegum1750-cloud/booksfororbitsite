@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished Hindi / Chapter-5-पेड़ों-का-दुःख.",
- "current": null,
+ "message": "Making Hindi / Chapter-6-फ़्लोरेंस-नाइटिंगेल (Class 3, Adarsha Jatiya Bidyalay). 9 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-6-फ़्लोरेंस-नाइटिंगेल",
+  "pages": 3,
+  "startedAt": "2026-12-06T08:47:38.510Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 78,
@@ -817,6 +821,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T08:47:06.808Z",
+ "updatedAt": "2026-12-06T08:47:38.510Z",
  "sortFailed": {}
 }
