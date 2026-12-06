@@ -1,15 +1,11 @@
 {
  "state": "working",
- "message": "Making Mathematics / Chapter-3-ROMAN-NUMERALS (Class 3, Adarsha Jatiya Bidyalay). 5 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-3-ROMAN-NUMERALS",
-  "pages": 2,
-  "startedAt": "2026-12-06T09:07:37.626Z"
- },
+ "message": "Finished Mathematics / Chapter-3-ROMAN-NUMERALS.",
+ "current": null,
  "totals": {
   "chapters": 88,
-  "done": 82,
-  "pending": 6,
+  "done": 83,
+  "pending": 5,
   "failed": 1,
   "waitingForPhotos": 0,
   "otherFolders": 26,
@@ -17,7 +13,6 @@
   "unsurePhotos": 12
  },
  "next": [
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-3-ROMAN-NUMERALS",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-4-ADDITION",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-5-SUBTRACTION",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-6-MULTIPLICATION",
@@ -25,6 +20,19 @@
  ],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-3-ROMAN-NUMERALS",
+   "at": "2026-12-06T09:17:36.014Z",
+   "result": "done",
+   "title": "ROMAN NUMERALS",
+   "words": 20,
+   "questions": 3,
+   "unclear": 0,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 598,
+   "check": ""
+  },
   {
    "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-2-NUMBERS",
    "at": "2026-12-06T09:07:05.876Z",
@@ -773,19 +781,6 @@
    "reviewed": true,
    "seconds": 161,
    "check": ""
-  },
-  {
-   "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-7-জীৱৰ-বিচিত্ৰতা",
-   "at": "2026-12-05T19:59:54.342Z",
-   "result": "done",
-   "title": "জীৱৰ বিচিত্ৰতা",
-   "words": 28,
-   "questions": 20,
-   "unclear": 0,
-   "model": "gemini-flash-latest",
-   "reviewed": true,
-   "seconds": 175,
-   "check": ""
   }
  ],
  "failed": {
@@ -818,6 +813,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T09:07:37.626Z",
+ "updatedAt": "2026-12-06T09:17:36.113Z",
  "sortFailed": {}
 }
