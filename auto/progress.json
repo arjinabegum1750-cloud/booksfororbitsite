@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished Hindi / Chapter-6-फ़्लोरेंस-नाइटिंगेल.",
- "current": null,
+ "message": "Making Hindi / Chapter-7-मेरी-डायरी (Class 3, Adarsha Jatiya Bidyalay). 8 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-7-मेरी-डायरी",
+  "pages": 1,
+  "startedAt": "2026-12-06T08:54:04.985Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 79,
@@ -817,6 +821,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T08:53:33.236Z",
+ "updatedAt": "2026-12-06T08:54:04.985Z",
  "sortFailed": {}
 }
