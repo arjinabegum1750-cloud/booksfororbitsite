@@ -1,15 +1,11 @@
 {
  "state": "working",
- "message": "Making Environmental Studies / Chapter-5-Clean-Air (Class 3, Adarsha Jatiya Bidyalay). 27 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-5-Clean-Air",
-  "pages": 4,
-  "startedAt": "2026-12-06T02:34:33.403Z"
- },
+ "message": "Finished Environmental Studies / Chapter-5-Clean-Air.",
+ "current": null,
  "totals": {
   "chapters": 88,
-  "done": 60,
-  "pending": 28,
+  "done": 61,
+  "pending": 27,
   "failed": 1,
   "waitingForPhotos": 0,
   "otherFolders": 26,
@@ -17,17 +13,30 @@
   "unsurePhotos": 12
  },
  "next": [
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-5-Clean-Air",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-6-Homes-of-Animals",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-7-My-Home",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-1-Living-and-Non-living-things",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-2-The-Nature",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-3-Respecting-the-Nature",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-4-Group-of-Animals",
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-5-Birds"
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-5-Birds",
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-7-Land-Animals"
  ],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-5-Clean-Air",
+   "at": "2026-12-06T02:37:35.112Z",
+   "result": "done",
+   "title": "Clean Air",
+   "words": 25,
+   "questions": 7,
+   "unclear": 0,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 182,
+   "check": ""
+  },
   {
    "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-3-Food-and-its-Type",
    "at": "2026-12-06T01:17:57.349Z",
@@ -766,14 +775,6 @@
    "moved": 8,
    "chapters": 2,
    "unsure": 0
-  },
-  {
-   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/All",
-   "at": "2026-12-05T15:33:24.290Z",
-   "result": "sorted",
-   "moved": 153,
-   "chapters": 58,
-   "unsure": 2
   }
  ],
  "failed": {
@@ -806,6 +807,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T02:34:33.403Z",
+ "updatedAt": "2026-12-06T02:37:35.563Z",
  "sortFailed": {}
 }
