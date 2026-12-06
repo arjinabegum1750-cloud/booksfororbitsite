@@ -1,6 +1,6 @@
 {
- "state": "working",
- "message": "Finished Mathematics / Chapter-3-ROMAN-NUMERALS.",
+ "state": "waiting-next-run",
+ "message": "4 chapter(s) left. Continues in the next run (every 30 minutes).",
  "current": null,
  "totals": {
   "chapters": 88,
@@ -792,8 +792,8 @@
  },
  "runs": {
   "lastStart": "2026-12-06T08:29:41.435Z",
-  "lastEnd": "2026-12-06T07:11:51.342Z",
-  "madeLastRun": 0
+  "lastEnd": "2026-12-06T09:18:07.727Z",
+  "madeLastRun": 9
  },
  "remake": [],
  "sortUnsure": [
@@ -813,6 +813,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T09:17:36.113Z",
+ "updatedAt": "2026-12-06T09:18:07.727Z",
  "sortFailed": {}
 }
