@@ -1,15 +1,11 @@
 {
  "state": "working",
- "message": "Making General Knowledge / Chapter-12-Useful-Animals (Class 3, Adarsha Jatiya Bidyalay). 16 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-12-Useful-Animals",
-  "pages": 1,
-  "startedAt": "2026-12-06T06:16:38.783Z"
- },
+ "message": "Finished General Knowledge / Chapter-12-Useful-Animals.",
+ "current": null,
  "totals": {
   "chapters": 88,
-  "done": 71,
-  "pending": 17,
+  "done": 72,
+  "pending": 16,
   "failed": 1,
   "waitingForPhotos": 0,
   "otherFolders": 26,
@@ -17,17 +13,30 @@
   "unsurePhotos": 12
  },
  "next": [
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-12-Useful-Animals",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-13-Types-of-Plants",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-1-सबसे-सीखें",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-2-अनुशासन",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-3-मैं-और-मेरा-देश",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-4-आइज़क-न्यूटन-की-देन",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-5-पेड़ों-का-दुःख",
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-6-फ़्लोरेंस-नाइटिंगेल"
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-6-फ़्लोरेंस-नाइटिंगेल",
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-7-मेरी-डायरी"
  ],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-12-Useful-Animals",
+   "at": "2026-12-06T06:18:13.901Z",
+   "result": "done",
+   "title": "12. Useful Animals",
+   "words": 24,
+   "questions": 26,
+   "unclear": 0,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 95,
+   "check": ""
+  },
   {
    "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-10-Similar-but-different",
    "at": "2026-12-06T06:16:07.323Z",
@@ -776,19 +785,6 @@
    "reviewed": true,
    "seconds": 247,
    "check": ""
-  },
-  {
-   "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/General-Science/Chapter-7-Skeletal-and-Muscular-System",
-   "at": "2026-12-05T18:24:26.046Z",
-   "result": "done",
-   "title": "Skeletal and Muscular System",
-   "words": 26,
-   "questions": 29,
-   "unclear": 0,
-   "model": "gemini-flash-latest",
-   "reviewed": true,
-   "seconds": 206,
-   "check": ""
   }
  ],
  "failed": {
@@ -821,6 +817,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T06:16:38.783Z",
+ "updatedAt": "2026-12-06T06:18:14.098Z",
  "sortFailed": {}
 }
