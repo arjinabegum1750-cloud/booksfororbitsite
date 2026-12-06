@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished Mathematics / Chapter-4-ADDITION.",
- "current": null,
+ "message": "Making Mathematics / Chapter-5-SUBTRACTION (Class 3, Adarsha Jatiya Bidyalay). 3 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-5-SUBTRACTION",
+  "pages": 5,
+  "startedAt": "2026-12-06T09:32:45.100Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 84,
@@ -812,6 +816,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T09:32:13.315Z",
+ "updatedAt": "2026-12-06T09:32:45.100Z",
  "sortFailed": {}
 }
