@@ -1,6 +1,6 @@
 {
- "state": "working",
- "message": "Finished Mathematics / Chapter-7-DIVISION.",
+ "state": "idle",
+ "message": "1 chapter(s) failed 3 times and need you (see Could not make). 12 unclear photo(s) stay in All for you to sort.",
  "current": null,
  "totals": {
   "chapters": 88,
@@ -787,8 +787,8 @@
  },
  "runs": {
   "lastStart": "2026-12-06T09:27:00.240Z",
-  "lastEnd": "2026-12-06T09:18:07.727Z",
-  "madeLastRun": 9
+  "lastEnd": "2026-12-06T09:55:22.740Z",
+  "madeLastRun": 4
  },
  "remake": [],
  "sortUnsure": [
@@ -808,6 +808,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T09:54:50.898Z",
+ "updatedAt": "2026-12-06T09:55:22.740Z",
  "sortFailed": {}
 }
