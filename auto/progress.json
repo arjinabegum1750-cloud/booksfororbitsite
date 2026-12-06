@@ -1,15 +1,11 @@
 {
  "state": "working",
- "message": "Making General Knowledge / Chapter-13-Types-of-Plants (Class 3, Adarsha Jatiya Bidyalay). 15 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-13-Types-of-Plants",
-  "pages": 1,
-  "startedAt": "2026-12-06T06:18:45.406Z"
- },
+ "message": "Finished General Knowledge / Chapter-13-Types-of-Plants.",
+ "current": null,
  "totals": {
   "chapters": 88,
-  "done": 72,
-  "pending": 16,
+  "done": 73,
+  "pending": 15,
   "failed": 1,
   "waitingForPhotos": 0,
   "otherFolders": 26,
@@ -17,17 +13,30 @@
   "unsurePhotos": 12
  },
  "next": [
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-13-Types-of-Plants",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-1-सबसे-सीखें",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-2-अनुशासन",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-3-मैं-और-मेरा-देश",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-4-आइज़क-न्यूटन-की-देन",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-5-पेड़ों-का-दुःख",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-6-फ़्लोरेंस-नाइटिंगेल",
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-7-मेरी-डायरी"
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-7-मेरी-डायरी",
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-1-REVISION"
  ],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-13-Types-of-Plants",
+   "at": "2026-12-06T06:21:19.390Z",
+   "result": "done",
+   "title": "13. Types of Plants",
+   "words": 22,
+   "questions": 6,
+   "unclear": 0,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 154,
+   "check": ""
+  },
   {
    "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-12-Useful-Animals",
    "at": "2026-12-06T06:18:13.901Z",
@@ -776,19 +785,6 @@
    "reviewed": true,
    "seconds": 280,
    "check": ""
-  },
-  {
-   "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/social-science/Chapter-2-মহাত্মা-গান্ধী-আৰু-ভাৰতৰ-স্বাধীনতা-সংগ্ৰ",
-   "at": "2026-12-05T18:29:08.408Z",
-   "result": "done",
-   "title": "মহাত্মা গান্ধী আৰু ভাৰতৰ স্বাধীনতা সংগ্ৰাম",
-   "words": 25,
-   "questions": 21,
-   "unclear": 0,
-   "model": "gemini-flash-latest",
-   "reviewed": true,
-   "seconds": 247,
-   "check": ""
   }
  ],
  "failed": {
@@ -821,6 +817,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T06:18:45.406Z",
+ "updatedAt": "2026-12-06T06:21:19.580Z",
  "sortFailed": {}
 }
