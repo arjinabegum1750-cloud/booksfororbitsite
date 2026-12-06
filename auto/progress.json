@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished Hindi / Chapter-2-अनुशासन.",
- "current": null,
+ "message": "Making Hindi / Chapter-3-मैं-और-मेरा-देश (Class 3, Adarsha Jatiya Bidyalay). 12 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-3-मैं-और-मेरा-देश",
+  "pages": 4,
+  "startedAt": "2026-12-06T08:34:35.564Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 75,
@@ -817,6 +821,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T08:34:03.871Z",
+ "updatedAt": "2026-12-06T08:34:35.564Z",
  "sortFailed": {}
 }
