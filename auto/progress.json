@@ -1,7 +1,11 @@
 {
- "state": "waiting-limit",
- "message": "Gemini limit reached for now (key 9, gemini-flash-latest: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai). It tries again in the next run.",
- "current": null,
+ "state": "working",
+ "message": "Making Environmental Studies / Chapter-1-Parts-of-the-Body-and-Their-Functions (Class 3, Adarsha Jatiya Bidyalay). 30 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-1-Parts-of-the-Body-and-Their-Functions",
+  "pages": 5,
+  "startedAt": "2026-12-06T01:08:07.629Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 57,
@@ -762,7 +766,7 @@
   }
  },
  "runs": {
-  "lastStart": "2026-12-05T23:44:54.901Z",
+  "lastStart": "2026-12-06T01:08:07.247Z",
   "lastEnd": "2026-12-05T23:58:03.853Z",
   "madeLastRun": 4
  },
@@ -784,6 +788,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-05T23:58:03.853Z",
+ "updatedAt": "2026-12-06T01:08:07.629Z",
  "sortFailed": {}
 }
