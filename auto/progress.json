@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished General Knowledge / Chapter-13-Types-of-Plants.",
- "current": null,
+ "message": "Making Hindi / Chapter-1-सबसे-सीखें (Class 3, Adarsha Jatiya Bidyalay). 14 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-1-सबसे-सीखें",
+  "pages": 3,
+  "startedAt": "2026-12-06T06:21:50.862Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 73,
@@ -817,6 +821,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T06:21:19.580Z",
+ "updatedAt": "2026-12-06T06:21:50.862Z",
  "sortFailed": {}
 }
