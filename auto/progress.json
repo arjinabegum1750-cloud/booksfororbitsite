@@ -1,26 +1,33 @@
 {
  "state": "working",
- "message": "Making Mathematics / Chapter-7-DIVISION (Class 3, Adarsha Jatiya Bidyalay). 1 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-7-DIVISION",
-  "pages": 1,
-  "startedAt": "2026-12-06T09:49:23.892Z"
- },
+ "message": "Finished Mathematics / Chapter-7-DIVISION.",
+ "current": null,
  "totals": {
   "chapters": 88,
-  "done": 86,
-  "pending": 2,
+  "done": 87,
+  "pending": 1,
   "failed": 1,
   "waitingForPhotos": 0,
   "otherFolders": 26,
   "unsortedPhotos": 0,
   "unsurePhotos": 12
  },
- "next": [
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-7-DIVISION"
- ],
+ "next": [],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-7-DIVISION",
+   "at": "2026-12-06T09:54:50.876Z",
+   "result": "done",
+   "title": "DIVISION",
+   "words": 20,
+   "questions": 0,
+   "unclear": 0,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 327,
+   "check": "no exercise questions found"
+  },
   {
    "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Mathematics/Chapter-6-MULTIPLICATION",
    "at": "2026-12-06T09:48:52.072Z",
@@ -769,19 +776,6 @@
    "reviewed": true,
    "seconds": 186,
    "check": ""
-  },
-  {
-   "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/General-Science/Chapter-11-কাৰ্য-আৰু-শক্তি",
-   "at": "2026-12-05T20:13:05.597Z",
-   "result": "done",
-   "title": "কাৰ্য আৰু শক্তি",
-   "words": 20,
-   "questions": 33,
-   "unclear": 0,
-   "model": "gemini-flash-latest",
-   "reviewed": true,
-   "seconds": 175,
-   "check": ""
   }
  ],
  "failed": {
@@ -814,6 +808,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T09:49:23.892Z",
+ "updatedAt": "2026-12-06T09:54:50.898Z",
  "sortFailed": {}
 }
