@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished Environmental Studies / Chapter-1-Parts-of-the-Body-and-Their-Functions.",
- "current": null,
+ "message": "Making Environmental Studies / Chapter-2-Human-Beings-and-other-livings-Things (Class 3, Adarsha Jatiya Bidyalay). 29 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-2-Human-Beings-and-other-livings-Things",
+  "pages": 2,
+  "startedAt": "2026-12-06T01:10:19.266Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 58,
@@ -790,6 +794,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T01:09:47.394Z",
+ "updatedAt": "2026-12-06T01:10:19.266Z",
  "sortFailed": {}
 }
