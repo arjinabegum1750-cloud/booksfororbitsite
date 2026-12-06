@@ -1,15 +1,11 @@
 {
  "state": "working",
- "message": "Making Environmental Studies / Chapter-7-My-Home (Class 3, Adarsha Jatiya Bidyalay). 25 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-7-My-Home",
-  "pages": 1,
-  "startedAt": "2026-12-06T04:38:33.580Z"
- },
+ "message": "Finished Environmental Studies / Chapter-7-My-Home.",
+ "current": null,
  "totals": {
   "chapters": 88,
-  "done": 62,
-  "pending": 26,
+  "done": 63,
+  "pending": 25,
   "failed": 1,
   "waitingForPhotos": 0,
   "otherFolders": 26,
@@ -17,17 +13,30 @@
   "unsurePhotos": 12
  },
  "next": [
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-7-My-Home",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-1-Living-and-Non-living-things",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-2-The-Nature",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-3-Respecting-the-Nature",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-4-Group-of-Animals",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-5-Birds",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-7-Land-Animals",
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-8-Night-Animals"
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-8-Night-Animals",
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-10-Similar-but-different"
  ],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-7-My-Home",
+   "at": "2026-12-06T04:40:32.474Z",
+   "result": "done",
+   "title": "My Home",
+   "words": 27,
+   "questions": 0,
+   "unclear": 0,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 119,
+   "check": "no exercise questions found"
+  },
   {
    "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-6-Homes-of-Animals",
    "at": "2026-12-06T02:40:30.074Z",
@@ -776,14 +785,6 @@
    "reviewed": true,
    "seconds": 293,
    "check": ""
-  },
-  {
-   "dir": "books/Boards/SEBA/Class-9/Assamese-Medium/All",
-   "at": "2026-12-05T17:31:03.853Z",
-   "result": "sorted",
-   "moved": 167,
-   "chapters": 18,
-   "unsure": 5
   }
  ],
  "failed": {
@@ -816,6 +817,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T04:38:33.580Z",
+ "updatedAt": "2026-12-06T04:40:32.741Z",
  "sortFailed": {}
 }
