@@ -1,7 +1,11 @@
 {
  "state": "working",
- "message": "Finished General Knowledge / Chapter-1-Living-and-Non-living-things.",
- "current": null,
+ "message": "Making General Knowledge / Chapter-2-The-Nature (Class 3, Adarsha Jatiya Bidyalay). 23 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-2-The-Nature",
+  "pages": 1,
+  "startedAt": "2026-12-06T04:42:57.705Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 64,
@@ -817,6 +821,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T04:42:25.965Z",
+ "updatedAt": "2026-12-06T04:42:57.705Z",
  "sortFailed": {}
 }
