@@ -1,7 +1,11 @@
 {
- "state": "waiting-limit",
- "message": "Gemini limit reached for now (key 9, gemini-flash-latest: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai). It tries again in the next run.",
- "current": null,
+ "state": "working",
+ "message": "Making Hindi / Chapter-2-अनुशासन (Class 3, Adarsha Jatiya Bidyalay). 13 chapter(s) in the queue.",
+ "current": {
+  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-2-अनुशासन",
+  "pages": 4,
+  "startedAt": "2026-12-06T07:10:36.706Z"
+ },
  "totals": {
   "chapters": 88,
   "done": 74,
@@ -795,7 +799,7 @@
   }
  },
  "runs": {
-  "lastStart": "2026-12-06T05:59:08.788Z",
+  "lastStart": "2026-12-06T07:10:36.470Z",
   "lastEnd": "2026-12-06T06:26:29.139Z",
   "madeLastRun": 9
  },
@@ -817,6 +821,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T06:26:29.139Z",
+ "updatedAt": "2026-12-06T07:10:36.706Z",
  "sortFailed": {}
 }
