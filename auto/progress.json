@@ -1,11 +1,7 @@
 {
- "state": "working",
- "message": "Making Environmental Studies / Chapter-5-Clean-Air (Class 3, Adarsha Jatiya Bidyalay). 27 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Environmental-Studies/Chapter-5-Clean-Air",
-  "pages": 4,
-  "startedAt": "2026-12-06T01:18:29.581Z"
- },
+ "state": "waiting-limit",
+ "message": "Gemini limit reached for now (key 9, gemini-flash-latest: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai). It tries again in the next run.",
+ "current": null,
  "totals": {
   "chapters": 88,
   "done": 60,
@@ -785,8 +781,8 @@
  },
  "runs": {
   "lastStart": "2026-12-06T01:08:07.247Z",
-  "lastEnd": "2026-12-05T23:58:03.853Z",
-  "madeLastRun": 4
+  "lastEnd": "2026-12-06T01:19:51.056Z",
+  "madeLastRun": 3
  },
  "remake": [],
  "sortUnsure": [
@@ -806,6 +802,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T01:18:29.581Z",
+ "updatedAt": "2026-12-06T01:19:51.056Z",
  "sortFailed": {}
 }
