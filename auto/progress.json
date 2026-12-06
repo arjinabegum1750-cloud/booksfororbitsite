@@ -1,15 +1,11 @@
 {
  "state": "working",
- "message": "Making General Knowledge / Chapter-3-Respecting-the-Nature (Class 3, Adarsha Jatiya Bidyalay). 22 chapter(s) in the queue.",
- "current": {
-  "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-3-Respecting-the-Nature",
-  "pages": 1,
-  "startedAt": "2026-12-06T05:59:09.062Z"
- },
+ "message": "Finished General Knowledge / Chapter-3-Respecting-the-Nature.",
+ "current": null,
  "totals": {
   "chapters": 88,
-  "done": 65,
-  "pending": 23,
+  "done": 66,
+  "pending": 22,
   "failed": 1,
   "waitingForPhotos": 0,
   "otherFolders": 26,
@@ -17,17 +13,30 @@
   "unsurePhotos": 12
  },
  "next": [
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-3-Respecting-the-Nature",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-4-Group-of-Animals",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-5-Birds",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-7-Land-Animals",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-8-Night-Animals",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-10-Similar-but-different",
   "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-12-Useful-Animals",
-  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-13-Types-of-Plants"
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-13-Types-of-Plants",
+  "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/Hindi/Chapter-1-सबसे-सीखें"
  ],
  "waiting": [],
  "recent": [
+  {
+   "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-3-Respecting-the-Nature",
+   "at": "2026-12-06T06:02:55.168Z",
+   "result": "done",
+   "title": "3. Respecting the Nature",
+   "words": 22,
+   "questions": 17,
+   "unclear": 0,
+   "model": "gemini-flash-latest",
+   "reviewed": true,
+   "seconds": 226,
+   "check": ""
+  },
   {
    "dir": "books/Schools/Adarsha-Jatiya-Bidyalay/Class-3/English-Medium/General-Knowledge/Chapter-2-The-Nature",
    "at": "2026-12-06T04:46:19.539Z",
@@ -776,19 +785,6 @@
    "reviewed": true,
    "seconds": 242,
    "check": ""
-  },
-  {
-   "dir": "books/Boards/SEBA/Class-10/Assamese-Medium/English/Chapter-9-Madam-Rides-the-Bus",
-   "at": "2026-12-05T17:55:59.932Z",
-   "result": "done",
-   "title": "Madam Rides the Bus",
-   "words": 23,
-   "questions": 20,
-   "unclear": 0,
-   "model": "gemini-flash-latest",
-   "reviewed": true,
-   "seconds": 168,
-   "check": ""
   }
  ],
  "failed": {
@@ -821,6 +817,6 @@
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-054.jpg",
   "books/Boards/SEBA/Class-9/Assamese-Medium/All/page-055.jpg"
  ],
- "updatedAt": "2026-12-06T05:59:09.062Z",
+ "updatedAt": "2026-12-06T06:02:55.422Z",
  "sortFailed": {}
 }
